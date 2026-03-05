@@ -1,12 +1,10 @@
 # Chapter 1: Introduction to Web Application Programming
 
----
-
 ## 1.1 Overview of Web Applications and Evolution of Web Architecture
 
 ### 1.1.1 The World Wide Web
 
-The World Wide Web (WWW), commonly referred to as the Web, is an information system that enables documents and other resources to be shared over the Internet. Invented by Tim Berners-Lee in 1989, the Web operates according to a set of standardised rules—most critically, the Hypertext Transfer Protocol (HTTP). Users access web resources through software applications known as web browsers, which render content described in markup languages such as HTML.
+The World Wide Web (WWW), commonly referred to as the Web, is an information system that enables documents and other resources to be shared over the Internet. Invented by Tim Berners-Lee in 1989, the Web operates according to a set standardised rules—most critically, the Hypertext Transfer Protocol (HTTP). Users access web resources through software applications known as web browsers, which render content described in markup languages such as HTML.
 
 It is important to distinguish the Web from the Internet itself. The Internet is the global network of interconnected computers, whereas the Web is one of several services that run on top of the Internet (others include email, FTP, and DNS).
 
@@ -37,13 +35,13 @@ The second generation introduced user-generated content, rich user interfaces po
 
 The current generation aims to make web content machine-readable through semantic web technologies, where pages are structured and tagged so that automated agents can interpret their meaning. Artificial intelligence, machine learning, and personalisation algorithms are central to this generation. Emerging technologies include decentralised applications (dApps) built on blockchain platforms, and intelligent assistants such as voice-controlled search interfaces.
 
+_Table 1.1: Summary of Web generations and their defining characteristics._
+
 | Factor            | Web 1.0 (Read)      | Web 2.0 (Social)        | Web 3.0 (Decentralised, AI)    |
 | :---------------- | :------------------ | :---------------------- | :----------------------------- |
 | **Content model** | Read-only, static   | User-generated, dynamic | Machine-readable, personalised |
 | **Interactivity** | Minimal             | Two-way communication   | Intelligent, adaptive          |
 | **Examples**      | Corporate brochures | Social networks, wikis  | Voice assistants, dApps        |
-
-_Table 1.1: Summary of Web generations and their defining characteristics._
 
 **Modern Web Application Trends.**
 
@@ -73,14 +71,14 @@ In an event-driven architecture, services communicate indirectly by emitting and
 
 **Serverless Architecture (Functions as a Service).** Serverless computing allows developers to write individual functions (e.g., AWS Lambda) triggered by events, while the cloud provider manages all server infrastructure. This model eliminates server management responsibilities and employs a pay-per-execution billing model. Drawbacks include cold start latency (the time required to initialise a container for the first invocation), potential vendor lock-in, and the distributed complexity inherent in decomposing logic into many discrete functions.
 
+_Table 1.2: Comparison of web application architectural patterns._
+
 | Architecture  | Strengths                                   | Weaknesses                                | Example         |
 | :------------ | :------------------------------------------ | :---------------------------------------- | :-------------- |
 | Monolithic    | Simple development, easy deployment         | Poor scalability, single point of failure | WordPress       |
 | Microservices | Scalable, fault-tolerant, independent teams | Operational complexity                    | Netflix, Amazon |
 | Event-Driven  | Decoupled, real-time, high throughput       | Hard to trace, complex infrastructure     | LinkedIn        |
 | Serverless    | No server management, cost-efficient        | Cold starts, vendor lock-in               | AWS Lambda apps |
-
-_Table 1.2: Comparison of web application architectural patterns._
 
 ### 1.1.5 The Request/Response Model
 
@@ -98,6 +96,10 @@ When a user navigates to a URL, the following sequence occurs:
 6. The web server returns the resource in an HTTP response.
 7. The browser renders the received document for display.
 
+![Basic Request/Response Procedure](/images/unit-1/basic-req-res.webp)
+
+_Figure 1.1: The basic (static) request/response cycle between a browser and a web server._
+
 For an average web page, this process is repeated for each embedded resource—images, stylesheets, scripts, and other linked files—resulting in multiple request/response cycles.
 
 **Dynamic Request/Response Procedure.**
@@ -114,6 +116,10 @@ Modern web applications frequently generate content dynamically using server-sid
 8. The PHP interpreter generates the final HTML output, incorporating database results.
 9. The web server returns the generated HTML to the browser.
 10. The browser renders the page.
+
+![Dynamic Request/Response Procedure](/images/unit-1/dynamic-req-res.webp)
+
+_Figure 1.2: The dynamic request/response cycle involving server-side scripting and a database._
 
 This dynamic model enables personalised, data-driven content delivery and is the foundation of virtually all modern web applications.
 
@@ -135,9 +141,21 @@ Client-server systems can be organised into multiple tiers, each encapsulating a
 
 **Single-Tier (Monolithic) Architecture.** The user interface, application logic, and data storage all reside within a single unit, typically running on one machine. This model is suitable for simple, small-scale applications with limited complexity.
 
+![Monolithic Client-Server Architecture](/images/unit-1/monolithic-client-server.webp)
+
+_Figure 1.3: Single-tier (monolithic) architecture where all components reside in one unit._
+
 **Two-Tier Architecture.** The application is divided into two layers: the client tier (handling the user interface and interactions) and the server tier (handling application logic, data processing, and storage). Communication between the two tiers occurs directly. This model is common in traditional client-server database applications.
 
+![Two-tier Client-Server Architecture](/images/unit-1/two-tier-client-server.webp)
+
+_Figure 1.4: Two-tier architecture with separate client and server layers._
+
 **Multi-Tier (N-Tier) Architecture.** The application is divided into three or more tiers, most commonly the presentation tier (client interface), the application tier (business logic), and the data tier (data storage and retrieval). Additional tiers may include caching layers, load balancers, message queues, and microservices. Multi-tier architectures offer superior scalability, flexibility, and modularity at the cost of increased design and maintenance complexity.
+
+![Three-tier Client-Server Architecture](/images/unit-1/three-tier-client-server.webp)
+
+_Figure 1.5: Three-tier architecture with presentation, application, and data tiers._
 
 **Advantages of Client-Server Architecture:**
 
@@ -169,6 +187,10 @@ Client-server systems can be organised into multiple tiers, each encapsulating a
 
 An HTTP request consists of four components:
 
+![HTTP Request](/images/unit-1/http-req.webp)
+
+_Figure 1.6: Structure of an HTTP request showing the request line, headers, and body._
+
 1. **Request Line** — Contains three elements:
    - **Method (verb):** The action to be performed (e.g., GET, POST, PUT, DELETE).
    - **Request URI:** The path to the resource being requested.
@@ -179,6 +201,10 @@ An HTTP request consists of four components:
 3. **Blank Line** — A blank line separates the headers from the optional body.
 
 4. **Request Body (optional)** — Present in methods such as POST and PUT, the body contains data sent to the server (e.g., form inputs, file uploads, JSON payloads).
+
+![HTTP Request Example](/images/unit-1/http-req2.webp)
+
+_Figure 1.7: An example HTTP request with headers._
 
 #### HTTP Response Structure
 
@@ -203,9 +229,19 @@ An HTTP response consists of four components:
 
 4. **Response Body** — Contains the actual content requested by the client (e.g., HTML, JSON, an image).
 
+![HTTP Response](/images/unit-1/http-res.webp)
+
+_Figure 1.8: Structure of an HTTP response showing the status line, headers, and body._
+
+![HTTP Response Example](/images/unit-1/http-res2.webp)
+
+_Figure 1.9: An example HTTP response with headers and body content._
+
 #### HTTP Methods
 
 HTTP defines several methods (also called verbs) that specify the intended action on a resource:
+
+_Table 1.3: HTTP methods and their purposes._
 
 | Method      | Purpose            | Description                                                         |
 | :---------- | :----------------- | :------------------------------------------------------------------ |
@@ -216,8 +252,6 @@ HTTP defines several methods (also called verbs) that specify the intended actio
 | **DELETE**  | Remove data        | Deletes the specified resource                                      |
 | **HEAD**    | Retrieve headers   | Identical to GET but returns only headers, not the body             |
 | **OPTIONS** | Query capabilities | Describes the communication options available for the resource      |
-
-_Table 1.3: HTTP methods and their purposes._
 
 The **HEAD** method is particularly useful for:
 
@@ -290,6 +324,8 @@ A complete URL has the following syntax:
 https://www.example.com:443/path/to/resource.html?key1=val1&key2=val2#section
 ```
 
+_Table 1.4: Components of a URL._
+
 | Component                  | Example                  | Description                                                                                 |
 | :------------------------- | :----------------------- | :------------------------------------------------------------------------------------------ |
 | **Protocol (scheme)**      | `https://`               | Defines the method used to access the resource (e.g., `http`, `https`, `ftp`)               |
@@ -301,13 +337,13 @@ https://www.example.com:443/path/to/resource.html?key1=val1&key2=val2#section
 | **Query string**           | `?key1=val1&key2=val2`   | Key-value pairs providing parameters to the server; starts with `?`, pairs separated by `&` |
 | **Fragment**               | `#section`               | Points to a specific section within the document; not sent to the server                    |
 
-_Table 1.4: Components of a URL._
-
 The domain name is the combination of the subdomain, domain, and TLD (e.g., `www.example.com`). It serves as a human-readable address that maps to an IP address through the Domain Name System (DNS).
 
 #### URL Encoding
 
 Certain characters have special meaning within URLs and cannot appear literally. These characters must be percent-encoded (also called URL encoding) when used as data:
+
+_Table 1.5: Common URL-encoded characters._
 
 | Character | Encoded Form |
 | :-------- | :----------- |
@@ -315,8 +351,6 @@ Certain characters have special meaning within URLs and cannot appear literally.
 | `&`       | `%26`        |
 | `=`       | `%3D`        |
 | `#`       | `%23`        |
-
-_Table 1.5: Common URL-encoded characters._
 
 ### 1.2.5 DNS (Domain Name System)
 
@@ -338,6 +372,8 @@ When a user enters a URL into a browser, the following resolution process occurs
 
 DNS uses various record types to store different categories of information:
 
+_Table 1.6: Common DNS record types._
+
 | Record Type | Purpose                                                                    | Example                         |
 | :---------- | :------------------------------------------------------------------------- | :------------------------------ |
 | **A**       | Maps a domain to an IPv4 address                                           | `example.com → 192.0.2.1`       |
@@ -346,8 +382,6 @@ DNS uses various record types to store different categories of information:
 | **MX**      | Specifies the mail server responsible for receiving email for the domain   | Mail server for email routing   |
 | **TXT**     | Stores text-based data for verification, email security, and configuration | SPF, DKIM, domain verification  |
 | **NS**      | Identifies the authoritative nameservers for the domain                    | Nameserver delegation           |
-
-_Table 1.6: Common DNS record types._
 
 **SPF (Sender Policy Framework)** records specify which mail servers and IP addresses are authorised to send email on behalf of a domain. This mechanism prevents attackers from spoofing the domain in phishing emails.
 
@@ -507,14 +541,14 @@ In this example, `type="number"` restricts the input to numeric values, and `pla
 
 **Commonly used basic elements:**
 
+_Table 1.7: Basic HTML elements._
+
 | Element          | Description                                                  |
 | :--------------- | :----------------------------------------------------------- |
 | `<p>`            | Defines a paragraph of text                                  |
 | `<h1>` to `<h6>` | Defines headings, from largest (`<h1>`) to smallest (`<h6>`) |
 | `<br />`         | Inserts a line break (self-closing)                          |
 | `<hr />`         | Inserts a horizontal rule / thematic break (self-closing)    |
-
-_Table 1.7: Basic HTML elements._
 
 ### 1.3.4 Text Formatting Tags
 
@@ -622,6 +656,8 @@ Using semantic elements improves:
 
 The primary semantic layout elements are:
 
+_Table 1.8: HTML5 semantic layout elements._
+
 | Element     | Purpose                                                                                        |
 | :---------- | :--------------------------------------------------------------------------------------------- |
 | `<header>`  | Introductory content or navigation links, typically at the top of the page or section          |
@@ -631,8 +667,6 @@ The primary semantic layout elements are:
 | `<article>` | Self-contained content that could be independently distributed (e.g., a blog post, news story) |
 | `<aside>`   | Content tangentially related to the surrounding content (e.g., a sidebar)                      |
 | `<footer>`  | Footer content, typically containing copyright notices, contact information, or related links  |
-
-_Table 1.8: HTML5 semantic layout elements._
 
 ```html
 <header>
@@ -746,6 +780,8 @@ HTML forms collect user input and submit it to a server for processing. The `<fo
 
 HTML5 provides a comprehensive set of input types:
 
+_Table 1.9: HTML input types and their key attributes._
+
 | Input Type | Description                      | Key Attributes                |
 | :--------- | :------------------------------- | :---------------------------- |
 | `text`     | Single-line text input           | `maxlength`, `placeholder`    |
@@ -761,8 +797,6 @@ HTML5 provides a comprehensive set of input types:
 | `search`   | Search input                     | `placeholder`                 |
 | `submit`   | Submits the form                 | `value`                       |
 | `reset`    | Resets all form fields           | `value`                       |
-
-_Table 1.9: HTML input types and their key attributes._
 
 **Additional form elements:**
 
@@ -815,6 +849,8 @@ HTML tables organise data into rows and columns. Tables should be used for tabul
 
 A well-structured HTML table uses the following elements:
 
+_Table 1.10: HTML table elements._
+
 | Element     | Purpose                                             |
 | :---------- | :-------------------------------------------------- |
 | `<table>`   | Container for the entire table                      |
@@ -825,8 +861,6 @@ A well-structured HTML table uses the following elements:
 | `<tr>`      | Defines a table row                                 |
 | `<th>`      | Defines a header cell (bold and centred by default) |
 | `<td>`      | Defines a data cell                                 |
-
-_Table 1.10: HTML table elements._
 
 ```html
 <table>
@@ -918,6 +952,12 @@ This cell spans two rows. Importantly, subsequent rows should omit the cell in t
 
 _Listing 1.11: Table with colspan and rowspan attributes._
 
+The rendered output of Listing 1.11 is shown in Figure 1.10.
+
+![Table with rowspan and colspan](/images/unit-1/table-with-rowspan-colspan.webp)
+
+_Figure 1.10: Rendered output of the weekly schedule table using colspan and rowspan._
+
 Lists can be embedded within table cells to present structured data:
 
 ```html
@@ -939,6 +979,12 @@ Lists can be embedded within table cells to present structured data:
 ```
 
 _Listing 1.12: Lists embedded within table cells._
+
+The rendered output of Listing 1.12 is shown in Figure 1.11.
+
+![Table with list](/images/unit-1/table-with-list.webp)
+
+_Figure 1.11: Rendered output of a table with embedded ordered and unordered lists._
 
 ### 1.3.11 Inline Frames (iframe)
 
@@ -1090,6 +1136,8 @@ _Listing 1.19: Common metadata elements in the document head._
 
 **Key metadata attributes:**
 
+_Table 1.11: Common HTML metadata elements and their purposes._
+
 | Attribute            | Purpose                                                                                 |
 | :------------------- | :-------------------------------------------------------------------------------------- |
 | `charset`            | Specifies the character encoding (typically `UTF-8`)                                    |
@@ -1097,8 +1145,6 @@ _Listing 1.19: Common metadata elements in the document head._
 | `name="keywords"`    | Lists keywords for search engine indexing (largely deprecated by modern search engines) |
 | `name="author"`      | Identifies the document's author                                                        |
 | `name="viewport"`    | Controls the viewport behaviour on mobile devices; essential for responsive design      |
-
-_Table 1.11: Common HTML metadata elements and their purposes._
 
 The viewport meta tag is particularly important for responsive web design. Without it, mobile browsers render pages at a virtual desktop width and then scale down to fit the screen, resulting in text that is too small to read without zooming.
 

@@ -3,9 +3,9 @@ import weasyprint
 import os
 
 # ── CONFIG ──────────────────────────────────────────
-MD_FILE = "PROTOCOLS_HTML_CSS.md"       # your markdown file
+MD_FILE = "PROTOCOLS_HTML_CSS_rewritten.md"       # your markdown file
 CSS_FILE = "style.css"         # your stylesheet
-OUT_FILE = "textbook_b2.pdf"   # output PDF name
+OUT_FILE = "test_textbook.pdf"   # output PDF name
 TITLE = "Web Application Programming"
 AUTHOR = "Bidur Sapkota"
 YEAR = "2026"
