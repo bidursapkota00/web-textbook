@@ -1,0 +1,1163 @@
+# Chapter 1: Introduction to Web Application Programming
+
+---
+
+## 1.1 Overview of Web Applications and Evolution of Web Architecture
+
+### 1.1.1 The World Wide Web
+
+The World Wide Web (WWW), commonly referred to as the Web, is an information system that enables documents and other resources to be shared over the Internet. Invented by Tim Berners-Lee in 1989, the Web operates according to a set of standardised rules—most critically, the Hypertext Transfer Protocol (HTTP). Users access web resources through software applications known as web browsers, which render content described in markup languages such as HTML.
+
+It is important to distinguish the Web from the Internet itself. The Internet is the global network of interconnected computers, whereas the Web is one of several services that run on top of the Internet (others include email, FTP, and DNS).
+
+### 1.1.2 Web Applications
+
+A web application is a software program that executes on a web server and is accessed by users through a web browser over a network, typically the Internet. Unlike traditional desktop applications, web applications do not require installation on the user's device; the browser serves as the universal client.
+
+**Key characteristics of web applications include:**
+
+- **Platform independence** — Accessible from any device equipped with a standards-compliant browser, regardless of the underlying operating system.
+- **Centralised data storage** — Application data resides on the server, simplifying backup, recovery, and multi-user access.
+- **Automatic updates** — Because the application logic runs on the server, updates are deployed centrally without requiring action from end users.
+- **Network dependency** — A functioning network connection is generally required, although modern techniques such as service workers can provide limited offline capability.
+
+### 1.1.3 Evolution of the Web
+
+The Web has undergone several generational shifts since its inception, each characterised by distinct technological capabilities and user interaction models.
+
+**Web 1.0 (1990s–Early 2000s) — The Static Web.**
+
+The first generation of the Web consisted primarily of read-only content. Web pages were static HTML documents authored by webmasters and served unchanged to every visitor. Interactivity was minimal; the information flow was unidirectional, from server to client. Typical examples include early corporate websites and online brochures that functioned much like digital newspapers.
+
+**Web 2.0 (Mid-2000s–2010s) — The Dynamic and Social Web.**
+
+The second generation introduced user-generated content, rich user interfaces powered by technologies such as AJAX (Asynchronous JavaScript and XML), and two-way communication between clients and servers. Social networking platforms, collaborative editing tools, and media-sharing services defined this era. Notable examples include Facebook, YouTube, and Gmail. A significant concern that emerged during this period was the monetisation of user data by large corporations.
+
+**Web 3.0 (2010s–Present) — The Semantic and Intelligent Web.**
+
+The current generation aims to make web content machine-readable through semantic web technologies, where pages are structured and tagged so that automated agents can interpret their meaning. Artificial intelligence, machine learning, and personalisation algorithms are central to this generation. Emerging technologies include decentralised applications (dApps) built on blockchain platforms, and intelligent assistants such as voice-controlled search interfaces.
+
+| Factor            | Web 1.0 (Read)      | Web 2.0 (Social)        | Web 3.0 (Decentralised, AI)    |
+| :---------------- | :------------------ | :---------------------- | :----------------------------- |
+| **Content model** | Read-only, static   | User-generated, dynamic | Machine-readable, personalised |
+| **Interactivity** | Minimal             | Two-way communication   | Intelligent, adaptive          |
+| **Examples**      | Corporate brochures | Social networks, wikis  | Voice assistants, dApps        |
+
+_Table 1.1: Summary of Web generations and their defining characteristics._
+
+**Modern Web Application Trends.**
+
+Contemporary web development is characterised by several architectural and design paradigms:
+
+- **Single Page Applications (SPAs)** load a single HTML document and dynamically update content via JavaScript, eliminating full-page reloads.
+- **Progressive Web Apps (PWAs)** combine web and native application features, including offline access, push notifications, and device installation.
+- **Microservices architecture** decomposes applications into small, independently deployable services.
+- **Cloud-native applications** leverage cloud computing infrastructure for scalability and flexibility (e.g., Google Docs, Figma).
+- **API-first design** treats the application programming interface as the primary product, enabling diverse client applications to consume the same backend services.
+
+### 1.1.4 Evolution of Web Architecture
+
+The architectural patterns used to build web applications have evolved alongside the Web itself. Understanding these patterns is essential for selecting appropriate designs for different application requirements.
+
+**Monolithic Architecture.**
+
+In a monolithic architecture, the entire application—user interface, business logic, and data access—is built and deployed as a single, unified unit. This approach is straightforward for small-scale projects: development is simple, deployment involves a single artifact, and debugging is facilitated by the co-location of all code. However, monolithic systems become difficult to scale, as the entire application must be scaled even when only one component experiences high load. A single defect can potentially crash the entire system. WordPress is a well-known example of monolithic architecture.
+
+**Microservices Architecture.**
+
+Microservices decompose an application into small, independent services that communicate via APIs (commonly REST or gRPC). Each service manages its own data store and can be developed using a different technology stack. This approach enables high scalability and fault tolerance—the failure of one service does not necessarily bring down the entire application. However, microservices introduce significant operational complexity in areas such as DevOps, inter-service communication, and distributed monitoring. Netflix and Amazon are prominent adopters of this architecture.
+
+**Event-Driven Architecture (EDA).**
+
+In an event-driven architecture, services communicate indirectly by emitting and consuming events through a message broker (e.g., Apache Kafka, RabbitMQ). For example, an "Order Placed" event emitted by an order service can be consumed by an inventory service, a notification service, and an analytics service independently. This approach provides extreme decoupling, real-time responsiveness, and high throughput, but makes tracing the flow of logic across the system more difficult.
+
+**Serverless Architecture (Functions as a Service).** Serverless computing allows developers to write individual functions (e.g., AWS Lambda) triggered by events, while the cloud provider manages all server infrastructure. This model eliminates server management responsibilities and employs a pay-per-execution billing model. Drawbacks include cold start latency (the time required to initialise a container for the first invocation), potential vendor lock-in, and the distributed complexity inherent in decomposing logic into many discrete functions.
+
+| Architecture  | Strengths                                   | Weaknesses                                | Example         |
+| :------------ | :------------------------------------------ | :---------------------------------------- | :-------------- |
+| Monolithic    | Simple development, easy deployment         | Poor scalability, single point of failure | WordPress       |
+| Microservices | Scalable, fault-tolerant, independent teams | Operational complexity                    | Netflix, Amazon |
+| Event-Driven  | Decoupled, real-time, high throughput       | Hard to trace, complex infrastructure     | LinkedIn        |
+| Serverless    | No server management, cost-efficient        | Cold starts, vendor lock-in               | AWS Lambda apps |
+
+_Table 1.2: Comparison of web application architectural patterns._
+
+### 1.1.5 The Request/Response Model
+
+All web communication is governed by the request/response model: a client sends a request to a server, which processes the request and returns a response. Understanding this model is foundational to all subsequent topics in web application programming.
+
+**Basic (Static) Request/Response Procedure.**
+
+When a user navigates to a URL, the following sequence occurs:
+
+1. The user enters a URL (e.g., `http://server.com`) into the browser's address bar.
+2. The browser resolves the domain name to an IP address using DNS.
+3. The browser sends an HTTP request for the specified resource.
+4. The request traverses the Internet and reaches the target web server.
+5. The web server locates the requested resource (e.g., an HTML file) on its local storage.
+6. The web server returns the resource in an HTTP response.
+7. The browser renders the received document for display.
+
+For an average web page, this process is repeated for each embedded resource—images, stylesheets, scripts, and other linked files—resulting in multiple request/response cycles.
+
+**Dynamic Request/Response Procedure.**
+
+Modern web applications frequently generate content dynamically using server-side scripting languages and databases. In a typical dynamic scenario using PHP and MySQL:
+
+1. The user enters a URL into the browser.
+2. The browser resolves the domain and sends an HTTP request to the server.
+3. The web server receives the request and identifies the requested resource as a script file (e.g., a PHP file).
+4. The server passes the script to the PHP interpreter for execution.
+5. The PHP interpreter executes the script, which may contain SQL statements.
+6. SQL statements are forwarded to the MySQL database engine for processing.
+7. MySQL returns query results to the PHP interpreter.
+8. The PHP interpreter generates the final HTML output, incorporating database results.
+9. The web server returns the generated HTML to the browser.
+10. The browser renders the page.
+
+This dynamic model enables personalised, data-driven content delivery and is the foundation of virtually all modern web applications.
+
+---
+
+## 1.2 Client-Server Architecture, HTTP, HTTPS, URLs, DNS, and Web Browsers
+
+### 1.2.1 Client-Server Architecture
+
+**Client-server architecture** is a distributed computing model in which tasks and responsibilities are divided between two categories of participants: clients (service requesters) and servers (service providers).
+
+**The Client (Frontend)** is responsible for the user interface and presentation layer. It sends requests to the server, receives responses, and renders content for the user. Examples include web browsers and mobile applications.
+
+**The Server (Backend)** processes client requests, executes business logic, manages data storage and retrieval, and sends responses back to clients. Examples include web servers (Apache, Nginx) and database servers (MySQL, PostgreSQL).
+
+#### Tiered Architectures
+
+Client-server systems can be organised into multiple tiers, each encapsulating a distinct set of responsibilities:
+
+**Single-Tier (Monolithic) Architecture.** The user interface, application logic, and data storage all reside within a single unit, typically running on one machine. This model is suitable for simple, small-scale applications with limited complexity.
+
+**Two-Tier Architecture.** The application is divided into two layers: the client tier (handling the user interface and interactions) and the server tier (handling application logic, data processing, and storage). Communication between the two tiers occurs directly. This model is common in traditional client-server database applications.
+
+**Multi-Tier (N-Tier) Architecture.** The application is divided into three or more tiers, most commonly the presentation tier (client interface), the application tier (business logic), and the data tier (data storage and retrieval). Additional tiers may include caching layers, load balancers, message queues, and microservices. Multi-tier architectures offer superior scalability, flexibility, and modularity at the cost of increased design and maintenance complexity.
+
+**Advantages of Client-Server Architecture:**
+
+- Centralised management simplifies maintenance and strengthens security.
+- The architecture scales horizontally by adding clients or servers as needed.
+- Clients and servers can be developed and updated independently.
+- Centralised authentication and access control enhance security.
+- Data backup and recovery processes are streamlined.
+
+**Disadvantages of Client-Server Architecture:**
+
+- The server represents a single point of failure; if it becomes unavailable, all clients lose access.
+- Network congestion can degrade performance under heavy load.
+- Multi-tier systems introduce design and maintenance complexity.
+- Server infrastructure involves significant cost in hardware and maintenance.
+
+### 1.2.2 HTTP (Hypertext Transfer Protocol)
+
+**HTTP (Hypertext Transfer Protocol)** is the foundational application-layer protocol for communication on the World Wide Web. It defines how messages are formatted and transmitted between web browsers (clients) and web servers.
+
+**Key Features of HTTP:**
+
+- **Stateless protocol** — Each request is independent; the server retains no memory of previous requests from the same client.
+- **Request-response model** — Communication follows a strict pattern: the client sends a request, and the server returns a response.
+- **Text-based** — Messages are in a human-readable text format.
+- **Default port** — HTTP operates on TCP port 80.
+
+#### HTTP Request Structure
+
+An HTTP request consists of four components:
+
+1. **Request Line** — Contains three elements:
+   - **Method (verb):** The action to be performed (e.g., GET, POST, PUT, DELETE).
+   - **Request URI:** The path to the resource being requested.
+   - **HTTP version:** The protocol version (e.g., HTTP/1.1).
+
+2. **Request Headers** — Key-value pairs providing metadata about the request, such as the client's browser type (`User-Agent`), acceptable response formats (`Accept`), cookies, and authentication credentials.
+
+3. **Blank Line** — A blank line separates the headers from the optional body.
+
+4. **Request Body (optional)** — Present in methods such as POST and PUT, the body contains data sent to the server (e.g., form inputs, file uploads, JSON payloads).
+
+#### HTTP Response Structure
+
+An HTTP response consists of four components:
+
+1. **Status Line** — Contains:
+   - **HTTP version:** The protocol version used.
+   - **Status code:** A three-digit numeric code indicating the outcome (e.g., 200, 404, 500).
+   - **Reason phrase:** A brief text description of the status code (e.g., "OK", "Not Found").
+
+2. **Response Headers** — Key-value pairs providing metadata, including:
+   - `Content-Type` — The MIME type of the response body (e.g., `text/html`, `application/json`).
+   - `Content-Length` — The size of the response body in bytes.
+   - `Server` — Information about the web server software.
+   - `Date` — The date and time the response was generated.
+   - `Last-Modified` — When the resource was last changed.
+   - `ETag` — A unique identifier for a specific version of a resource, used for caching.
+   - `Accept-Ranges` — Indicates whether the server supports partial requests (e.g., for resumable downloads).
+   - `Connection` — Directs the client on connection handling (e.g., `close`, `keep-alive`).
+
+3. **Blank Line** — Separates headers from the body.
+
+4. **Response Body** — Contains the actual content requested by the client (e.g., HTML, JSON, an image).
+
+#### HTTP Methods
+
+HTTP defines several methods (also called verbs) that specify the intended action on a resource:
+
+| Method      | Purpose            | Description                                                         |
+| :---------- | :----------------- | :------------------------------------------------------------------ |
+| **GET**     | Retrieve data      | Requests a representation of a resource; read-only, no side effects |
+| **POST**    | Submit data        | Sends data to the server to create a new resource                   |
+| **PUT**     | Update data        | Replaces an existing resource entirely with the provided data       |
+| **PATCH**   | Partial update     | Modifies part of an existing resource                               |
+| **DELETE**  | Remove data        | Deletes the specified resource                                      |
+| **HEAD**    | Retrieve headers   | Identical to GET but returns only headers, not the body             |
+| **OPTIONS** | Query capabilities | Describes the communication options available for the resource      |
+
+_Table 1.3: HTTP methods and their purposes._
+
+The **HEAD** method is particularly useful for:
+
+- Checking whether a cached resource is still current, using conditional headers such as `If-Modified-Since` or `If-None-Match`.
+- Determining file size before initiating a download, allowing the client to confirm with the user.
+- Testing link validity without transferring the resource body.
+
+#### HTTP Status Codes
+
+HTTP status codes are three-digit numbers returned by the server to indicate the result of processing a request. They are grouped into five classes:
+
+**1xx — Informational Responses:**
+
+- **100 Continue** — The server has received the request headers and the client may proceed with sending the body. The client initiates this by including an `Expect: 100-continue` header, which is useful when uploading large files to avoid transmitting a large body that the server would reject based on the headers alone.
+- **101 Switching Protocols** — The server agrees to switch to the protocol requested by the client via the `Upgrade` header. The most common use is upgrading an HTTP connection to a WebSocket connection for real-time, bidirectional communication.
+
+**2xx — Success:**
+
+- **200 OK** — The request succeeded, and the server is returning the requested resource.
+- **201 Created** — The request succeeded, and a new resource was created (typical response to POST).
+- **204 No Content** — The request succeeded, but the server has no content to return (typical response to DELETE).
+
+**3xx — Redirection:**
+
+- **301 Moved Permanently** — The resource has been permanently moved to a new URI. Clients and search engines should update their references.
+- **302 Found (Temporary Redirect)** — The resource is temporarily available at a different URI. The client should continue using the original URI for future requests. This is useful for short-lived redirections, such as directing traffic from a permanent URL to a seasonal page.
+- **304 Not Modified** — The resource has not changed since the version specified by the client's conditional headers (`If-Modified-Since` or `If-None-Match`). The server returns no body, and the client should use its cached copy.
+
+**4xx — Client Errors:**
+
+- **400 Bad Request** — The request is malformed or contains invalid data.
+- **401 Unauthorized** — The client has not provided valid authentication credentials.
+- **403 Forbidden** — The client is authenticated but lacks the necessary permissions (e.g., a non-admin user attempting an admin operation).
+- **404 Not Found** — The requested resource does not exist at the specified URI.
+- **429 Too Many Requests** — The client has exceeded the allowed request rate (rate limiting).
+
+**5xx — Server Errors:**
+
+- **500 Internal Server Error** — A generic server-side error indicating that the server encountered an unexpected condition. Common causes include application crashes and incorrect file permissions.
+- **502 Bad Gateway** — A server acting as a reverse proxy or gateway received an invalid response from an upstream server. This commonly occurs in multi-layer architectures where a frontend server (e.g., Nginx) proxies requests to a backend application server.
+- **503 Service Unavailable** — The server is temporarily unable to handle requests due to overload or scheduled maintenance. The response often includes a `Retry-After` header indicating when the service is expected to resume (e.g., `Retry-After: 3600` for one hour).
+
+### 1.2.3 HTTPS (HTTP Secure)
+
+HTTPS (HTTP Secure) is the secure variant of HTTP. It employs TLS (Transport Layer Security) encryption to protect data transmitted between the client and server.
+
+**Key features of HTTPS:**
+
+- **Encryption** — All data exchanged between the client and server is encrypted, preventing eavesdropping by intermediaries.
+- **Authentication** — The server's identity is verified through a digital certificate issued by a trusted Certificate Authority (CA), using the SSL/TLS certificate infrastructure.
+- **Data integrity** — Cryptographic mechanisms ensure that data cannot be tampered with during transit without detection.
+- **Default port** — HTTPS operates on TCP port 443.
+
+**Benefits of HTTPS:**
+
+- Protects sensitive data such as passwords, financial information, and personal details.
+- Builds user trust through the browser's visual security indicators (e.g., the padlock icon).
+- Provides SEO benefits, as search engines such as Google rank HTTPS-enabled sites higher.
+- Is required for modern browser APIs such as geolocation, camera access, and service workers.
+
+### 1.2.4 URLs (Uniform Resource Locators)
+
+A URL (Uniform Resource Locator) is the address used to access a resource on the Web. Every resource accessible via HTTP or HTTPS is identified by a unique URL. Understanding the structure of URLs is essential for web development, API design, and debugging.
+
+#### Structure of a URL
+
+A complete URL has the following syntax:
+
+```
+https://www.example.com:443/path/to/resource.html?key1=val1&key2=val2#section
+```
+
+| Component                  | Example                  | Description                                                                                 |
+| :------------------------- | :----------------------- | :------------------------------------------------------------------------------------------ |
+| **Protocol (scheme)**      | `https://`               | Defines the method used to access the resource (e.g., `http`, `https`, `ftp`)               |
+| **Subdomain**              | `www`                    | An optional prefix to the domain name                                                       |
+| **Domain name**            | `example`                | The human-readable name of the host                                                         |
+| **Top-Level Domain (TLD)** | `.com`                   | The highest level in the DNS hierarchy (e.g., `.com`, `.org`, `.np`)                        |
+| **Port**                   | `:443`                   | The network port on the server; defaults to 80 for HTTP and 443 for HTTPS                   |
+| **Path**                   | `/path/to/resource.html` | The hierarchical location of the resource on the server                                     |
+| **Query string**           | `?key1=val1&key2=val2`   | Key-value pairs providing parameters to the server; starts with `?`, pairs separated by `&` |
+| **Fragment**               | `#section`               | Points to a specific section within the document; not sent to the server                    |
+
+_Table 1.4: Components of a URL._
+
+The domain name is the combination of the subdomain, domain, and TLD (e.g., `www.example.com`). It serves as a human-readable address that maps to an IP address through the Domain Name System (DNS).
+
+#### URL Encoding
+
+Certain characters have special meaning within URLs and cannot appear literally. These characters must be percent-encoded (also called URL encoding) when used as data:
+
+| Character | Encoded Form |
+| :-------- | :----------- |
+| Space     | `%20` or `+` |
+| `&`       | `%26`        |
+| `=`       | `%3D`        |
+| `#`       | `%23`        |
+
+_Table 1.5: Common URL-encoded characters._
+
+### 1.2.5 DNS (Domain Name System)
+
+The Domain Name System (DNS) is a hierarchical, distributed naming system that translates human-readable domain names (e.g., `www.example.com`) into the numerical IP addresses (e.g., `192.0.2.1`) that computers use to identify each other on the network. DNS is often described as "the phonebook of the Internet."
+
+#### DNS Resolution Process
+
+When a user enters a URL into a browser, the following resolution process occurs:
+
+1. **Browser cache check** — The browser checks its local cache for a recently resolved IP address.
+2. **Operating system cache check** — If not found, the OS-level DNS cache is consulted.
+3. **Recursive resolver query** — The request is forwarded to a recursive DNS resolver, typically operated by the user's Internet Service Provider (ISP).
+4. **Root nameserver** — The resolver queries a root nameserver, which directs it to the appropriate TLD nameserver (e.g., the `.com` nameserver).
+5. **TLD nameserver** — The TLD nameserver directs the resolver to the authoritative nameserver for the specific domain.
+6. **Authoritative nameserver** — The authoritative nameserver returns the IP address associated with the domain.
+7. **Connection established** — The browser uses the resolved IP address to establish a connection and request the resource.
+
+#### DNS Record Types
+
+DNS uses various record types to store different categories of information:
+
+| Record Type | Purpose                                                                    | Example                         |
+| :---------- | :------------------------------------------------------------------------- | :------------------------------ |
+| **A**       | Maps a domain to an IPv4 address                                           | `example.com → 192.0.2.1`       |
+| **AAAA**    | Maps a domain to an IPv6 address                                           | `example.com → 2001:0db8::1`    |
+| **CNAME**   | Creates an alias pointing to another domain                                | `www.example.com → example.com` |
+| **MX**      | Specifies the mail server responsible for receiving email for the domain   | Mail server for email routing   |
+| **TXT**     | Stores text-based data for verification, email security, and configuration | SPF, DKIM, domain verification  |
+| **NS**      | Identifies the authoritative nameservers for the domain                    | Nameserver delegation           |
+
+_Table 1.6: Common DNS record types._
+
+**SPF (Sender Policy Framework)** records specify which mail servers and IP addresses are authorised to send email on behalf of a domain. This mechanism prevents attackers from spoofing the domain in phishing emails.
+
+**DKIM (DomainKeys Identified Mail)** records publish public keys used to verify digital signatures attached to outgoing emails. The receiving mail server uses the public key to verify that the message was genuinely sent by the authorised mail service and has not been tampered with in transit.
+
+**Domain Verification** records are TXT records used to prove domain ownership to third-party services such as Google Analytics, Google Search Console, Facebook, and email providers.
+
+#### DNS Hierarchy
+
+The DNS namespace is organised as a hierarchical tree:
+
+```
+Root (.)
+  └── Top-Level Domain (.com, .org, .net, .np)
+      └── Second-Level Domain (example.com)
+          └── Subdomain (www.example.com)
+```
+
+Country-code TLDs (ccTLDs) such as `.np` (Nepal), `.uk` (United Kingdom), and `.jp` (Japan) are managed by national domain registries. Compound ccTLDs such as `.com.np` are also positioned at the TLD level in the DNS hierarchy.
+
+#### DNS Caching
+
+DNS responses are cached at multiple levels to improve performance and reduce query volume:
+
+- **Browser cache** — The browser stores recent DNS lookups for short-term reuse.
+- **Operating system cache** — The OS maintains a system-level DNS cache.
+- **ISP resolver cache** — The ISP's recursive resolver caches responses for all its users.
+- **TTL (Time to Live)** — Each DNS record includes a TTL value that specifies how long the record should be cached before a fresh query is required.
+
+### 1.2.6 Search Engines
+
+A search engine is a software system that discovers, indexes, and retrieves web content in response to user queries. Search engines are the primary mechanism through which users navigate the vast content of the Web.
+
+**The operation of a search engine involves three stages:**
+
+1. **Crawling** — Automated programs called bots (also known as spiders or crawlers) systematically browse the Web by following hyperlinks from one page to another, discovering new and updated content.
+
+2. **Indexing** — Discovered pages are analysed, categorised by keywords, freshness, and relevance, and stored in a massive searchable database called the index.
+
+3. **Ranking** — When a user submits a search query, the engine retrieves matching results from the index and ranks them using algorithms that consider relevance, authority, user engagement signals, and many other factors. The discipline of optimising web content for higher search engine rankings is known as Search Engine Optimisation (SEO).
+
+Major search engines include Google (dominant global market share), Bing (Microsoft), DuckDuckGo (privacy-focused), Baidu (China), and Yandex (Russia).
+
+### 1.2.7 Web Browsers
+
+A web browser is a software application that retrieves, presents, and enables navigation of information resources on the Web. Browsers interpret HTML, CSS, and JavaScript to render web pages visually for the user.
+
+Popular web browsers include Google Chrome, Mozilla Firefox, Apple Safari, Microsoft Edge, Opera, and Brave.
+
+#### Browser Architecture
+
+A modern web browser comprises several key components:
+
+**1. User Interface.** The visual elements the user interacts with directly, including the address bar, navigation buttons (back, forward, reload), bookmarks, and the tab interface.
+
+**2. Browser Engine.** Acts as a bridge between the user interface and the rendering engine. It translates user actions (e.g., entering a URL, clicking "Back") into commands for the rendering engine.
+
+**3. Rendering Engine.** Responsible for parsing HTML and CSS and displaying the resulting visual output. Different browsers use different rendering engines: Blink (Chrome, Edge, Opera), Gecko (Firefox), and WebKit (Safari).
+
+**4. Networking Component.** Handles all network communication, including HTTP/HTTPS requests, cookie management, and response caching.
+
+**5. JavaScript Engine.** Parses and executes JavaScript code embedded in or linked from web pages. Major JavaScript engines include V8 (Chrome) and SpiderMonkey (Firefox).
+
+**6. Data Storage.** Manages client-side data persistence mechanisms, including cookies, LocalStorage, SessionStorage, IndexedDB, and the Cache API.
+
+#### Browser Rendering Pipeline
+
+When a browser receives a web page, it processes the content through a multi-stage rendering pipeline:
+
+1. **HTML Parsing → DOM Construction.** The browser parses the HTML source code and constructs the Document Object Model (DOM), a tree-structured representation of the document's content and hierarchy.
+
+2. **CSS Parsing → CSSOM Construction.** Simultaneously, the browser parses all CSS rules and constructs the CSS Object Model (CSSOM), which defines the visual styles for each element.
+
+3. **Render Tree Construction.** The DOM and CSSOM are combined into a Render Tree, which contains only the elements that are actually visible on screen (excluding elements with `display: none`, for instance).
+
+4. **Layout (Reflow).** The browser calculates the exact position and dimensions of each element in the render tree based on the viewport size, CSS box model properties, and layout algorithms.
+
+5. **Painting.** The browser converts each element in the render tree into actual pixels on the screen.
+
+6. **Compositing.** For pages with complex visual effects (overlapping elements, transparency, 3D transforms), the browser composites multiple painted layers together to produce the final displayed image.
+
+#### Browser Features
+
+**Developer Tools.** Modern browsers include built-in developer tools that allow inspection of HTML/CSS, JavaScript debugging, network activity monitoring, and performance analysis. These tools are indispensable for web development and debugging.
+
+**Security Features.** Browsers implement multiple security mechanisms, including the same-origin policy (which restricts scripts from one origin from accessing resources from another), HTTPS enforcement, pop-up blockers, and phishing/malware protection.
+
+**Modern Web APIs.** Contemporary browsers support a rich set of APIs including:
+
+- **Progressive Web App (PWA)** support for installable, offline-capable web applications.
+- **WebRTC** for real-time peer-to-peer audio, video, and data communication.
+- **WebAssembly (Wasm)** for executing high-performance compiled code (e.g., from C++ or Rust) in the browser, enabling demanding applications such as games and video editors.
+- **Geolocation API** for accessing the user's geographical position.
+- **Notifications API** for sending push notifications.
+
+---
+
+## 1.3 HTML: Structure, Syntax, and Elements
+
+### 1.3.1 Introduction to HTML
+
+HTML (HyperText Markup Language) is the standard markup language used to define the structure and content of web pages. It uses a system of elements (defined by tags) and attributes to describe how text, images, links, forms, and other content should be organised within a document. HTML is not a programming language—it does not contain logic, loops, or conditional statements—but rather a declarative language that tells the browser _what_ content exists and _how_ it is structured.
+
+The current version, HTML5, introduced semantic elements, multimedia support, and numerous APIs that significantly expanded the capabilities of web pages.
+
+### 1.3.2 HTML Document Structure
+
+Every valid HTML document follows a standard structure:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Webpage</title>
+    <link rel="icon" href="images/favicon.ico" />
+    <style>
+      h1 {
+        font-size: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Welcome to my webpage</h1>
+  </body>
+</html>
+```
+
+_Listing 1.1: Basic HTML document structure._
+
+The components of this structure are as follows:
+
+- **`<!DOCTYPE html>`** — The document type declaration, which tells the browser that this is an HTML5 document.
+- **`<html lang="en">`** — The root element of the document. The `lang` attribute specifies the language of the content (English, in this case), which assists screen readers and search engines.
+- **`<head>`** — Contains metadata about the document that is not directly displayed on the page, including:
+  - **`<meta charset="UTF-8">`** — Specifies the character encoding, ensuring correct display of special characters and international text.
+  - **`<meta name="viewport" ...>`** — Configures responsive design settings, instructing the browser to set the viewport width to the device width and the initial zoom level to 1.0.
+  - **`<title>`** — Defines the page title, displayed in the browser tab and used by search engines.
+  - **`<link>`** — Links to external resources such as favicons and stylesheets.
+  - **`<style>`** — Contains embedded CSS rules.
+- **`<body>`** — Contains all content visible to the user.
+
+### 1.3.3 Tags and Attributes
+
+HTML uses tags to define elements. Most elements consist of an opening tag (e.g., `<p>`), content, and a closing tag (e.g., `</p>`). Some elements are self-closing (also called void elements) and do not have content or a closing tag (e.g., `<br />`, `<hr />`, `<img />`, `<input />`).
+
+Attributes provide additional information about elements and are specified within the opening tag using the syntax `attribute="value"`. For example:
+
+```html
+<input type="number" placeholder="Enter your age" />
+```
+
+_Listing 1.2: An input element with `type` and `placeholder` attributes._
+
+In this example, `type="number"` restricts the input to numeric values, and `placeholder="Enter your age"` displays hint text within the input field.
+
+**Commonly used basic elements:**
+
+| Element          | Description                                                  |
+| :--------------- | :----------------------------------------------------------- |
+| `<p>`            | Defines a paragraph of text                                  |
+| `<h1>` to `<h6>` | Defines headings, from largest (`<h1>`) to smallest (`<h6>`) |
+| `<br />`         | Inserts a line break (self-closing)                          |
+| `<hr />`         | Inserts a horizontal rule / thematic break (self-closing)    |
+
+_Table 1.7: Basic HTML elements._
+
+### 1.3.4 Text Formatting Tags
+
+HTML provides a variety of tags for formatting text. These are broadly divided into semantic tags and visual tags.
+
+Semantic formatting tags convey meaning in addition to visual styling:
+
+- **`<strong>`** — Indicates text of strong importance; rendered as bold by default. Screen readers may emphasise this text.
+- **`<em>`** — Indicates emphasis; rendered as italic by default. Screen readers may alter their intonation for this text.
+
+Visual formatting tags affect appearance only, without conveying additional meaning:
+
+- **`<b>`** — Renders text in bold.
+- **`<i>`** — Renders text in italic.
+
+Other formatting tags:
+
+- **`<mark>`** — Highlights text with a background colour, indicating relevance or importance.
+- **`<del>`** — Displays text with a strikethrough, indicating content that has been deleted or is no longer valid.
+- **`<ins>`** — Displays text with an underline, indicating content that has been inserted.
+
+```html
+<strong>This text carries strong importance</strong>
+<em>This text is emphasised</em>
+<mark>This text is highlighted</mark>
+<del>This text has been deleted</del>
+<ins>This text has been inserted</ins>
+```
+
+_Listing 1.3: Semantic and visual formatting tags._
+
+> Prefer semantic tags (`<strong>`, `<em>`) over purely visual tags (`<b>`, `<i>`) for better accessibility and SEO. Semantic tags enable assistive technologies such as screen readers to convey the author's intent to visually impaired users.
+
+### 1.3.5 Comments
+
+HTML comments allow developers to insert notes within the source code that are not rendered by the browser. Comments are useful for documentation, reminders, and temporarily disabling sections of code during development.
+
+```html
+<!-- This is a comment; it will not be displayed on the page -->
+<!-- TODO: Add login form -->
+<p>This paragraph is visible to users</p>
+```
+
+_Listing 1.4: HTML comments._
+
+The comment syntax is `<!-- comment text -->`. Comments are visible in the browser's "View Source" feature but do not appear in the rendered output.
+
+### 1.3.6 Hyperlinks
+
+The anchor element (`<a>`) creates hyperlinks that enable navigation between web pages, websites, and sections within a page. Hyperlinks are a defining feature of the Web.
+
+External Links point to resources on other websites:
+
+```html
+<a href="https://www.youtube.com">Visit YouTube</a>
+```
+
+Internal Links point to other pages within the same website:
+
+```html
+<a href="about_us.html">About Us</a>
+```
+
+**Link Attributes:**
+
+- **`href`** — Specifies the URL of the link's destination. This is the only required attribute.
+- **`target`** — Controls where the linked resource is displayed:
+  - `_self` (default) — Opens in the same tab.
+  - `_blank` — Opens in a new tab or window.
+
+#### Bookmark Links
+
+Bookmark links (also called fragment links) allow navigation to specific sections within the same page. The link's `href` attribute references an element's `id` attribute, prefixed with `#`:
+
+```html
+<!-- Navigation link -->
+<a href="#introduction">Jump to Introduction</a>
+
+<!-- Target section (further down the page) -->
+<h2 id="introduction">Introduction</h2>
+<p>This section will be scrolled into view when the link is clicked.</p>
+```
+
+_Listing 1.5: Bookmark link and its target element._
+
+Bookmark links are particularly useful for navigating long documents and creating in-page tables of contents.
+
+#### Email Links
+
+The `mailto:` scheme creates links that open the user's default email client:
+
+```html
+<a href="mailto:info@example.com">Send Email</a>
+```
+
+### 1.3.7 Semantic HTML Elements
+
+Semantic elements are HTML5 elements that describe the _purpose_ and _meaning_ of their content, as opposed to generic container elements like `<div>` and `<span>` that carry no inherent meaning.
+
+Using semantic elements improves:
+
+- **Accessibility** — Screen readers and assistive technologies can understand the page structure.
+- **SEO** — Search engines can better understand and index the content.
+- **Maintainability** — Developers can understand the page layout by reading the markup.
+
+The primary semantic layout elements are:
+
+| Element     | Purpose                                                                                        |
+| :---------- | :--------------------------------------------------------------------------------------------- |
+| `<header>`  | Introductory content or navigation links, typically at the top of the page or section          |
+| `<nav>`     | A section containing navigation links                                                          |
+| `<main>`    | The dominant content of the document; should appear only once per page                         |
+| `<section>` | A thematic grouping of content, typically with a heading                                       |
+| `<article>` | Self-contained content that could be independently distributed (e.g., a blog post, news story) |
+| `<aside>`   | Content tangentially related to the surrounding content (e.g., a sidebar)                      |
+| `<footer>`  | Footer content, typically containing copyright notices, contact information, or related links  |
+
+_Table 1.8: HTML5 semantic layout elements._
+
+```html
+<header>
+  <h1>Website Title</h1>
+  <nav>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>Introduction</h2>
+    <p>Introductory content goes here.</p>
+  </section>
+
+  <section>
+    <h2>Articles</h2>
+    <article>
+      <h3>Article Title</h3>
+      <p>Article content goes here.</p>
+    </article>
+  </section>
+
+  <aside>
+    <h2>Related Information</h2>
+    <p>Supplementary content relevant to the main content.</p>
+  </aside>
+</main>
+
+<footer>
+  <p>&copy; 2024 My Website. All rights reserved.</p>
+</footer>
+```
+
+_Listing 1.6: Page structure using semantic HTML5 elements._
+
+### 1.3.8 Lists
+
+HTML supports two primary list types and a third specialised type:
+
+**Unordered Lists (`<ul>`)** present items with bullet markers. The `type` attribute (deprecated in HTML5 in favour of CSS) can specify the marker style:
+
+| `type` Value | Marker Style            |
+| :----------- | :---------------------- |
+| `disc`       | Filled circle (default) |
+| `square`     | Filled square           |
+| `circle`     | Hollow circle           |
+
+**Ordered Lists (`<ol>`)** present items with sequential markers. The `type` attribute controls the numbering scheme:
+
+| `type` Value | Numbering Style                       |
+| :----------- | :------------------------------------ |
+| `1`          | Arabic numerals (1, 2, 3) — default   |
+| `A`          | Uppercase letters (A, B, C)           |
+| `a`          | Lowercase letters (a, b, c)           |
+| `I`          | Uppercase Roman numerals (I, II, III) |
+| `i`          | Lowercase Roman numerals (i, ii, iii) |
+
+**List Items (`<li>`)** define individual entries within either list type.
+
+```html
+<ul type="square">
+  <li>First item</li>
+  <li>Second item</li>
+  <li>Third item</li>
+</ul>
+
+<ol type="A">
+  <li>First item</li>
+  <li>Second item</li>
+  <li>Third item</li>
+</ol>
+```
+
+_Listing 1.7: Unordered and ordered lists with type attributes._
+
+Lists are commonly used within `<nav>` elements to construct site navigation menus:
+
+```html
+<nav>
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/about">About</a></li>
+    <li><a href="/contact">Contact</a></li>
+  </ul>
+</nav>
+```
+
+_Listing 1.8: Navigation menu implemented with an unordered list._
+
+### 1.3.9 Forms and Input Elements
+
+HTML forms collect user input and submit it to a server for processing. The `<form>` element serves as the container, and various `<input>` types provide different input mechanisms.
+
+#### The Form Element
+
+```html
+<form action="/submit" method="post">
+  <!-- form controls go here -->
+</form>
+```
+
+- **`action`** — Specifies the URL to which form data is submitted.
+- **`method`** — Specifies the HTTP method: `get` (appends data to URL) or `post` (sends data in the request body).
+
+#### Input Types
+
+HTML5 provides a comprehensive set of input types:
+
+| Input Type | Description                      | Key Attributes                |
+| :--------- | :------------------------------- | :---------------------------- |
+| `text`     | Single-line text input           | `maxlength`, `placeholder`    |
+| `number`   | Numeric input with spinner       | `min`, `max`, `step`          |
+| `password` | Text input that masks characters | `minlength`, `maxlength`      |
+| `email`    | Validates email format           | `placeholder`                 |
+| `checkbox` | Boolean toggle                   | `checked`                     |
+| `radio`    | Single selection from a group    | `name` (groups buttons), `id` |
+| `date`     | Date picker                      | `min`, `max`                  |
+| `time`     | Time picker                      | —                             |
+| `color`    | Colour picker                    | —                             |
+| `file`     | File upload                      | `accept`, `multiple`          |
+| `search`   | Search input                     | `placeholder`                 |
+| `submit`   | Submits the form                 | `value`                       |
+| `reset`    | Resets all form fields           | `value`                       |
+
+_Table 1.9: HTML input types and their key attributes._
+
+**Additional form elements:**
+
+- **`<label>`** — Associates descriptive text with a form control. The `for` attribute should match the `id` of the associated input.
+- **`<select>`** — Creates a dropdown menu; contains `<option>` elements.
+- **`<textarea>`** — Creates a multi-line text input; `rows` and `cols` attributes specify dimensions.
+
+```html
+<form action="#" method="post">
+  <label for="name">Name:</label><br />
+  <input type="text" id="name" name="name" required /><br /><br />
+
+  <label for="age">Age:</label><br />
+  <input type="number" id="age" name="age" required /><br /><br />
+
+  <label for="email">Email:</label><br />
+  <input type="email" id="email" name="email" required /><br /><br />
+
+  <label for="course">Course of Study:</label><br />
+  <select id="course" name="course" required>
+    <option value="">Select a course</option>
+    <option value="science">Science</option>
+    <option value="math">Math</option>
+    <option value="english">English</option></select
+  ><br /><br />
+
+  <label>Gender:</label><br />
+  <label for="male">Male</label>
+  <input id="male" type="radio" name="gender" /><br />
+  <label for="female">Female</label>
+  <input id="female" type="radio" name="gender" /><br /><br />
+
+  <label for="message">Message:</label><br />
+  <textarea id="message" name="message" rows="4" cols="40"></textarea>
+  <br /><br />
+
+  <button type="submit">Submit</button>
+</form>
+```
+
+_Listing 1.9: A student information form demonstrating various input types._
+
+> **Note:** The `required` attribute enforces client-side validation, preventing form submission if the field is empty. The `name` attribute on radio buttons groups them so that only one option within the group can be selected.
+
+### 1.3.10 Tables
+
+HTML tables organise data into rows and columns. Tables should be used for tabular data (not for page layout, which should be handled with CSS).
+
+#### Table Structure
+
+A well-structured HTML table uses the following elements:
+
+| Element     | Purpose                                             |
+| :---------- | :-------------------------------------------------- |
+| `<table>`   | Container for the entire table                      |
+| `<caption>` | Title or description of the table                   |
+| `<thead>`   | Groups the header row(s)                            |
+| `<tbody>`   | Groups the data rows                                |
+| `<tfoot>`   | Groups the footer row(s)                            |
+| `<tr>`      | Defines a table row                                 |
+| `<th>`      | Defines a header cell (bold and centred by default) |
+| `<td>`      | Defines a data cell                                 |
+
+_Table 1.10: HTML table elements._
+
+```html
+<table>
+  <caption>
+    Student Records
+  </caption>
+  <thead>
+    <tr>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Gender</th>
+      <th>Year of Birth</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Albert</td>
+      <td>Einstein</td>
+      <td>Male</td>
+      <td>1879</td>
+    </tr>
+    <tr>
+      <td>Stephen</td>
+      <td>Hawking</td>
+      <td>Male</td>
+      <td>1942</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="4">End of records</td>
+    </tr>
+  </tfoot>
+</table>
+```
+
+_Listing 1.10: A well-structured HTML table with caption, thead, tbody, and tfoot._
+
+#### Cell Spanning: `colspan` and `rowspan`
+
+The `colspan` and `rowspan` attributes allow a single cell to span multiple columns or rows, respectively.
+
+**`colspan`** makes a cell extend horizontally across multiple columns:
+
+```html
+<th colspan="4">Weekly Schedule</th>
+```
+
+This cell spans four columns, covering the full width of a four-column table.
+
+**`rowspan`** makes a cell extend vertically across multiple rows:
+
+```html
+<td rowspan="2"><b>Team Meeting</b></td>
+```
+
+This cell spans two rows. Importantly, subsequent rows should omit the cell in the column that is already occupied by the spanning cell.
+
+```html
+<table>
+  <tr>
+    <th colspan="4">Weekly Schedule</th>
+  </tr>
+  <tr>
+    <th>Time</th>
+    <th>Monday</th>
+    <th>Tuesday</th>
+    <th>Wednesday</th>
+  </tr>
+  <tr>
+    <td>9:00 AM</td>
+    <td rowspan="2"><b>Team Meeting</b></td>
+    <td>Development</td>
+    <td>Development</td>
+  </tr>
+  <tr>
+    <td>10:00 AM</td>
+    <!-- Monday cell omitted: occupied by rowspan above -->
+    <td>Code Review</td>
+    <td rowspan="2"><b>Workshop</b></td>
+  </tr>
+  <tr>
+    <td>11:00 AM</td>
+    <td colspan="2"><b>Lunch Break</b></td>
+    <!-- Wednesday cell omitted: occupied by rowspan above -->
+  </tr>
+</table>
+```
+
+_Listing 1.11: Table with colspan and rowspan attributes._
+
+Lists can be embedded within table cells to present structured data:
+
+```html
+<table>
+  <tr>
+    <th>Drinks</th>
+    <th>Snacks</th>
+  </tr>
+  <tr>
+    <td>
+      <ol>
+        <li>Coke</li>
+        <li>Sprite</li>
+      </ol>
+    </td>
+    <td>Momo</td>
+  </tr>
+</table>
+```
+
+_Listing 1.12: Lists embedded within table cells._
+
+### 1.3.11 Inline Frames (iframe)
+
+The `<iframe>` element embeds another HTML document within the current document. It creates an inline browsing context, allowing content from an external source to be displayed within the page.
+
+```html
+<iframe
+  src="https://www.example.com"
+  title="Example Website"
+  width="600"
+  height="400"
+>
+  Your browser does not support inline frames.
+</iframe>
+```
+
+_Listing 1.13: Basic iframe embedding an external website._
+
+**Key attributes:**
+
+- **`src`** — The URL of the document to embed.
+- **`title`** — A description of the embedded content (important for accessibility).
+- **`width` / `height`** — The dimensions of the iframe in pixels.
+
+The text between the opening and closing `<iframe>` tags serves as fallback content, displayed only by browsers that do not support the element.
+
+> **Security Note:** Embedding third-party content via iframes introduces potential security risks, including clickjacking. Many websites use the `X-Frame-Options` HTTP header or the `frame-ancestors` Content Security Policy directive to prevent their content from being embedded in iframes on other sites.
+
+### 1.3.12 Multimedia Elements
+
+HTML5 introduced native elements for embedding multimedia content without requiring third-party plugins.
+
+#### Images
+
+The `<img>` element displays an image. It is a self-closing element with no content.
+
+```html
+<img
+  src="images/building.webp"
+  height="300"
+  alt="An image of the Brandenburg Gate in Berlin"
+/>
+```
+
+_Listing 1.14: Image element with src, height, and alt attributes._
+
+**Key attributes:**
+
+- **`src`** — The path or URL to the image file.
+- **`alt`** — Alternative text describing the image. Essential for accessibility (screen readers) and displayed when the image cannot be loaded. Also used by search engines for indexing.
+- **`height` / `width`** — Dimensions of the image. Specifying one allows the browser to calculate the other proportionally.
+
+#### Audio
+
+The `<audio>` element embeds sound content:
+
+```html
+<audio controls autoplay loop>
+  <source src="audio.mp3" type="audio/mpeg" />
+  Your browser does not support the audio element.
+</audio>
+```
+
+_Listing 1.15: Audio element with controls, autoplay, and loop attributes._
+
+**Key attributes:**
+
+- **`controls`** — Displays playback controls (play, pause, volume).
+- **`autoplay`** — Begins playback automatically when the page loads (may be blocked by browser policies).
+- **`loop`** — Restarts playback from the beginning when it reaches the end.
+
+The `<source>` element specifies the audio file and its MIME type. Common MIME types include `audio/mpeg` (.mp3), `audio/ogg` (.ogg), and `audio/wav` (.wav). Multiple `<source>` elements can be provided for browser compatibility.
+
+#### Video
+
+The `<video>` element embeds video content:
+
+```html
+<video width="320" height="240" controls>
+  <source src="movie.mp4" type="video/mp4" />
+  <source src="movie.ogg" type="video/ogg" />
+  Your browser does not support the video tag.
+</video>
+```
+
+_Listing 1.16: Video element with multiple source formats for cross-browser compatibility._
+
+Multiple `<source>` elements allow the browser to select the first format it supports.
+
+**Embedding External Videos.**
+
+Videos from platforms such as YouTube are typically embedded using `<iframe>` rather than the `<video>` element:
+
+```html
+<iframe
+  width="560"
+  height="315"
+  src="https://www.youtube.com/embed/VIDEO_ID"
+  title="YouTube video player"
+  frameborder="0"
+  allow="picture-in-picture"
+  allowfullscreen
+></iframe>
+```
+
+_Listing 1.17: Embedding a YouTube video using an iframe._
+
+Query parameters can be appended to the YouTube embed URL to control playback behaviour: `?autoplay=1&mute=1&controls=0&start=6&loop=1`.
+
+### 1.3.13 Tooltips
+
+The `title` attribute, available on virtually all HTML elements, provides a tooltip - a small pop-up text box that appears when the user hovers the mouse pointer over the element.
+
+```html
+<p title="This is a tooltip">Hover over this text to see a tooltip.</p>
+
+<img
+  src="image.jpg"
+  alt="Description"
+  title="Additional information on hover"
+/>
+
+<a href="https://example.com" title="Click to visit Example.com"
+  >Link with tooltip</a
+>
+```
+
+_Listing 1.18: Tooltips using the title attribute on various elements._
+
+Tooltips provide supplementary information and can improve accessibility by offering additional context for screen readers.
+
+### 1.3.14 Metadata
+
+**Metadata** is data about data. In HTML, metadata resides within the `<head>` element and provides information _about_ the document to browsers, search engines, and other web services. Metadata is not displayed on the page.
+
+The `<meta>` element defines metadata using `name` and `content` attribute pairs:
+
+```html
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="An introduction to web programming" />
+  <meta name="keywords" content="HTML, CSS, web development" />
+  <meta name="author" content="Author Name" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+```
+
+_Listing 1.19: Common metadata elements in the document head._
+
+**Key metadata attributes:**
+
+| Attribute            | Purpose                                                                                 |
+| :------------------- | :-------------------------------------------------------------------------------------- |
+| `charset`            | Specifies the character encoding (typically `UTF-8`)                                    |
+| `name="description"` | Provides a summary of the page for search engine result snippets                        |
+| `name="keywords"`    | Lists keywords for search engine indexing (largely deprecated by modern search engines) |
+| `name="author"`      | Identifies the document's author                                                        |
+| `name="viewport"`    | Controls the viewport behaviour on mobile devices; essential for responsive design      |
+
+_Table 1.11: Common HTML metadata elements and their purposes._
+
+The viewport meta tag is particularly important for responsive web design. Without it, mobile browsers render pages at a virtual desktop width and then scale down to fit the screen, resulting in text that is too small to read without zooming.
+
+---
+
+## Exercises for Chapter 1
+
+### Section 1.1 Exercises
+
+**Exercise 1.1.** Define the term "web application" and list four key characteristics that distinguish web applications from traditional desktop applications.
+
+**Exercise 1.2.** Compare and contrast Web 1.0, Web 2.0, and Web 3.0 in terms of content model, interactivity, and representative examples.
+
+**Exercise 1.3.** Explain the difference between monolithic and microservices architectures. Under what circumstances would each be appropriate?
+
+**Exercise 1.4.** Describe the basic request/response procedure that occurs when a user navigates to a static web page. How does this procedure differ for dynamically generated pages?
+
+### Section 1.2 Exercises
+
+**Exercise 1.5.** Explain the difference between two-tier and multi-tier client-server architectures. Provide an example scenario where a multi-tier architecture would be preferred.
+
+**Exercise 1.6.** List and describe the four components of an HTTP request. Which component is optional, and under what circumstances is it included?
+
+**Exercise 1.7.** For each of the following HTTP status codes, state the class (1xx–5xx), the standard name, and a scenario in which it would be returned: 200, 301, 401, 404, 500.
+
+**Exercise 1.8.** Explain the purpose of the HEAD HTTP method and describe two practical use cases.
+
+**Exercise 1.9.** Explain how HTTPS differs from HTTP. Why is HTTPS necessary for modern web applications?
+
+**Exercise 1.10.** Draw and label all components of the following URL: `https://www.example.com:443/products/shoes?color=red&size=10#reviews`
+
+**Exercise 1.11.** Describe the DNS resolution process from the moment a user types a URL into the browser to the browser establishing a connection with the web server.
+
+**Exercise 1.12.** What is the purpose of SPF and DKIM DNS records? How do they contribute to email security?
+
+**Exercise 1.13.** List and explain the six stages of the browser rendering pipeline.
+
+### Section 1.3 Exercises
+
+**Exercise 1.14.** Write an HTML document that demonstrates the basic document structure, including the DOCTYPE declaration, html, head, and body elements, with appropriate metadata.
+
+**Exercise 1.15.** Create an HTML page with a paragraph using `<p>` and `<h1>` elements. Apply `<strong>` to the first word of every sentence and `<em>` to all capital letters.
+
+**Exercise 1.16.** Explain the difference between semantic tags (`<strong>`, `<em>`) and visual tags (`<b>`, `<i>`). Why are semantic tags preferred in modern web development?
+
+**Exercise 1.17.** Write an HTML page that uses sectioning elements (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`) to create a properly structured layout.
+
+**Exercise 1.18.** What are the attributes of the `<ol>` and `<ul>` list tags? Explain each with an example.
+
+**Exercise 1.19.** Write an HTML code snippet to create a form that collects student information including name (text field), age (number field), email (email field), and course of study (select field with options: Science, Math, and English). The form should have proper labels and a submit button.
+
+**Exercise 1.20.** Write an HTML table with columns for ID, Name, Address, and Age, with a header row and six empty data rows. Apply CSS to add borders and collapse them.
+
+**Exercise 1.21.** Explain the `colspan` and `rowspan` attributes with examples. Create a weekly schedule table that uses both attributes.
+
+**Exercise 1.22.** Create an HTML page containing a paragraph with an embedded iframe. Set the iframe source to a URL of your choice, with height 200px and width 400px.
+
+**Exercise 1.23.** Write an HTML script to insert an audio file into an HTML page using the `controls`, `autoplay`, and `loop` attributes.
+
+**Exercise 1.24.** Create an HTML page with `<header>`, `<article>`, and `<footer>` elements. Insert a mailto link in the footer and set appropriate keywords using the `<meta>` tag.
+
+---
