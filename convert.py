@@ -41,17 +41,7 @@ html = f"""<!DOCTYPE html>
     <style>{css_content}</style>
 </head>
 <body>
-
-    <!-- TITLE PAGE -->
-    <div class="title-page">
-        <h1>{TITLE}</h1>
-        <p><strong>{AUTHOR}</strong></p>
-        <p>{YEAR}</p>
-    </div>
-
-    <!-- CONTENT -->
     {body_html}
-
 </body>
 </html>"""
 

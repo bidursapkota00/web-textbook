@@ -215,28 +215,6 @@ hr {
   margin: 28px 0;
 }
 
-/* ---------- TITLE PAGE ---------- */
-.title-page {
-  text-align: center;
-  padding-top: 60mm;
-  page-break-after: always;
-}
-
-.title-page h1 {
-  font-size: 24pt;
-  border: none;
-  page-break-before: avoid;
-  margin-bottom: 10px;
-  color: #000;
-}
-
-.title-page p {
-  font-size: 11pt;
-  color: #000;
-  text-align: center;
-  margin: 6px 0;
-}
-
 /* ---------- STRONG / BOLD ---------- */
 strong {
   font-weight: 700;
