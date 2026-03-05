@@ -10,17 +10,7 @@
 
 /* RIGHT-HAND (odd) pages — binding on the LEFT */
 @page :right {
-  margin: 25mm 20mm 28mm 28mm;
-
-  @top-center {
-    content: "Web Application Programming";
-    font-family: "Georgia", serif;
-    font-size: 8pt;
-    color: #555;
-    padding-bottom: 4px;
-    border-bottom: 0.5pt solid #999;
-    width: 100%;
-  }
+  margin: 15mm 15mm 20mm 24mm;
 
   @bottom-right {
     content: counter(page);
@@ -32,36 +22,9 @@
 
 /* LEFT-HAND (even) pages — binding on the RIGHT */
 @page :left {
-  margin: 25mm 28mm 28mm 20mm;
-
-  @top-center {
-    content: "Web Application Programming";
-    font-family: "Georgia", serif;
-    font-size: 8pt;
-    color: #555;
-    padding-bottom: 4px;
-    border-bottom: 0.5pt solid #999;
-    width: 100%;
-  }
+  margin: 15mm 24mm 20mm 15mm;
 
   @bottom-left {
-    content: counter(page);
-    font-family: "Georgia", serif;
-    font-size: 8pt;
-    color: #000;
-  }
-}
-
-/* FIRST PAGE of each chapter — no header */
-@page :first {
-  margin: 30mm 20mm 28mm 28mm;
-
-  @top-center {
-    content: "";
-    border: none;
-  }
-
-  @bottom-center {
     content: counter(page);
     font-family: "Georgia", serif;
     font-size: 8pt;
@@ -185,7 +148,7 @@ table {
   border-collapse: collapse;
   margin: 16px 0;
   font-size: 9pt;
-  page-break-inside: avoid;
+  page-break-inside: auto;
 }
 
 th {
@@ -202,6 +165,10 @@ td {
   padding: 7px 10px;
   border: 1px solid #000;
   vertical-align: top;
+}
+
+tr {
+  page-break-inside: avoid;
 }
 
 tr:nth-child(even) {
@@ -239,12 +206,6 @@ img {
   margin: 14px auto;
   border: 1.5px solid #000;
   border-radius: 0;
-}
-
-/* ---------- FIGURE CAPTIONS ---------- */
-/* Italic captions below figures / above tables */
-em {
-  /* Keep default italic styling */
 }
 
 /* ---------- HORIZONTAL RULE ---------- */
