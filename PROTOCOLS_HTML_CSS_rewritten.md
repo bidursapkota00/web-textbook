@@ -1835,8 +1835,8 @@ Bootstrap uses a 12-column grid system (not to be confused with CSS Grid). A `ro
 <!-- Responsive: full-width on mobile, sidebar/main on medium+ screens -->
 <div class="container">
   <div class="row">
-    <div class="col-12 col-md-4">Sidebar</div>
-    <div class="col-12 col-md-8">Main Content</div>
+    <div class="col-12 col-md-4 bg-primary">Sidebar</div>
+    <div class="col-12 col-md-8 bg-secondary">Main Content</div>
   </div>
 </div>
 ```
@@ -1948,6 +1948,9 @@ _Listing 1.29: Initial HTML setup with Google Fonts, Font Awesome, and global st
 `globals.css` resets default browser styles and establishes baseline typography:
 
 ```css
+* {
+  box-sizing: border-box;
+}
 html {
   scroll-behavior: smooth;
 }
@@ -2007,16 +2010,25 @@ The hero section uses a full-viewport background image, Flexbox for centring, an
   font-weight: 700;
   margin-bottom: 20px;
 }
+.hero__edu {
+  font-family: "Quicksand", sans-serif;
+  line-height: 1.5;
+  margin-bottom: 50px;
+  font-weight: 300;
+  color: black;
+}
 .hero__btn {
   width: 300px;
   font-size: 12px;
   letter-spacing: 2px;
+  font-weight: normal;
+  padding: 10px 15px;
   text-transform: uppercase;
   font-family: "Quicksand", sans-serif;
+  border-radius: 2px;
   border: 1px solid black;
-  background-color: transparent;
-  padding: 10px 15px;
   cursor: pointer;
+  background-color: transparent;
 }
 ```
 
