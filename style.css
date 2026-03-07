@@ -10,7 +10,14 @@
 
 /* RIGHT-HAND (odd) pages — binding on the LEFT */
 @page :right {
-  margin: 15mm 15mm 20mm 24mm;
+  margin: 15mm 10mm 15mm 20mm;
+
+  @top-right {
+    content: "Web Application Programming By Bidur Sapkota";
+    font-family: "Georgia", serif;
+    font-size: 8pt;
+    color: #555;
+  }
 
   @bottom-right {
     content: counter(page);
@@ -22,7 +29,14 @@
 
 /* LEFT-HAND (even) pages — binding on the RIGHT */
 @page :left {
-  margin: 15mm 24mm 20mm 15mm;
+  margin: 15mm 20mm 15mm 10mm;
+
+  @top-left {
+    content: "Web Application Programming By Bidur Sapkota";
+    font-family: "Georgia", serif;
+    font-size: 8pt;
+    color: #555;
+  }
 
   @bottom-left {
     content: counter(page);

@@ -1207,3 +1207,1071 @@ The viewport meta tag is particularly important for responsive web design. Witho
 **Exercise 1.24.** Create an HTML page with `<header>`, `<article>`, and `<footer>` elements. Insert a mailto link in the footer and set appropriate keywords using the `<meta>` tag.
 
 ---
+
+## 1.4 CSS (Cascading Style Sheets)
+
+CSS (Cascading Style Sheets) is a style sheet language used to describe the presentation of a document written in a markup language such as HTML. It separates a document's visual presentation from its structural content, enabling developers to control typography, colour, spacing, layout, and responsiveness from a single location. Together with HTML and JavaScript, CSS is one of the three core technologies of the World Wide Web.
+
+### 1.4.1 Adding CSS to HTML
+
+CSS can be applied to an HTML document in three ways:
+
+- **Inline CSS** — Applied directly to an element via the `style` attribute (e.g., `<h2 style="color: blue;">`). Inline styles have the highest specificity.
+- **Internal CSS** — Written inside a `<style>` element in the document's `<head>`. Affects only the current document.
+- **External CSS** — Written in a separate `.css` file and linked via `<link rel="stylesheet" href="style.css">`. This is the preferred method for maintainability and reuse.
+
+**Specificity priority:** Inline CSS overrides internal and external CSS. When internal and external stylesheets conflict, the one declared last in the document takes precedence.
+
+```html
+<head>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    h2 {
+      color: green;
+      background-color: black;
+    }
+  </style>
+</head>
+<body>
+  <h2>Styled by internal CSS</h2>
+  <h2 style="color: blue; background: yellow;">Styled by inline CSS</h2>
+</body>
+```
+
+_Listing 1.13: Internal CSS (green text) is overridden by inline CSS (blue text) on the second heading._
+
+### 1.4.2 Selectors
+
+CSS selectors target HTML elements for styling. The principal selector types are:
+
+_Table 1.12: CSS selector types._
+
+| Selector  | Syntax               | Specificity | Description                                                |
+| :-------- | :------------------- | :---------- | :--------------------------------------------------------- |
+| Universal | `*`                  | Lowest      | Selects all elements                                       |
+| Element   | `p`, `h1`            | Low         | Selects all instances of a tag                             |
+| Class     | `.classname`         | Medium      | Selects elements with a given class (reusable)             |
+| ID        | `#idname`            | High        | Selects a single element with a given ID (unique per page) |
+| Attribute | `input[type="text"]` | Medium      | Selects elements matching an attribute condition           |
+
+Specificity determines which rule applies when multiple rules target the same element. In ascending order: element selectors < class/attribute selectors < ID selectors < inline styles. The `!important` declaration overrides all specificity but should be used sparingly.
+
+```css
+* {
+  box-sizing: border-box;
+}
+p {
+  color: blue;
+}
+.green-element {
+  color: green;
+}
+#red-paragraph {
+  color: red;
+}
+input[type="text"] {
+  border: 2px solid purple;
+  padding: 5px;
+}
+```
+
+_Listing 1.14: Selector examples. The ID selector overrides the class selector, which in turn overrides the element selector._
+
+### 1.4.3 Colours
+
+CSS supports multiple colour notations:
+
+- **Named colours:** Predefined keywords (e.g., `red`, `blue`, `yellow`).
+- **Hexadecimal:** Six-digit hex codes (e.g., `#ff5733`), or three-digit shorthand (e.g., `#f00`).
+- **RGB:** Functional notation specifying red, green, and blue channels (e.g., `rgb(255, 87, 51)`).
+- **HSL:** Hue, saturation, and lightness (e.g., `hsl(9, 100%, 60%)`).
+- **RGBA / HSLA:** RGB or HSL with an alpha (transparency) channel (e.g., `rgba(200, 0, 0, 0.7)`).
+
+When multiple declarations for the same property appear in a rule, the last declaration takes precedence.
+
+### 1.4.4 The Box Model
+
+Every HTML element is rendered as a rectangular box. The CSS box model defines the structure of this box as four concentric layers:
+
+1. **Content** — The innermost area containing text, images, or child elements. Sized by `width` and `height`.
+2. **Padding** — Space between the content and the border. The background colour extends through the padding area.
+3. **Border** — A line surrounding the padding. Configurable in width, style (solid, dashed, dotted, double), and colour, independently for each side.
+4. **Margin** — Space outside the border that separates the element from neighbouring elements. Margins are transparent.
+
+![Box Model](/images/unit-1/box_model.webp)
+
+_Figure 1.12: The CSS box model showing content, padding, border, and margin layers._
+
+**Height and width** can be specified in absolute units (pixels) or relative units (percentages, `em`, `rem`, `vw`, `vh`). When using percentages, the value is relative to the parent element's corresponding dimension. Percentage heights require the parent to have a defined height.
+
+**Margin shorthand** accepts one to four values: one value applies to all sides; two values set vertical (top/bottom) and horizontal (left/right); four values set top, right, bottom, and left (clockwise). Adjacent vertical margins _collapse_—the larger margin is used rather than both being added.
+
+**Padding shorthand** follows the same pattern. Unlike margin, padding cannot have negative values and does not collapse.
+
+**Box sizing** controls how `width` and `height` are calculated:
+
+- `content-box` (default): `width` and `height` apply only to the content. Total element width = width + padding-left + padding-right + border-left + border-right.
+- `border-box`: `width` and `height` include content, padding, and border. This makes sizing more predictable and is the standard practice: `* { box-sizing: border-box; }`.
+
+```css
+/* content-box: total rendered width = 200 + 40 + 20 = 260px */
+.contentBox {
+  box-sizing: content-box;
+  width: 200px;
+  padding: 20px;
+  border: 10px solid black;
+}
+
+/* border-box: total rendered width = 200px (padding and border included) */
+.borderBox {
+  box-sizing: border-box;
+  width: 200px;
+  padding: 20px;
+  border: 10px solid black;
+}
+```
+
+_Listing 1.15: Comparison of `content-box` and `border-box` sizing. With `border-box`, the declared width is the final rendered width._
+
+### 1.4.5 Display and Element Types
+
+HTML elements fall into three display categories:
+
+_Table 1.13: Display types._
+
+| Type         | Behaviour                                                             | Width/Height | Examples                              |
+| :----------- | :-------------------------------------------------------------------- | :----------- | :------------------------------------ |
+| Block        | Occupies full available width; starts on a new line                   | Accepted     | `<div>`, `<p>`, `<h1>`–`<h6>`, `<li>` |
+| Inline       | Occupies only as much width as its content; does not start a new line | Ignored      | `<a>`, `<span>`, `<strong>`, `<em>`   |
+| Inline-block | Flows inline but accepts width and height                             | Accepted     | `<button>`, `<input>`, `<img>`        |
+
+The `display` property overrides an element's default type: `display: block`, `display: inline`, `display: inline-block`, or `display: none` (removes the element from the layout entirely).
+
+### 1.4.6 Text and Font Properties
+
+**Text properties** control alignment and decoration:
+
+- `text-align`: Positions text within its container — `left`, `center`, `right`, or `justify`.
+- `text-decoration`: Adds visual effects — `underline`, `overline`, `line-through`, or `none` (commonly used to remove the default underline from links).
+- `text-transform`: Changes capitalisation — `uppercase`, `lowercase`, or `capitalize`.
+
+**Font properties** control typeface appearance:
+
+- `font-family`: Specifies a prioritised list of fonts. The browser uses the first available font. A generic family (e.g., `sans-serif`, `serif`, `monospace`) should always be the final fallback.
+- `font-size`: Sets type size. The `rem` unit (relative to the root element's font size) is preferred for responsive design. Setting `html { font-size: 62.5%; }` makes `1rem` equal to `10px`, simplifying calculation.
+- `font-weight`: Controls thickness — keyword values (`lighter`, `normal`, `bold`) or numeric values (100–900).
+- `line-height`: Sets the spacing between lines. A unitless ratio (e.g., `1.5`) scales proportionally with font size.
+
+**Google Fonts** provide a large library of free web fonts that can be included via a `<link>` element:
+
+```html
+<link
+  href="https://fonts.googleapis.com/css2?family=Playwrite+CU:wght@100..400&display=swap"
+  rel="stylesheet"
+/>
+```
+
+```css
+p {
+  font-family: "Playwrite CU", Arial, Helvetica, sans-serif;
+  font-weight: lighter;
+}
+```
+
+_Listing 1.16: Loading and applying a Google Font with fallback families._
+
+### 1.4.7 Borders and Border Radius
+
+Border properties (`border-width`, `border-style`, `border-color`) can be set independently for each side. The shorthand `border: 10px solid black` sets all three values at once.
+
+`border-radius` creates rounded corners. A single value rounds all corners equally; four values set top-left, top-right, bottom-right, and bottom-left independently. Setting `border-radius: 50%` on a square element creates a circle.
+
+### 1.4.8 Backgrounds
+
+**Background properties:**
+
+- `background-color`: Sets a solid background colour.
+- `background-image: url("image.webp")`: Sets a background image.
+- `background-repeat`: Controls repetition — `repeat`, `no-repeat`, `repeat-x`, `repeat-y`.
+- `background-size`: `cover` scales the image to cover the entire container; `contain` scales to fit within the container without cropping.
+- `background-attachment`: `fixed` keeps the image stationary during scrolling, creating a parallax effect; `scroll` (default) scrolls with the content.
+
+**RGBA versus opacity**
+
+The `rgba()` colour function applies transparency only to the specific property it is assigned to (e.g., background colour), leaving text and child elements opaque. The `opacity` property applies transparency to the entire element and all of its children (e.g., `opacity: 0.3` makes the element and its text 30% opaque).
+
+**Gradients** create smooth transitions between colours:
+
+- `linear-gradient(direction, colour-stops)`: Produces a linear colour transition. Direction can be a keyword (`to right`, `to top`) or an angle (`45deg`). Colour stops specify where each colour begins (e.g., `red 33%`).
+- `radial-gradient(shape, colour-stops)`: Produces a radial colour transition from centre outward.
+
+### 1.4.9 Shadows
+
+`box-shadow` adds depth to elements. Syntax: `box-shadow: h-offset v-offset blur spread colour [inset]`.
+
+- **h-offset / v-offset:** Horizontal and vertical displacement of the shadow.
+- **blur:** Blur radius; higher values produce softer shadows.
+- **spread:** Expands or contracts the shadow.
+- **inset:** Places the shadow inside the element.
+
+Multiple shadows can be comma-separated:
+
+```css
+div {
+  box-shadow:
+    5px 5px 5px 0px lightseagreen inset,
+    5px 5px 3px lightblue;
+}
+```
+
+_Listing 1.17: Dual box-shadow — an inset shadow for inner depth and an outer shadow for elevation._
+
+### 1.4.10 Combinators
+
+Combinators define relationships between selectors:
+
+_Table 1.14: CSS combinators._
+
+| Combinator       | Syntax  | Description                                            |
+| :--------------- | :------ | :----------------------------------------------------- |
+| Descendant       | `A B`   | Selects all `B` elements nested inside `A` (any depth) |
+| Child            | `A > B` | Selects `B` elements that are direct children of `A`   |
+| Adjacent sibling | `A + B` | Selects the first `B` immediately following `A`        |
+| General sibling  | `A ~ B` | Selects all `B` siblings that follow `A`               |
+
+```css
+h2 + p {
+  color: green;
+} /* Only the first paragraph after h2 */
+h2 ~ p {
+  font-weight: bold;
+  color: violet;
+} /* All paragraphs after h2 */
+```
+
+_Listing 1.18: Adjacent sibling (`+`) versus general sibling (`~`) combinators._
+
+### 1.4.11 Attribute Selectors
+
+Attribute selectors target elements based on their attributes:
+
+- `[attr]` — Has the attribute.
+- `[attr="value"]` — Exact value match.
+- `[attr^="value"]` — Starts with value.
+- `[attr$="value"]` — Ends with value.
+- `[attr*="value"]` — Contains value.
+
+These are particularly useful for styling form inputs by type:
+
+```css
+input[type="email"],
+input[type="password"] {
+  height: 25px;
+  width: 150px;
+  border-radius: 30px;
+  border: 1px solid black;
+}
+input[type="submit"] {
+  background-color: brown;
+  border: none;
+  border-radius: 10px;
+}
+```
+
+_Listing 1.19: Attribute selectors styling form inputs differently by type._
+
+### 1.4.12 Pseudo-Classes
+
+Pseudo-classes target elements in specific states or positions. They are appended to a selector with a single colon (`:`).
+
+_Table 1.15: Common pseudo-classes._
+
+| Pseudo-class                   | Description                                                            |
+| :----------------------------- | :--------------------------------------------------------------------- |
+| `:hover`                       | Mouse pointer is over the element                                      |
+| `:active`                      | Element is being activated (clicked)                                   |
+| `:focus`                       | Element has input focus                                                |
+| `:visited`                     | Link has been visited                                                  |
+| `:first-child` / `:last-child` | First or last child of its parent                                      |
+| `:nth-child(n)`                | The _n_-th child (supports formulas like `2n` for even, `odd` for odd) |
+| `:valid` / `:invalid`          | Form input passes or fails validation                                  |
+| `:checked`                     | Checkbox or radio button is selected                                   |
+
+Pseudo-classes can be chained: `input:focus:invalid` styles an input that has focus and is currently invalid.
+
+### 1.4.13 Pseudo-Elements
+
+Pseudo-elements target specific parts of an element or insert generated content. They use double colons (`::`) in modern CSS.
+
+- `::before` / `::after` — Insert generated content before or after an element's content. Both require the `content` property.
+- `::first-line` — Styles the first line of text in a block element.
+- `::first-letter` — Styles the first letter (useful for drop-cap effects).
+- `::selection` — Styles text selected by the user.
+- `::placeholder` — Styles placeholder text in input fields.
+
+```css
+.quote::before,
+.quote::after {
+  content: '"';
+  font-size: 2em;
+  color: #3498db;
+}
+h1::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  background: blue;
+  transition: all 1s ease-in-out;
+}
+h1:hover::after {
+  width: 100%;
+}
+```
+
+_Listing 1.20: Using `::before` and `::after` to add decorative quotation marks, and combining a pseudo-element with a pseudo-class to create an animated underline on hover._
+
+### 1.4.14 Transitions
+
+CSS transitions create smooth animations between property changes, triggered by state changes such as `:hover`.
+
+**Transition properties:**
+
+- `transition-property`: The CSS property to animate (or `all`).
+- `transition-duration`: Duration of the animation (e.g., `800ms`, `0.3s`).
+- `transition-timing-function`: The acceleration curve — `ease` (slow–fast–slow), `linear` (constant speed), `ease-in-out` (slow start and end), or `cubic-bezier()` for custom curves.
+- `transition-delay`: Delay before the transition starts.
+
+These can be combined in the shorthand: `transition: all 800ms ease-in-out;`.
+
+```css
+div {
+  height: 300px;
+  width: 300px;
+  background-color: brown;
+  transition: 800ms ease-in-out;
+}
+div:hover {
+  width: 460px;
+  height: 460px;
+}
+```
+
+_Listing 1.21: A transition that smoothly animates width and height changes on hover._
+
+### 1.4.15 Positioning
+
+CSS positioning controls how elements are placed within the document.
+
+_Table 1.16: CSS position values._
+
+| Value      | Behaviour                                                                          | Document Flow         | Offset Reference                           |
+| :--------- | :--------------------------------------------------------------------------------- | :-------------------- | :----------------------------------------- |
+| `static`   | Default; element follows normal flow                                               | In flow               | Offsets have no effect                     |
+| `relative` | Offset from its original position; original space is preserved                     | In flow               | Own original position                      |
+| `absolute` | Removed from flow; positioned relative to nearest positioned ancestor              | Out of flow           | Nearest positioned ancestor (or viewport)  |
+| `fixed`    | Removed from flow; positioned relative to the viewport                             | Out of flow           | Viewport (stays in place during scrolling) |
+| `sticky`   | Behaves as `relative` until a scroll threshold is reached, then behaves as `fixed` | In flow (until stuck) | Scroll threshold (`top`, `bottom`, etc.)   |
+
+An element is "positioned" if its `position` value is anything other than `static`. Absolutely and fixedly positioned elements are removed from the normal document flow and can overlap other elements. The `z-index` property controls stacking order among positioned elements.
+
+```css
+.container {
+  position: relative;
+}
+.absolute-element {
+  position: absolute;
+  top: 50px;
+  right: 20px;
+}
+.fixed-element {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+}
+.sticky-element {
+  position: sticky;
+  top: 0;
+}
+```
+
+_Listing 1.22: Positioning examples. The container establishes a positioning context for its absolutely positioned child. The fixed element stays in place during scrolling. The sticky element sticks to the top when the user scrolls past it._
+
+### 1.4.16 Centering Techniques
+
+Centering elements is a common layout task:
+
+- **Horizontal centering of block elements:** `margin: 0 auto` (requires a defined width).
+- **Centering inline content:** `text-align: center` on the parent.
+- **Vertical centering:** `align-content: center` on a container with a defined height, or Flexbox/Grid methods (see below).
+- **Full viewport centering:** Set `html` and `body` to `height: 100%`, then use `align-content: center` on the body.
+
+### 1.4.17 Flexbox
+
+Flexbox (Flexible Box Layout) is a one-dimensional layout system that distributes space among items in a row or column.
+
+**Flex container properties** (applied to the parent):
+
+- `display: flex` — Establishes a flex container.
+- `flex-direction` — `row` (default) or `column`; determines the main axis.
+- `justify-content` — Alignment along the main axis: `flex-start`, `flex-end`, `center`, `space-between`, `space-around`, `space-evenly`.
+- `align-items` — Alignment along the cross axis: `stretch` (default), `flex-start`, `flex-end`, `center`.
+- `flex-wrap` — `nowrap` (default) or `wrap` (items wrap to a new line).
+- `gap` — Spacing between flex items.
+
+**Flex item properties** (applied to children):
+
+- `flex-grow` — How much an item grows relative to others.
+- `flex-shrink` — How much an item shrinks when space is insufficient.
+- `flex-basis` — The initial size before growing or shrinking.
+- `align-self` — Overrides the container's `align-items` for a specific item.
+
+```css
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+.flex-layout {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.container {
+  width: min(350px, 100%);
+}
+```
+
+_Listing 1.23: Flexbox layout centring card containers with wrapping and gap spacing._
+
+### 1.4.18 CSS Grid
+
+CSS Grid is a two-dimensional layout system that allows precise control over both rows and columns simultaneously.
+
+**Grid container properties:**
+
+- `display: grid` — Establishes a grid container.
+- `grid-template-columns` / `grid-template-rows` — Define column and row sizes (e.g., `250px 250px 250px` or `repeat(3, 1fr)`).
+- `gap` — Spacing between grid cells (shorthand for `row-gap` and `column-gap`).
+- `grid-template-areas` — Defines named areas for intuitive item placement.
+
+**Grid item properties:**
+
+- `grid-column` / `grid-row` — Specify which tracks an item spans (e.g., `grid-column: 1 / 3` spans columns 1 and 2).
+- `grid-area` — Assigns an item to a named area.
+
+**Alignment properties** operate at two levels:
+
+_Table 1.17: Grid alignment properties._
+
+| Property          | Axis       | Applies To                 | Description                                                               |
+| :---------------- | :--------- | :------------------------- | :------------------------------------------------------------------------ |
+| `justify-items`   | Horizontal | All items (in their cells) | `stretch`, `start`, `end`, `center`                                       |
+| `align-items`     | Vertical   | All items (in their cells) | `stretch`, `start`, `end`, `center`                                       |
+| `place-items`     | Both       | All items                  | Shorthand for `align-items` and `justify-items`                           |
+| `justify-content` | Horizontal | Entire grid (in container) | `start`, `end`, `center`, `space-between`, `space-around`, `space-evenly` |
+| `align-content`   | Vertical   | Entire grid (in container) | Same values as `justify-content`                                          |
+| `place-content`   | Both       | Entire grid                | Shorthand for `align-content` and `justify-content`                       |
+| `justify-self`    | Horizontal | Individual item            | Overrides `justify-items` for one item                                    |
+| `align-self`      | Vertical   | Individual item            | Overrides `align-items` for one item                                      |
+| `place-self`      | Both       | Individual item            | Shorthand for `align-self` and `justify-self`                             |
+
+**Named grid areas** allow a visual mapping of the layout:
+
+```css
+.parent {
+  display: grid;
+  height: 100vh;
+  grid-template-areas:
+    "sidebar header header header"
+    "sidebar body   body   body"
+    "sidebar body   body   body"
+    "sidebar footer footer footer";
+}
+header {
+  grid-area: header;
+}
+nav {
+  grid-area: sidebar;
+}
+div {
+  grid-area: body;
+}
+footer {
+  grid-area: footer;
+}
+```
+
+_Listing 1.24: Grid layout with named areas defining a sidebar, header, body, and footer._
+
+**The `fr` unit** represents one fraction of the available space. `repeat(3, 1fr)` creates three equal columns. `repeat(auto-fit, minmax(300px, 1fr))` creates a responsive grid that automatically adjusts the number of columns, with each column at least 300px wide.
+
+**Grid versus Flexbox:** Use Flexbox for one-dimensional layouts (rows or columns) such as navigation bars and card rows. Use Grid for two-dimensional layouts (rows and columns simultaneously) such as page layouts, dashboards, and bento-style interfaces.
+
+### 1.4.19 Media Queries
+
+Media queries apply different CSS rules based on device characteristics, most commonly viewport width. They are the foundation of responsive design.
+
+**Syntax:** `@media screen and (max-width: 768px) { ... }`
+
+_Table 1.18: Common breakpoints._
+
+| Device Type | Screen Width | Approach                                                        |
+| :---------- | :----------- | :-------------------------------------------------------------- |
+| Mobile      | ≤ 600px      | Base styles (mobile-first) or smallest override (desktop-first) |
+| Tablet      | ≤ 768px      | Medium override                                                 |
+| Desktop     | ≥ 769px      | Full layout                                                     |
+
+**Desktop-first** starts with desktop styles and uses `max-width` queries to override for smaller screens. **Mobile-first** starts with mobile styles and uses `min-width` queries to enhance for larger screens. Mobile-first is generally preferred because it aligns with progressive enhancement and ensures base styles are optimised for constrained devices.
+
+```css
+/* Base (desktop-first) */
+.box {
+  width: 200px;
+  height: 200px;
+  background-color: blue;
+}
+
+@media screen and (max-width: 768px) {
+  .box {
+    background-color: green;
+    width: 150px;
+    height: 150px;
+  }
+}
+@media screen and (max-width: 600px) {
+  .box {
+    background-color: red;
+    width: 100px;
+    height: 100px;
+  }
+}
+```
+
+_Listing 1.25: Desktop-first media queries. Smaller screens inherit desktop styles and override specific properties._
+
+The `@media print { ... }` query applies styles when the page is printed, commonly used to hide navigation, advertisements, and other screen-only elements.
+
+The viewport meta tag `<meta name="viewport" content="width=device-width, initial-scale=1.0">` is essential for responsive design; without it, mobile browsers render the page at a desktop viewport width and scale down.
+
+### 1.4.20 CSS Variables (Custom Properties)
+
+CSS variables (custom properties) store reusable values, improving maintainability and consistency.
+
+Variables are declared with a double-hyphen prefix and accessed via the `var()` function. Declaring variables on the `:root` pseudo-class makes them globally available:
+
+```css
+:root {
+  --bg-primary: #ffffff;
+  --text-primary: #212529;
+  --accent-color: #007bff;
+}
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+```
+
+_Listing 1.26: CSS custom properties defined on `:root` and consumed via `var()`. Changing a variable value updates all properties that reference it._
+
+Variables can be redefined inside media queries, enabling themes or responsive adjustments from a single source of truth.
+
+---
+
+## 1.5 CSS Framework: Bootstrap
+
+Bootstrap is a free, open-source CSS framework designed for responsive, mobile-first front-end web development. It provides a pre-built grid system, reusable components (typography, forms, buttons, navigation), utility classes, and responsive breakpoints, allowing developers to build professional interfaces rapidly.
+
+### 1.5.1 Getting Started
+
+Bootstrap is included via a CDN link in the HTML `<head>`:
+
+```html
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  rel="stylesheet"
+/>
+```
+
+The JavaScript bundle (required for interactive components such as modals and dropdowns) is included before the closing `</body>` tag:
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+```
+
+_Listing 1.27: Including Bootstrap via CDN._
+
+### 1.5.2 Responsive Breakpoints
+
+Bootstrap defines six responsive breakpoints that control when layouts adapt:
+
+_Table 1.19: Bootstrap responsive breakpoints._
+
+| Breakpoint  | Class Prefix | Viewport Width | Container Width |
+| :---------- | :----------- | :------------- | :-------------- |
+| Extra small | (none)       | < 576px        | 100%            |
+| Small       | `sm`         | ≥ 576px        | 540px           |
+| Medium      | `md`         | ≥ 768px        | 720px           |
+| Large       | `lg`         | ≥ 992px        | 960px           |
+| X-Large     | `xl`         | ≥ 1200px       | 1140px          |
+| XX-Large    | `xxl`        | ≥ 1400px       | 1320px          |
+
+### 1.5.3 The 12-Column Grid System
+
+Bootstrap uses a 12-column grid system (not to be confused with CSS Grid). A `row` is a horizontal group of columns; column classes specify how many of the 12 columns an element should span. Columns are responsive: different column widths can be specified for different breakpoints.
+
+```html
+<!-- Two equal columns on all screen sizes -->
+<div class="container">
+  <div class="row">
+    <div class="col-6">Column 1 (6/12)</div>
+    <div class="col-6">Column 2 (6/12)</div>
+  </div>
+</div>
+
+<!-- Responsive: full-width on mobile, sidebar/main on medium+ screens -->
+<div class="container">
+  <div class="row">
+    <div class="col-12 col-md-4">Sidebar</div>
+    <div class="col-12 col-md-8">Main Content</div>
+  </div>
+</div>
+```
+
+_Listing 1.28: Bootstrap grid examples. `col-12 col-md-4` means the element takes full width on small screens and 4/12 on medium and larger screens._
+
+Using `col` without a number distributes space equally among columns.
+
+---
+
+### Section 1.4 Exercises
+
+**Exercise 1.25.** Explain CSS (Cascading Style Sheets). How can external style sheets be inserted into an HTML document? Illustrate with an example.
+
+**Exercise 1.26.** What is CSS? Explain the different ways of adding CSS to an HTML document.
+
+**Exercise 1.27.** Define CSS selectors. Explain different types of CSS selectors with examples.
+
+**Exercise 1.28.** What is the CSS box model? Explain margin, padding, border, and content with a neat diagram.
+
+**Exercise 1.29.** Define block and inline elements. Differentiate between block and inline elements with examples.
+
+**Exercise 1.30.** What is the `display` property in CSS? Explain various values of the display property with examples.
+
+**Exercise 1.31.** What are CSS combinators? Explain different types of combinators with suitable examples.
+
+**Exercise 1.32.** Define pseudo-classes. Explain commonly used pseudo-classes with examples.
+
+**Exercise 1.33.** What are pseudo-elements? Explain different pseudo-elements with practical examples.
+
+**Exercise 1.34.** What is Flexbox? Explain Flexbox layout and its important properties.
+
+**Exercise 1.35.** What is CSS Grid? Explain Grid layout and its advantages over traditional layouts.
+
+**Exercise 1.36.** Define media queries. Explain responsive web design using media queries with examples.
+
+**Exercise 1.37.** What are CSS variables? Explain how CSS variables improve maintainability with examples.
+
+**Exercise 1.38.** What is the RGBA colour model? Differentiate between RGBA and opacity with examples.
+
+**Exercise 1.39.** What is CSS positioning? Explain different positioning techniques with examples.
+
+**Exercise 1.40.** What is a background image in CSS? Explain background properties including gradients.
+
+**Exercise 1.41.** Define text and font properties in CSS. Explain commonly used text and font properties with examples.
+
+**Exercise 1.42.** What is Bootstrap? Explain the role of Bootstrap in responsive web design.
+
+---
+
+## Lab: Portfolio Website
+
+This lab guide walks through building a responsive, mobile-first portfolio website from scratch using HTML and CSS. The project demonstrates practical application of selectors, the box model, Flexbox, Grid, pseudo-elements, transitions, background images, media queries, and CSS variables.
+
+![Portfolio Project Output by Bidur Sapkota](/images/unit-1/7-html-css-op.webp "Portfolio Project Output – Blog by Bidur Sapkota")
+
+_Figure 1.13: The completed portfolio website._
+
+### Project Structure
+
+```text
+project/
+├── index.html
+├── css/
+│   ├── globals.css
+│   ├── common.css
+│   ├── sidebar.css
+│   ├── hero.css
+│   ├── about.css
+│   ├── work-count.css
+│   ├── skills.css
+│   └── contact.css
+└── images/
+    ├── profile.png
+    ├── bg.jpg
+    └── photo.jpg
+```
+
+### Step 1: HTML Setup and Global Styles
+
+Create `index.html` with the basic HTML5 structure, linking Google Fonts (Playfair Display and Quicksand), Font Awesome for icons, and the stylesheet `css/globals.css`.
+
+```html
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bidur Sapkota - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/globals.css" />
+  </head>
+  <body>
+    <h1>Hello World!</h1>
+  </body>
+</html>
+```
+
+_Listing 1.29: Initial HTML setup with Google Fonts, Font Awesome, and global stylesheet._
+
+`globals.css` resets default browser styles and establishes baseline typography:
+
+```css
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Quicksand", sans-serif;
+  margin: unset;
+}
+a {
+  text-decoration: none;
+}
+h1,
+h2,
+h3,
+p {
+  all: unset;
+  display: block;
+}
+ul,
+li {
+  all: unset;
+}
+```
+
+_Listing 1.30: Global CSS reset removing default margins, list styles, and heading formatting._
+
+### Step 2: Hero Section
+
+The hero section uses a full-viewport background image, Flexbox for centring, and custom typography:
+
+```html
+<section id="hero">
+  <h1 class="hero__job">
+    Hi! <br />
+    I am Bidur, <br />
+    Full Stack Developer
+  </h1>
+  <h2 class="hero__edu">Electronics, Communication and Information Engineer</h2>
+  <button class="hero__btn">Download CV <i class="fa fa-download"></i></button>
+</section>
+```
+
+```css
+#hero {
+  background: #efe7ec url("../images/photo.jpg") no-repeat right bottom /
+    contain;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 30px;
+}
+.hero__job {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  line-height: 1.3;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+.hero__btn {
+  width: 300px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: "Quicksand", sans-serif;
+  border: 1px solid black;
+  background-color: transparent;
+  padding: 10px 15px;
+  cursor: pointer;
+}
+```
+
+_Listing 1.31: Hero section HTML and CSS. Flexbox vertically and horizontally positions the content over a background image._
+
+### Step 3: Reusable Section Styles
+
+A `common.css` stylesheet defines shared classes for section titles and subtitles used throughout the page:
+
+```css
+.section {
+  margin-top: 100px;
+  padding: 15px;
+}
+.section__title {
+  display: block;
+  margin-bottom: 15px;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #999999;
+  font-weight: 500;
+  letter-spacing: 5px;
+}
+.section__subtitle {
+  margin-bottom: 45px;
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  line-height: 1.8;
+  color: black;
+  font-family: "Playfair Display", serif;
+}
+```
+
+_Listing 1.32: Reusable section heading styles applied across about, skills, and contact sections._
+
+### Step 4: About Section
+
+The about section uses a card-based layout with colour-differentiated service boxes using `:nth-child()` pseudo-classes:
+
+```css
+.about__box {
+  border-bottom: 2px solid #2c98f0;
+  padding: 24px;
+  box-shadow: 0px 0px 56px -8px rgba(0, 0, 0, 0.17);
+  margin-bottom: 50px;
+}
+.about__box:nth-child(2) {
+  border-color: #ec5453;
+}
+.about__box:nth-child(3) {
+  border-color: #f9bf3f;
+}
+.about__box:last-child {
+  border-color: #a84cb8;
+}
+```
+
+_Listing 1.33: Service cards with colour variations achieved through pseudo-class selectors._
+
+### Step 5: Work Statistics Section
+
+The work statistics section uses a parallax background image with a semi-transparent overlay created using the `::after` pseudo-element:
+
+```css
+#work__count {
+  background: url("../images/bg.jpg") fixed center / cover no-repeat;
+  padding: 70px 15px;
+  margin-top: 100px;
+  position: relative;
+}
+#work__count::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 0;
+}
+#work__count > span {
+  display: block;
+  text-align: center;
+  z-index: 1;
+  position: relative;
+}
+#work__count > :nth-child(odd) {
+  font-size: 40px;
+  font-weight: 700;
+  color: white;
+}
+#work__count > :nth-child(even) {
+  font-size: 14px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+```
+
+_Listing 1.34: Parallax background with `::after` overlay and `:nth-child` alternating styles for statistics._
+
+### Step 6: Skills Section
+
+The skills section displays progress bars using `position: relative` on the bar container and `position: absolute` on the percentage label, with a `::after` pseudo-element creating a circular indicator at the end of each bar:
+
+```css
+.skill__percent {
+  width: 75%;
+  height: 6px;
+  background: #2c98f0;
+  border-radius: 8px;
+  position: relative;
+}
+.skill__percent::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: inherit;
+}
+.skill__percent > span {
+  position: absolute;
+  top: -22px;
+  right: 0;
+  color: inherit;
+  font-size: 12px;
+}
+```
+
+_Listing 1.35: Skill progress bar with pseudo-element indicator and absolutely positioned label._
+
+### Step 7: Contact Form
+
+The contact form uses styled inputs with no default border outline and a coloured submit button:
+
+```css
+.contact__input,
+.contact__textarea {
+  width: 100%;
+  font-family: "Quicksand", serif;
+  font-size: 16px;
+  padding: 10px 20px;
+  background-color: #f2f3f7;
+  border: none;
+  outline: none;
+}
+.contact__button {
+  cursor: pointer;
+  background: #2c98f0;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: none;
+}
+```
+
+_Listing 1.36: Contact form styling with consistent input appearance and a styled submit button._
+
+### Step 8: Sidebar Navigation
+
+The sidebar features a fixed-position panel with a hamburger toggle, profile image, navigation links, and an animated underline on hover using `::after`:
+
+```css
+.sidebar__content {
+  width: 300px;
+  height: 100vh;
+  background: #f2f3f7;
+  position: fixed;
+  top: 0;
+  left: -300px;
+  transition-duration: 500ms;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.sidebar__hamburger__translate + .sidebar__content {
+  transform: translateX(300px);
+}
+.sidebar__list__item::after {
+  content: "";
+  width: 0px;
+  height: 1px;
+  background: #2c98f0;
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  transform: translateX(-50%);
+  transition: all ease 0.2s;
+}
+.sidebar__list__item:hover::after {
+  width: 120%;
+}
+```
+
+_Listing 1.37: Sidebar with slide-in transition and animated underline on navigation links._
+
+The hamburger toggle uses a small JavaScript snippet to toggle a CSS class:
+
+```html
+<script>
+  const hamburger = document.getElementById("hamburger");
+  hamburger.addEventListener("click", () => {
+    hamburger.classList.toggle("sidebar__hamburger__translate");
+  });
+</script>
+```
+
+_Listing 1.38: JavaScript sidebar toggle using `classList.toggle()`._
+
+### Step 9: Responsive Design
+
+Media queries at `min-width: 768px` adapt the layout for tablet and desktop screens:
+
+```css
+/* about.css */
+@media screen and (min-width: 768px) {
+  .about__skills {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+  }
+  .about__box {
+    flex-grow: 1;
+  }
+}
+
+/* skills.css */
+@media screen and (min-width: 768px) {
+  .skill__box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+/* sidebar.css */
+@media screen and (min-width: 768px) {
+  body {
+    margin-left: 300px;
+  }
+  .sidebar__hamburger {
+    display: none;
+  }
+  .sidebar__content {
+    left: 0 !important;
+    transform: unset !important;
+  }
+}
+```
+
+_Listing 1.39: Mobile-first responsive enhancements. The about section switches to Flexbox, skills to a two-column Grid, and the sidebar becomes permanently visible on larger screens._
+
+---
