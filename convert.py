@@ -5,7 +5,7 @@ import os
 # ── CONFIG ──────────────────────────────────────────
 MD_FILE = "security-rewritten.md"       # your markdown file
 CSS_FILE = "style.css"         # your stylesheet
-OUT_FILE = "security.pdf"   # output PDF name
+OUT_FILE = "security-a4.pdf"   # output PDF name
 TITLE = "Web Application Programming"
 AUTHOR = "Bidur Sapkota"
 YEAR = "2026"
