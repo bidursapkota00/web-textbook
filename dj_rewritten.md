@@ -24,6 +24,10 @@ The Controller acts as an intermediary between the Model and the View. It receiv
 
 The Controller is the "traffic controller" of the application, directing the flow of data between the Model and the View.
 
+![MVC Diagram](/images/unit-3/mvc.webp)
+
+_Figure 3.1: The MVC architectural pattern showing the interaction between Model, View, and Controller._
+
 ### 3.1.5 The Request-Response Cycle in MVC
 
 The following sequence describes how a typical request is processed in an MVC application:
@@ -95,6 +99,10 @@ _Table 3.3: Comparison of frontend and backend responsibilities._
 
 **Server Logic:** A server is a computer (or process) that listens continuously for incoming requests on a designated port (e.g., port 80 for HTTP, port 443 for HTTPS). When a request arrives, the server creates a thread or process to handle it, processes the request, generates a response, and sends the response back to the client.
 
+![HTTP](/images/unit-3/http.webp)
+
+_Figure 3.2: HTTP request-response communication between client and server._
+
 **Routing:** Routing is the mechanism by which the server determines which code should execute based on the requested URL. It maps URL patterns to specific handler functions:
 
 - `/home` → display the homepage
@@ -154,6 +162,10 @@ _Table 3.5: Mapping between MVC and Django's MTV pattern._
 | Controller | **View**     | Business logic and request handling |
 
 In Django, a "View" is a Python function or class that receives an HTTP request and returns an HTTP response (analogous to a Controller in traditional MVC). A "Template" is the HTML file that renders data for the user (analogous to a View in traditional MVC).
+
+![MTV Diagram](/images/unit-3/mtv.webp)
+
+_Figure 3.3: Django's MTV (Model-Template-View) pattern._
 
 ### 3.3.3 Setting Up a Django Development Environment
 
@@ -247,7 +259,53 @@ _Listing 3.6: Frequently used manage.py commands._
 
 **`urls.py`** (at the project level) defines the root URL routing table, mapping URL patterns to view functions or to application-level URL configurations.
 
-### 3.3.5 Starting the Development Server
+### 3.3.5 Setting Up the IDE
+
+The following Visual Studio Code extensions are recommended for Django development:
+
+1. **Python** — Core Python language support (IntelliSense, debugging, linting).
+2. **Pylance** — Fast, feature-rich Python language server providing type checking and auto-completion.
+3. **autopep8** — Automatic Python code formatting according to PEP 8 style guidelines.
+4. **Django** — Syntax highlighting for Django template files.
+5. **SQLite Viewer** — Visual browser for SQLite database files (Django's default database).
+
+After installing the extensions, configure the Python interpreter to use the project's virtual environment:
+
+```json
+// .vscode/settings.json
+{
+  "python.pythonPath": "venv/Scripts/python",
+  "python.languageServer": "Pylance"
+}
+```
+
+_Listing 3.7: VS Code workspace configuration for Django development._
+
+**Installing djlint.** The `djlint` tool provides linting and formatting for Django HTML templates:
+
+```bash
+pip install djlint
+```
+
+_Listing 3.8: Installing djlint for Django template formatting._
+
+Configure djlint as the default formatter for Django HTML files in the VS Code workspace:
+
+```json
+// .vscode/settings.json
+{
+  "emmet.includeLanguages": {
+    "django-html": "html"
+  },
+  "[html][django-html]": {
+    "editor.defaultFormatter": "monosans.djlint"
+  }
+}
+```
+
+_Listing 3.9: Configuring djlint as the Django HTML formatter in VS Code._
+
+### 3.3.6 Starting the Development Server
 
 ```bash
 # Start the development server (default port 8000)
@@ -260,9 +318,30 @@ python manage.py runserver
 python manage.py runserver 8080
 ```
 
-_Listing 3.7: Starting the Django development server._
+_Listing 3.10: Starting the Django development server._
 
-### 3.3.6 Django Apps
+When the server starts successfully, the terminal displays output similar to:
+
+```text
+Watching for file changes with StatReloader
+Performing system checks...
+
+System check identified no issues (0 silenced).
+
+You have 18 unapplied migration(s). Your project may not work properly until
+you apply the migrations for app(s): admin, auth, contenttypes, sessions.
+Run 'python manage.py migrate' to apply them.
+March 09, 2026 - 12:00:00
+Django version 5.1, using settings 'challenges_project.settings'
+Starting development server at http://127.0.0.1:8000/
+Quit the server with CTRL-BREAK.
+```
+
+_Listing 3.11: Terminal output when starting the Django development server for the first time._
+
+Navigating to `http://127.0.0.1:8000/` in a browser displays Django's default welcome page, confirming that the project is configured correctly. The migration warning can be resolved by running `python manage.py migrate`.
+
+### 3.3.7 Django Apps
 
 A Django project is composed of one or more apps. An app is a self-contained module that implements a specific piece of functionality (e.g., a blog, user authentication, an e-commerce catalogue). This modular design promotes code reuse—an app developed for one project can be installed in another.
 
@@ -277,7 +356,7 @@ A Django project is composed of one or more apps. An app is a self-contained mod
 python manage.py startapp challenges
 ```
 
-_Listing 3.8: Creating a Django app._
+_Listing 3.12: Creating a Django app._
 
 This command generates the following directory structure:
 
@@ -293,7 +372,7 @@ challenges/
     └── __init__.py
 ```
 
-_Listing 3.9: Directory structure of a newly created Django app._
+_Listing 3.13: Directory structure of a newly created Django app._
 
 **Registering the app.** Every app must be registered in the project's `settings.py` file by adding it to the `INSTALLED_APPS` list:
 
@@ -310,7 +389,7 @@ INSTALLED_APPS = [
 ]
 ```
 
-_Listing 3.10: Registering a custom app in settings.py._
+_Listing 3.14: Registering a custom app in settings.py._
 
 **Complete project structure with an app:**
 
@@ -339,7 +418,7 @@ challenges_project/              # Project root
         └── __init__.py
 ```
 
-_Listing 3.11: Complete project structure with one registered app._
+_Listing 3.15: Complete project structure with one registered app._
 
 ---
 
@@ -385,7 +464,7 @@ def article_view(request):
         return HttpResponse("Deleting article")
 ```
 
-_Listing 3.12: Handling multiple HTTP methods in a single view._
+_Listing 3.16: Handling multiple HTTP methods in a single view._
 
 ### 3.4.4 Query Parameters
 
@@ -400,7 +479,7 @@ def search(request):
     return HttpResponse(f"Searching: {query}, Page: {page}")
 ```
 
-_Listing 3.13: Accessing query parameters from the request._
+_Listing 3.17: Accessing query parameters from the request._
 
 ### 3.4.5 Creating Views and URL Configurations
 
@@ -416,7 +495,7 @@ def index(request):
     return HttpResponse("Welcome to the Challenges App!")
 ```
 
-_Listing 3.14: A simple view function returning an HTTP response._
+_Listing 3.18: A simple view function returning an HTTP response._
 
 **Step 2: Create app-level URL configuration.** Create a new file `challenges/urls.py` (this file is not generated automatically):
 
@@ -430,7 +509,7 @@ urlpatterns = [
 ]
 ```
 
-_Listing 3.15: App-level URL configuration._
+_Listing 3.19: App-level URL configuration._
 
 **Step 3: Include the app URLs in the project's root URL configuration:**
 
@@ -445,7 +524,7 @@ urlpatterns = [
 ]
 ```
 
-_Listing 3.16: Including app-level URLs in the root URL configuration._
+_Listing 3.20: Including app-level URLs in the root URL configuration._
 
 With this configuration, navigating to `http://127.0.0.1:8000/challenges/` invokes the `index` view.
 
@@ -471,7 +550,7 @@ urlpatterns = [
 ]
 ```
 
-_Listing 3.17: Multiple views and their corresponding URL patterns._
+_Listing 3.21: Multiple views and their corresponding URL patterns._
 
 ### 3.4.7 Dynamic Path Segments and Path Converters
 
@@ -488,7 +567,7 @@ def monthly_challenge(request, month):
     return HttpResponse(f"Challenge for {month}")
 ```
 
-_Listing 3.18: Dynamic path segment capturing a string parameter._
+_Listing 3.22: Dynamic path segment capturing a string parameter._
 
 **Path converters** constrain the type of value that a dynamic segment will match:
 
@@ -508,7 +587,7 @@ path('<int:month>/', views.monthly_challenge_by_number),
 path('<slug:title>/', views.post_detail),
 ```
 
-_Listing 3.19: URL patterns using path converters._
+_Listing 3.23: URL patterns using path converters._
 
 ### 3.4.8 Dynamic View Logic with Data Dictionaries
 
@@ -541,7 +620,7 @@ def monthly_challenge(request, month):
         return HttpResponseNotFound("This month is not supported!")
 ```
 
-_Listing 3.20: A view using a dictionary to serve dynamic content based on the URL._
+_Listing 3.24: A view using a dictionary to serve dynamic content based on the URL._
 
 ### 3.4.9 Redirects
 
@@ -563,7 +642,7 @@ def monthly_challenge_by_number(request, month):
     return redirect(f'/challenges/{months[month - 1]}/')
 ```
 
-_Listing 3.21: Redirecting using HttpResponseRedirect and the redirect shortcut._
+_Listing 3.25: Redirecting using HttpResponseRedirect and the redirect shortcut._
 
 ### 3.4.10 The reverse() Function and Named URLs
 
@@ -579,7 +658,7 @@ def monthly_challenge_by_number(request, month):
     return redirect(redirect_url)
 ```
 
-_Listing 3.22: Using reverse() with named URLs for dynamic URL resolution._
+_Listing 3.26: Using reverse() with named URLs for dynamic URL resolution._
 
 ### 3.4.11 Returning HTML from Views
 
@@ -599,7 +678,7 @@ def index(request):
     return HttpResponse(response_data)
 ```
 
-_Listing 3.23: Dynamically generating HTML with a list of links in a view function._
+_Listing 3.27: Dynamically generating HTML with a list of links in a view function._
 
 While functional, embedding HTML strings within Python code mixes presentation with logic. Django's template system, discussed in the next section, separates these concerns.
 
@@ -635,7 +714,7 @@ def api_articles(request):
     return JsonResponse(data)
 ```
 
-_Listing 3.24: Returning a JSON response from a Django view._
+_Listing 3.28: Returning a JSON response from a Django view._
 
 The resulting HTTP response contains:
 
@@ -660,7 +739,7 @@ challenges/
         └── challenge.html
 ```
 
-_Listing 3.25: Conventional template directory structure within a Django app._
+_Listing 3.29: Conventional template directory structure within a Django app._
 
 The inner `challenges/` folder prevents naming collisions when multiple apps contain templates with the same filename. For example, `challenges/challenge.html` and `blog/challenge.html` can coexist without ambiguity.
 
@@ -686,7 +765,7 @@ def monthly_challenge(request, month):
         return HttpResponseNotFound("<h1>This month is not supported!</h1>")
 ```
 
-_Listing 3.26: Rendering a template using render_to_string._
+_Listing 3.30: Rendering a template using render_to_string._
 
 **Using the `render` shortcut** (preferred) — Combines template rendering and response creation in a single call:
 
@@ -703,16 +782,18 @@ def monthly_challenge(request, month):
         return HttpResponseNotFound("<h1>This month is not supported!</h1>")
 ```
 
-_Listing 3.27: Rendering a template using the render shortcut._
+_Listing 3.31: Rendering a template using the render shortcut._
 
 ### 3.5.5 Template Variable Interpolation
 
 Data is passed from the view to the template as a dictionary (the template context). Within the template, variables are output using double curly braces `{{ }}`:
 
 ```html
+<pre>
 <!-- challenges/templates/challenges/challenge.html -->
 <h1>{{ month_name }} Challenge</h1>
 <h2>{{ text }}</h2>
+</pre>
 ```
 
 ```python
@@ -728,7 +809,7 @@ def monthly_challenge(request, month):
         return HttpResponseNotFound("<h1>This month is not supported!</h1>")
 ```
 
-_Listing 3.28: Passing context variables to a template._
+_Listing 3.32: Passing context variables to a template._
 
 The dictionary `{"text": challenge_text, "month_name": month.capitalize()}` constitutes the template context. The keys become variable names accessible within the template.
 
@@ -737,31 +818,25 @@ The dictionary `{"text": challenge_text, "month_name": month.capitalize()}` cons
 Filters transform the value of a variable for display purposes. They are applied using the pipe (`|`) syntax:
 
 ```html
-{{ name|upper }}
-<!-- JOHN -->
-{{ name|lower }}
-<!-- john -->
-{{ name|title }}
-<!-- John Doe -->
-{{ text|truncatewords:20 }}
-<!-- First 20 words... -->
-{{ date|date:"Y-m-d" }}
-<!-- 2026-01-17 -->
-{{ price|floatformat:2 }}
-<!-- 19.99 -->
-{{ list|length }}
-<!-- 5 -->
-{{ value|default:"N/A" }}
-<!-- Shows "N/A" if the value is empty -->
-{{ html_content|safe }}
-<!-- Renders raw HTML (use with caution) -->
+<pre>
+{{ name|upper }}              <!-- JOHN -->
+{{ name|lower }}              <!-- john -->
+{{ name|title }}              <!-- John Doe -->
+{{ text|truncatewords:20 }}   <!-- First 20 words... -->
+{{ date|date:"Y-m-d" }}      <!-- 2026-01-17 -->
+{{ price|floatformat:2 }}     <!-- 19.99 -->
+{{ list|length }}             <!-- 5 -->
+{{ value|default:"N/A" }}    <!-- Shows "N/A" if the value is empty -->
+{{ html_content|safe }}       <!-- Renders raw HTML (use with caution) -->
+</pre>
 ```
 
-_Listing 3.29: Commonly used Django template filters._
+_Listing 3.33: Commonly used Django template filters._
 
 The `title` filter capitalises the first letter of each word, `truncatewords` limits the output to a specified number of words, and `safe` marks content as safe for rendering without HTML escaping (this should be used only with trusted content).
 
 ```html
+<pre>
 <head>
   <title>{{ month_name|title }} Challenge</title>
 </head>
@@ -769,9 +844,10 @@ The `title` filter capitalises the first letter of each word, `truncatewords` li
   <h1>{{ month_name|title }} Challenge</h1>
   <h2>{{ text }}</h2>
 </body>
+</pre>
 ```
 
-_Listing 3.30: Applying the title filter in a template._
+_Listing 3.34: Applying the title filter in a template._
 
 ### 3.5.7 The for Tag — Looping in Templates
 
@@ -787,6 +863,7 @@ def index(request):
 ```
 
 ```html
+<pre>
 <!-- challenges/templates/challenges/index.html -->
 <ul>
   {% for month in months %}
@@ -797,15 +874,17 @@ def index(request):
   </li>
   {% endfor %}
 </ul>
+</pre>
 ```
 
-_Listing 3.31: Using the for tag to iterate over a list in a template._
+_Listing 3.35: Using the for tag to iterate over a list in a template._
 
 ### 3.5.8 The url Tag — Dynamic URL Generation in Templates
 
 Hardcoding URLs in templates is fragile. The `{% url %}` tag generates URLs dynamically from their registered names, ensuring that templates remain correct even if URL patterns change:
 
 ```html
+<pre>
 <!-- challenges/templates/challenges/index.html -->
 <ul>
   {% for month in months %}
@@ -816,9 +895,10 @@ Hardcoding URLs in templates is fragile. The `{% url %}` tag generates URLs dyna
   </li>
   {% endfor %}
 </ul>
+</pre>
 ```
 
-_Listing 3.32: Using the url tag for dynamic URL generation._
+_Listing 3.36: Using the url tag for dynamic URL generation._
 
 The `{% url 'monthly-challenge' month %}` expression resolves to the URL pattern named `monthly-challenge`, passing `month` as the dynamic path argument.
 
@@ -836,16 +916,18 @@ monthly_challenges = {
 ```
 
 ```html
+<pre>
 <!-- challenges/templates/challenges/challenge.html -->
 <h1>{{ month_name|title }} Challenge</h1>
 {% if text is not None %}
-<h2>{{ text }}</h2>
+  <h2>{{ text }}</h2>
 {% else %}
-<p>There is no challenge for this month yet!</p>
+  <p>There is no challenge for this month yet!</p>
 {% endif %}
+</pre>
 ```
 
-_Listing 3.33: Conditional rendering with the if tag._
+_Listing 3.37: Conditional rendering with the if tag._
 
 ### 3.5.10 Template Inheritance
 
@@ -866,11 +948,12 @@ TEMPLATES = [
 ]
 ```
 
-_Listing 3.34: Adding a global templates directory in settings.py._
+_Listing 3.38: Adding a global templates directory in settings.py._
 
 **Step 2: Create the base template** (`templates/base.html`):
 
 ```html
+<pre>
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -883,39 +966,55 @@ _Listing 3.34: Adding a global templates directory in settings.py._
     {% block content %}{% endblock %}
   </body>
 </html>
+</pre>
 ```
 
-_Listing 3.35: Base template with named blocks._
+_Listing 3.39: Base template with named blocks._
 
 **Step 3: Create child templates** that extend the base:
 
 ```html
+<pre>
 <!-- challenges/templates/challenges/index.html -->
-{% extends "base.html" %} {% block page_title %} All Challenges {% endblock %}
-{% block content %}
-<ul>
-  {% for month in months %}
-  <li><a href="{% url 'monthly-challenge' month %}">{{ month|title }}</a></li>
-  {% endfor %}
-</ul>
+{% extends "base.html" %}
+
+{% block page_title %}
+  All Challenges
 {% endblock %}
+
+{% block content %}
+  <ul>
+    {% for month in months %}
+      <li><a href="{% url 'monthly-challenge' month %}">{{ month|title }}</a></li>
+    {% endfor %}
+  </ul>
+{% endblock %}
+</pre>
 ```
 
-_Listing 3.36: Child template extending the base template._
+_Listing 3.40: Child template extending the base template._
 
 ```html
+<pre>
 <!-- challenges/templates/challenges/challenge.html -->
-{% extends "base.html" %} {% block page_title %} {{ month_name|title }}
-Challenge {% endblock %} {% block content %}
-<h1>{{ month_name|title }} Challenge</h1>
-{% if text is not None %}
-<h2>{{ text }}</h2>
-{% else %}
-<p>There is no challenge for this month yet!</p>
-{% endif %} {% endblock %}
+{% extends "base.html" %}
+
+{% block page_title %}
+  {{ month_name|title }} Challenge
+{% endblock %}
+
+{% block content %}
+  <h1>{{ month_name|title }} Challenge</h1>
+  {% if text is not None %}
+    <h2>{{ text }}</h2>
+  {% else %}
+    <p>There is no challenge for this month yet!</p>
+  {% endif %}
+{% endblock %}
+</pre>
 ```
 
-_Listing 3.37: Another child template overriding base blocks._
+_Listing 3.41: Another child template overriding base blocks._
 
 The `{% extends "base.html" %}` directive must be the first tag in the child template. Each `{% block %}` in the child replaces the corresponding block in the base template.
 
@@ -926,48 +1025,61 @@ The `{% include %}` tag inserts the content of another template file at the poin
 **Create a partial template** (`challenges/templates/challenges/includes/header.html`):
 
 ```html
+<pre>
 <header>
   <nav>
     <a href="{% url 'index' %}">All Challenges</a>
   </nav>
 </header>
+</pre>
 ```
 
-_Listing 3.38: A reusable header partial template._
+_Listing 3.42: A reusable header partial template._
 
 **Include the partial in other templates:**
 
 ```html
-{% block content %} {% include "challenges/includes/header.html" %}
-<!-- Remaining content -->
+<pre>
+{% block content %}
+  {% include "challenges/includes/header.html" %}
+  <!-- Remaining content -->
 {% endblock %}
+</pre>
 ```
 
-_Listing 3.39: Including a partial template._
+_Listing 3.43: Including a partial template._
 
 Included templates have access to all context variables available to the parent template. Additional variables can be passed using the `with` keyword:
 
 ```html
-{% include "challenges/includes/header.html" with title="Challenges"
-subtitle="Monthly" %}
+<pre>
+{% include "challenges/includes/header.html" with title="Challenges" subtitle="Monthly" %}
+</pre>
 ```
 
-_Listing 3.40: Passing extra variables to an included template._
+_Listing 3.44: Passing extra variables to an included template._
 
 ### 3.5.12 Custom 404 Templates
 
 Django allows custom error pages. To create a custom 404 page, place a `404.html` template in the global templates directory:
 
 ```html
+<pre>
 <!-- templates/404.html -->
-{% extends "base.html" %} {% block page_title %} Page Not Found {% endblock %}
-{% block content %}
-<h1>We could not find that page!</h1>
-<p>Sorry, but we could not find a matching page.</p>
+{% extends "base.html" %}
+
+{% block page_title %}
+  Page Not Found
 {% endblock %}
+
+{% block content %}
+  <h1>We could not find that page!</h1>
+  <p>Sorry, but we could not find a matching page.</p>
+{% endblock %}
+</pre>
 ```
 
-_Listing 3.41: Custom 404 error template._
+_Listing 3.45: Custom 404 error template._
 
 To trigger a 404 response from a view, raise the `Http404` exception:
 
@@ -985,7 +1097,7 @@ def monthly_challenge(request, month):
         raise Http404()
 ```
 
-_Listing 3.42: Raising Http404 to trigger the custom 404 template._
+_Listing 3.46: Raising Http404 to trigger the custom 404 template._
 
 > **Note:** Custom error pages are displayed only when `DEBUG = False` in `settings.py`. During development (when `DEBUG = True`), Django shows its default debug error page. When setting `DEBUG = False`, you must also set `ALLOWED_HOSTS` (e.g., `ALLOWED_HOSTS = ['*']` for testing purposes).
 
@@ -1005,7 +1117,7 @@ challenges/
             └── logo.png
 ```
 
-_Listing 3.43: App-level static file directory structure._
+_Listing 3.47: App-level static file directory structure._
 
 **Loading static files in templates** requires two steps: loading the `static` template tag library with `{% load static %}` and referencing files using the `{% static %}` tag:
 
@@ -1016,27 +1128,33 @@ ul {
 }
 ```
 
-_Listing 3.44: A simple CSS stylesheet for the challenges app._
+_Listing 3.48: A simple CSS stylesheet for the challenges app._
 
 First, add a block for CSS files in the base template:
 
 ```html
+<pre>
 <!-- templates/base.html -->
 <head>
   {% block css_files %}{% endblock %}
 </head>
+</pre>
 ```
 
 Then load the stylesheet in the child template:
 
 ```html
+<pre>
 <!-- challenges/templates/challenges/index.html -->
-{% load static %} {% block css_files %}
-<link rel="stylesheet" href="{% static 'challenges/css/challenges.css' %}" />
+{% load static %}
+
+{% block css_files %}
+  <link rel="stylesheet" href="{% static 'challenges/css/challenges.css' %}">
 {% endblock %}
+</pre>
 ```
 
-_Listing 3.45: Loading a static CSS file in a template._
+_Listing 3.49: Loading a static CSS file in a template._
 
 ### 3.5.14 Global Static Files
 
@@ -1051,7 +1169,7 @@ STATICFILES_DIRS = [
 ]
 ```
 
-_Listing 3.46: Configuring the global static files directory._
+_Listing 3.50: Configuring the global static files directory._
 
 ```css
 /* static/styles.css */
@@ -1067,11 +1185,12 @@ body {
 }
 ```
 
-_Listing 3.47: A global stylesheet loaded from the project-level static directory._
+_Listing 3.51: A global stylesheet loaded from the project-level static directory._
 
 The global stylesheet is loaded in the base template so that it applies to all pages:
 
 ```html
+<pre>
 <!-- templates/base.html -->
 {% load static %}
 
@@ -1079,31 +1198,42 @@ The global stylesheet is loaded in the base template so that it applies to all p
   <link rel="stylesheet" href="{% static 'styles.css' %}" />
   {% block css_files %}{% endblock %}
 </head>
+</pre>
 ```
 
-_Listing 3.48: Loading the global stylesheet in the base template._
+_Listing 3.52: Loading the global stylesheet in the base template._
 
 Individual app templates can then load their own additional stylesheets in the `css_files` block:
 
 ```html
+<pre>
 <!-- challenges/templates/challenges/challenge.html -->
-{% extends "base.html" %} {% load static %} {% block css_files %}
-<link rel="stylesheet" href="{% static 'challenges/css/challenge.css' %}" />
-<link rel="stylesheet" href="{% static 'challenges/includes/header.css' %}" />
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_files %}
+  <link rel="stylesheet" href="{% static 'challenges/css/challenge.css' %}" />
+  <link rel="stylesheet" href="{% static 'challenges/includes/header.css' %}" />
 {% endblock %}
+</pre>
 ```
 
-_Listing 3.49: Loading app-specific stylesheets alongside the global stylesheet._
+_Listing 3.53: Loading app-specific stylesheets alongside the global stylesheet._
 
 ```html
+<pre>
 <!-- challenges/templates/challenges/index.html -->
-{% extends "base.html" %} {% load static %} {% block css_files %}
-<link rel="stylesheet" href="{% static 'challenges/css/challenges.css' %}" />
-<link rel="stylesheet" href="{% static 'challenges/includes/header.css' %}" />
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_files %}
+  <link rel="stylesheet" href="{% static 'challenges/css/challenges.css' %}" />
+  <link rel="stylesheet" href="{% static 'challenges/includes/header.css' %}" />
 {% endblock %}
+</pre>
 ```
 
-_Listing 3.50: Loading stylesheets in the index template._
+_Listing 3.54: Loading stylesheets in the index template._
 
 This layered approach—a global stylesheet in the base template and app-specific stylesheets in child templates—ensures visual consistency across the application while allowing per-page customisation.
 
