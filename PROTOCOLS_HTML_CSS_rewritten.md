@@ -920,34 +920,61 @@ This cell spans four columns, covering the full width of a four-column table.
 This cell spans two rows. Importantly, subsequent rows should omit the cell in the column that is already occupied by the spanning cell.
 
 ```html
-<table>
-  <tr>
-    <th colspan="4">Weekly Schedule</th>
-  </tr>
-  <tr>
-    <th>Time</th>
-    <th>Monday</th>
-    <th>Tuesday</th>
-    <th>Wednesday</th>
-  </tr>
-  <tr>
-    <td>9:00 AM</td>
-    <td rowspan="2"><b>Team Meeting</b></td>
-    <td>Development</td>
-    <td>Development</td>
-  </tr>
-  <tr>
-    <td>10:00 AM</td>
-    <!-- Monday cell omitted: occupied by rowspan above -->
-    <td>Code Review</td>
-    <td rowspan="2"><b>Workshop</b></td>
-  </tr>
-  <tr>
-    <td>11:00 AM</td>
-    <td colspan="2"><b>Lunch Break</b></td>
-    <!-- Wednesday cell omitted: occupied by rowspan above -->
-  </tr>
-</table>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Weekly Schedule</title>
+    <style>
+      table {
+        border-collapse: collapse;
+        width: 600px;
+        text-align: center;
+      }
+      th,
+      td {
+        border: 2px solid black;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <table>
+      <!-- Title Row -->
+      <tr>
+        <th colspan="4">Weekly Schedule</th>
+      </tr>
+
+      <!-- Header Row -->
+      <tr>
+        <th>Time</th>
+        <th>Monday</th>
+        <th>Tuesday</th>
+        <th>Wednesday</th>
+      </tr>
+
+      <!-- 9 AM Row -->
+      <tr>
+        <td>9:00 AM</td>
+        <td rowspan="2"><b>Team Meeting</b></td>
+        <td>Development</td>
+        <td>Development</td>
+      </tr>
+
+      <!-- 10 AM Row -->
+      <tr>
+        <td>10:00 AM</td>
+        <td>Code Review</td>
+        <td rowspan="2"><b>Workshop</b></td>
+      </tr>
+
+      <!-- 11 AM Row -->
+      <tr>
+        <td>11:00 AM</td>
+        <td colspan="2"><b>Lunch Break</b></td>
+      </tr>
+    </table>
+  </body>
+</html>
 ```
 
 _Listing 1.11: Table with colspan and rowspan attributes._
@@ -961,21 +988,52 @@ _Figure 1.10: Rendered output of the weekly schedule table using colspan and row
 Lists can be embedded within table cells to present structured data:
 
 ```html
-<table>
-  <tr>
-    <th>Drinks</th>
-    <th>Snacks</th>
-  </tr>
-  <tr>
-    <td>
-      <ol>
-        <li>Coke</li>
-        <li>Sprite</li>
-      </ol>
-    </td>
-    <td>Momo</td>
-  </tr>
-</table>
+<html>
+  <head>
+    <title>List inside table</title>
+    <style>
+      table,
+      th,
+      td {
+        border: 1px solid black;
+        border-collapse: collapse;
+      }
+      th,
+      td {
+        padding: 0 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <table>
+      <tr>
+        <th>Drinks</th>
+        <th>Snacks</th>
+      </tr>
+
+      <tr>
+        <td>
+          <ol>
+            <li>Coke</li>
+            <li>Sprite</li>
+          </ol>
+        </td>
+        <td>Momo</td>
+      </tr>
+
+      <tr>
+        <td>
+          <ul>
+            <li>Milk</li>
+            <li>Coffe</li>
+          </ul>
+        </td>
+        <td>Chowmin</td>
+      </tr>
+    </table>
+  </body>
+</html>
 ```
 
 _Listing 1.12: Lists embedded within table cells._
@@ -1147,64 +1205,6 @@ _Table 1.11: Common HTML metadata elements and their purposes._
 | `name="viewport"`    | Controls the viewport behaviour on mobile devices; essential for responsive design      |
 
 The viewport meta tag is particularly important for responsive web design. Without it, mobile browsers render pages at a virtual desktop width and then scale down to fit the screen, resulting in text that is too small to read without zooming.
-
----
-
-## Exercises for Chapter 1
-
-### Section 1.1 Exercises
-
-**Exercise 1.1.** Define the term "web application" and list four key characteristics that distinguish web applications from traditional desktop applications.
-
-**Exercise 1.2.** Compare and contrast Web 1.0, Web 2.0, and Web 3.0 in terms of content model, interactivity, and representative examples.
-
-**Exercise 1.3.** Explain the difference between monolithic and microservices architectures. Under what circumstances would each be appropriate?
-
-**Exercise 1.4.** Describe the basic request/response procedure that occurs when a user navigates to a static web page. How does this procedure differ for dynamically generated pages?
-
-### Section 1.2 Exercises
-
-**Exercise 1.5.** Explain the difference between two-tier and multi-tier client-server architectures. Provide an example scenario where a multi-tier architecture would be preferred.
-
-**Exercise 1.6.** List and describe the four components of an HTTP request. Which component is optional, and under what circumstances is it included?
-
-**Exercise 1.7.** For each of the following HTTP status codes, state the class (1xx–5xx), the standard name, and a scenario in which it would be returned: 200, 301, 401, 404, 500.
-
-**Exercise 1.8.** Explain the purpose of the HEAD HTTP method and describe two practical use cases.
-
-**Exercise 1.9.** Explain how HTTPS differs from HTTP. Why is HTTPS necessary for modern web applications?
-
-**Exercise 1.10.** Draw and label all components of the following URL: `https://www.example.com:443/products/shoes?color=red&size=10#reviews`
-
-**Exercise 1.11.** Describe the DNS resolution process from the moment a user types a URL into the browser to the browser establishing a connection with the web server.
-
-**Exercise 1.12.** What is the purpose of SPF and DKIM DNS records? How do they contribute to email security?
-
-**Exercise 1.13.** List and explain the six stages of the browser rendering pipeline.
-
-### Section 1.3 Exercises
-
-**Exercise 1.14.** Write an HTML document that demonstrates the basic document structure, including the DOCTYPE declaration, html, head, and body elements, with appropriate metadata.
-
-**Exercise 1.15.** Create an HTML page with a paragraph using `<p>` and `<h1>` elements. Apply `<strong>` to the first word of every sentence and `<em>` to all capital letters.
-
-**Exercise 1.16.** Explain the difference between semantic tags (`<strong>`, `<em>`) and visual tags (`<b>`, `<i>`). Why are semantic tags preferred in modern web development?
-
-**Exercise 1.17.** Write an HTML page that uses sectioning elements (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`) to create a properly structured layout.
-
-**Exercise 1.18.** What are the attributes of the `<ol>` and `<ul>` list tags? Explain each with an example.
-
-**Exercise 1.19.** Write an HTML code snippet to create a form that collects student information including name (text field), age (number field), email (email field), and course of study (select field with options: Science, Math, and English). The form should have proper labels and a submit button.
-
-**Exercise 1.20.** Write an HTML table with columns for ID, Name, Address, and Age, with a header row and six empty data rows. Apply CSS to add borders and collapse them.
-
-**Exercise 1.21.** Explain the `colspan` and `rowspan` attributes with examples. Create a weekly schedule table that uses both attributes.
-
-**Exercise 1.22.** Create an HTML page containing a paragraph with an embedded iframe. Set the iframe source to a URL of your choice, with height 200px and width 400px.
-
-**Exercise 1.23.** Write an HTML script to insert an audio file into an HTML page using the `controls`, `autoplay`, and `loop` attributes.
-
-**Exercise 1.24.** Create an HTML page with `<header>`, `<article>`, and `<footer>` elements. Insert a mailto link in the footer and set appropriate keywords using the `<meta>` tag.
 
 ---
 
@@ -1847,43 +1847,91 @@ Using `col` without a number distributes space equally among columns.
 
 ---
 
-### Section 1.4 Exercises
+## Questions
 
-**Exercise 1.25.** Explain CSS (Cascading Style Sheets). How can external style sheets be inserted into an HTML document? Illustrate with an example.
+1. Define the term "web application" and list four key characteristics that distinguish web applications from traditional desktop applications.
 
-**Exercise 1.26.** What is CSS? Explain the different ways of adding CSS to an HTML document.
+2. Compare and contrast Web 1.0, Web 2.0, and Web 3.0 in terms of content model, interactivity, and representative examples.
 
-**Exercise 1.27.** Define CSS selectors. Explain different types of CSS selectors with examples.
+3. Explain the difference between monolithic and microservices architectures. Under what circumstances would each be appropriate?
 
-**Exercise 1.28.** What is the CSS box model? Explain margin, padding, border, and content with a neat diagram.
+4. Describe the basic request/response procedure that occurs when a user navigates to a static web page. How does this procedure differ for dynamically generated pages?
 
-**Exercise 1.29.** Define block and inline elements. Differentiate between block and inline elements with examples.
+5. Explain the difference between two-tier and multi-tier client-server architectures. Provide an example scenario where a multi-tier architecture would be preferred.
 
-**Exercise 1.30.** What is the `display` property in CSS? Explain various values of the display property with examples.
+6. List and describe the four components of an HTTP request. Which component is optional, and under what circumstances is it included?
 
-**Exercise 1.31.** What are CSS combinators? Explain different types of combinators with suitable examples.
+7. For each of the following HTTP status codes, state the class (1xx–5xx), the standard name, and a scenario in which it would be returned: 200, 301, 401, 404, 500.
 
-**Exercise 1.32.** Define pseudo-classes. Explain commonly used pseudo-classes with examples.
+8. Explain the purpose of the HEAD HTTP method and describe two practical use cases.
 
-**Exercise 1.33.** What are pseudo-elements? Explain different pseudo-elements with practical examples.
+9. Explain how HTTPS differs from HTTP. Why is HTTPS necessary for modern web applications?
 
-**Exercise 1.34.** What is Flexbox? Explain Flexbox layout and its important properties.
+10. Draw and label all components of the following URL: `https://www.example.com:443/products/shoes?color=red&size=10#reviews`
 
-**Exercise 1.35.** What is CSS Grid? Explain Grid layout and its advantages over traditional layouts.
+11. Describe the DNS resolution process from the moment a user types a URL into the browser to the browser establishing a connection with the web server.
 
-**Exercise 1.36.** Define media queries. Explain responsive web design using media queries with examples.
+12. What is the purpose of SPF and DKIM DNS records? How do they contribute to email security?
 
-**Exercise 1.37.** What are CSS variables? Explain how CSS variables improve maintainability with examples.
+13. List and explain the six stages of the browser rendering pipeline.
 
-**Exercise 1.38.** What is the RGBA colour model? Differentiate between RGBA and opacity with examples.
+14. Write an HTML document that demonstrates the basic document structure, including the DOCTYPE declaration, html, head, and body elements, with appropriate metadata.
 
-**Exercise 1.39.** What is CSS positioning? Explain different positioning techniques with examples.
+15. Create an HTML page with a paragraph using `<p>` and `<h1>` elements. Apply `<strong>` to the first word of every sentence and `<em>` to all capital letters.
 
-**Exercise 1.40.** What is a background image in CSS? Explain background properties including gradients.
+16. Explain the difference between semantic tags (`<strong>`, `<em>`) and visual tags (`<b>`, `<i>`). Why are semantic tags preferred in modern web development?
 
-**Exercise 1.41.** Define text and font properties in CSS. Explain commonly used text and font properties with examples.
+17. Write an HTML page that uses sectioning elements (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`) to create a properly structured layout.
 
-**Exercise 1.42.** What is Bootstrap? Explain the role of Bootstrap in responsive web design.
+18. What are the attributes of the `<ol>` and `<ul>` list tags? Explain each with an example.
+
+19. Write an HTML code snippet to create a form that collects student information including name (text field), age (number field), email (email field), and course of study (select field with options: Science, Math, and English). The form should have proper labels and a submit button.
+
+20. Write an HTML table with columns for ID, Name, Address, and Age, with a header row and six empty data rows. Apply CSS to add borders and collapse them.
+
+21. Explain the `colspan` and `rowspan` attributes with examples. Create a weekly schedule table that uses both attributes.
+
+22. Create an HTML page containing a paragraph with an embedded iframe. Set the iframe source to a URL of your choice, with height 200px and width 400px.
+
+23. Write an HTML script to insert an audio file into an HTML page using the `controls`, `autoplay`, and `loop` attributes.
+
+24. Create an HTML page with `<header>`, `<article>`, and `<footer>` elements. Insert a mailto link in the footer and set appropriate keywords using the `<meta>` tag.
+
+25. Explain CSS (Cascading Style Sheets). How can external style sheets be inserted into an HTML document? Illustrate with an example.
+
+26. What is CSS? Explain the different ways of adding CSS to an HTML document.
+
+27. Define CSS selectors. Explain different types of CSS selectors with examples.
+
+28. What is the CSS box model? Explain margin, padding, border, and content with a neat diagram.
+
+29. Define block and inline elements. Differentiate between block and inline elements with examples.
+
+30. What is the `display` property in CSS? Explain various values of the display property with examples.
+
+31. What are CSS combinators? Explain different types of combinators with suitable examples.
+
+32. Define pseudo-classes. Explain commonly used pseudo-classes with examples.
+
+33. What are pseudo-elements? Explain different pseudo-elements with practical examples.
+
+34. What is Flexbox? Explain Flexbox layout and its important properties.
+
+35. What is CSS Grid? Explain Grid layout and its advantages over traditional layouts.
+
+36. Define media queries. Explain responsive web design using media queries with examples.
+
+37. What are CSS variables? Explain how CSS variables improve maintainability with examples.
+
+38. What is the RGBA colour model? Differentiate between RGBA and opacity with examples.
+
+39. What is CSS positioning? Explain different positioning techniques with examples.
+
+40. What is a background image in CSS? Explain background properties including gradients.
+
+41. Define text and font properties in CSS. Explain commonly used text and font properties with examples.
+
+42. What is Bootstrap? Explain the role of Bootstrap in responsive web design.
 
 ---
 
@@ -2694,5 +2742,3 @@ Media queries at `min-width: 768px` adapt the layout for tablet and desktop scre
 ```
 
 _Listing 1.39: Mobile-first responsive enhancements. The about section switches to Flexbox, skills to a two-column Grid, and the sidebar becomes permanently visible on larger screens._
-
----
