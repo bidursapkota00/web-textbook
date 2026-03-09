@@ -93,9 +93,9 @@ _Table 3.3: Comparison of frontend and backend responsibilities._
 
 ### 3.2.3 Core Responsibilities of the Backend
 
-**Server Logic.** A server is a computer (or process) that listens continuously for incoming requests on a designated port (e.g., port 80 for HTTP, port 443 for HTTPS). When a request arrives, the server creates a thread or process to handle it, processes the request, generates a response, and sends the response back to the client.
+**Server Logic:** A server is a computer (or process) that listens continuously for incoming requests on a designated port (e.g., port 80 for HTTP, port 443 for HTTPS). When a request arrives, the server creates a thread or process to handle it, processes the request, generates a response, and sends the response back to the client.
 
-**Routing.** Routing is the mechanism by which the server determines which code should execute based on the requested URL. It maps URL patterns to specific handler functions:
+**Routing:** Routing is the mechanism by which the server determines which code should execute based on the requested URL. It maps URL patterns to specific handler functions:
 
 - `/home` → display the homepage
 - `/products` → display the product list
@@ -104,7 +104,7 @@ _Table 3.3: Comparison of frontend and backend responsibilities._
 
 Routes can be static (exact URL match, such as `/about`), dynamic (URLs containing variables, such as `/users/<id>`), or wildcard (catch-all patterns, such as `/blog/*`). URL parameters may appear as path parameters (`/users/123`) or query parameters (`/search?q=python&page=2`).
 
-**Business Logic.** Business logic is the code that implements the rules and operations specific to the application. Examples include calculating discounts and totals, checking user permissions, validating uniqueness constraints, processing transactions, and generating reports. Business logic should be separated from the presentation layer, testable in isolation, reusable across interfaces, and robust in handling edge cases.
+**Business Logic:** Business logic is the code that implements the rules and operations specific to the application. Examples include calculating discounts and totals, checking user permissions, validating uniqueness constraints, processing transactions, and generating reports. Business logic should be separated from the presentation layer, testable in isolation, reusable across interfaces, and robust in handling edge cases.
 
 ### 3.2.4 Security Layers
 
@@ -143,7 +143,7 @@ _Table 3.4: Key features of Django and their benefits._
 
 ### 3.3.2 The MTV Pattern — Django's Interpretation of MVC
 
-Django implements the MVC pattern using its own terminology: **MTV (Model-Template-View)**. The correspondence between the two naming conventions is as follows:
+Django implements the MVC pattern using its own terminology: MTV (Model-Template-View). The correspondence between the two naming conventions is as follows:
 
 _Table 3.5: Mapping between MVC and Django's MTV pattern._
 
@@ -355,7 +355,7 @@ Routing is the mechanism that maps incoming URLs to specific Python functions (v
 4. The associated view function is called with the request object.
 5. The view returns an HTTP response.
 
-**URLs** map web addresses to views. **Views** are Python functions (or classes) that receive a web request and return a web response. Views contain the logic that processes requests.
+URLs map web addresses to views. Views are Python functions (or classes) that receive a web request and return a web response. Views contain the logic that processes requests.
 
 ### 3.4.2 The Request Object
 
@@ -707,7 +707,7 @@ _Listing 3.27: Rendering a template using the render shortcut._
 
 ### 3.5.5 Template Variable Interpolation
 
-Data is passed from the view to the template as a dictionary (the **template context**). Within the template, variables are output using double curly braces `{{ }}`:
+Data is passed from the view to the template as a dictionary (the template context). Within the template, variables are output using double curly braces `{{ }}`:
 
 ```html
 <!-- challenges/templates/challenges/challenge.html -->
@@ -849,7 +849,7 @@ _Listing 3.33: Conditional rendering with the if tag._
 
 ### 3.5.10 Template Inheritance
 
-Template inheritance is Django's mechanism for creating a consistent page layout across an application. A **base template** defines the overall structure and declares named **blocks** that child templates can override.
+Template inheritance is Django's mechanism for creating a consistent page layout across an application. A **base template** defines the overall structure and declares named blocks that child templates can override.
 
 **Step 1: Configure a global templates directory** by updating `settings.py`:
 
