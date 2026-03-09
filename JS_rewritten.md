@@ -1289,3 +1289,2551 @@ console.log(Number.isNaN("hello")); // false (the string is not NaN)
 _Listing 2.57: Checking for NaN using Number.isNaN._
 
 ---
+
+### 2.14.4 The Math Object
+
+The `Math` object provides mathematical constants and functions. Unlike other built-in objects, `Math` is not a constructor — all its properties and methods are static and accessed directly (e.g., `Math.PI`, `Math.round()`).
+
+_Table 2.11: Common Math constants and methods._
+
+| Property / Method | Description                                       | Example             | Result    |
+| :---------------- | :------------------------------------------------ | :------------------ | :-------- |
+| `Math.PI`         | The ratio of a circle's circumference to diameter | `Math.PI`           | `3.1416…` |
+| `Math.E`          | Euler's number                                    | `Math.E`            | `2.7183…` |
+| `Math.abs(x)`     | Returns the absolute value                        | `Math.abs(-5)`      | `5`       |
+| `Math.round(x)`   | Rounds to the nearest integer                     | `Math.round(4.7)`   | `5`       |
+| `Math.floor(x)`   | Rounds down to the nearest integer                | `Math.floor(4.7)`   | `4`       |
+| `Math.ceil(x)`    | Rounds up to the nearest integer                  | `Math.ceil(4.2)`    | `5`       |
+| `Math.max(…vals)` | Returns the largest value                         | `Math.max(1, 3, 2)` | `3`       |
+| `Math.min(…vals)` | Returns the smallest value                        | `Math.min(1, 3, 2)` | `1`       |
+| `Math.random()`   | Returns a pseudo-random number in [0, 1)          | `Math.random()`     | `0.xxx…`  |
+| `Math.sqrt(x)`    | Returns the square root                           | `Math.sqrt(25)`     | `5`       |
+| `Math.pow(b, e)`  | Returns base raised to exponent                   | `Math.pow(2, 3)`    | `8`       |
+| `Math.sign(x)`    | Returns -1, 0, or 1 indicating the sign           | `Math.sign(-5)`     | `-1`      |
+
+## 2.15 Date Objects
+
+The `Date` object represents a single moment in time and provides methods for creating, reading, and manipulating dates and times.
+
+### 2.15.1 Creating Date Objects
+
+Date objects can be created in several ways:
+
+```javascript
+let now = new Date(); // Current date and time
+let specificDate = new Date(2024, 0, 15); // January 15, 2024 (months are 0-indexed)
+let fromString = new Date("2024-01-15"); // From ISO date string
+```
+
+_Listing 2.59: Creating Date objects._
+
+> Note: Month values are zero-indexed in JavaScript — January is `0`, February is `1`, and so on through December (`11`).
+
+### 2.15.2 Getting and Setting Date Components
+
+_Table 2.12: Date getter and setter methods._
+
+| Getter Method   | Description                  | Setter Method    |
+| :-------------- | :--------------------------- | :--------------- |
+| `getFullYear()` | Four-digit year              | `setFullYear(y)` |
+| `getMonth()`    | Month (0–11)                 | `setMonth(m)`    |
+| `getDate()`     | Day of the month (1–31)      | `setDate(d)`     |
+| `getDay()`      | Day of the week (0–6, Sun=0) | —                |
+| `getHours()`    | Hours (0–23)                 | `setHours(h)`    |
+| `getMinutes()`  | Minutes (0–59)               | `setMinutes(m)`  |
+| `getSeconds()`  | Seconds (0–59)               | `setSeconds(s)`  |
+
+```javascript
+let now = new Date();
+
+// Getting components
+console.log(now.getFullYear()); // Current year
+console.log(now.getMonth()); // Month (0-11)
+console.log(now.getDate()); // Day of month
+console.log(now.getDay()); // Day of week (0-6)
+console.log(now.getHours()); // Hours
+console.log(now.getMinutes()); // Minutes
+
+// Setting components
+now.setFullYear(2025);
+now.setMonth(11); // December
+now.setDate(25);
+
+// Formatting
+console.log(now.toDateString()); // e.g., "Thu Dec 25 2025"
+console.log(now.toTimeString()); // e.g., "10:30:00 GMT+0545"
+```
+
+_Listing 2.60: Getting and setting Date components._
+
+### 2.15.3 Practical Example: Live Clock
+
+The following example displays a continuously updating clock on a web page in HH:MM:SS format, using `setInterval` to update the display every second:
+
+```html
+<html>
+  <head>
+    <title>Live Clock</title>
+    <style>
+      #clock {
+        text-align: center;
+        margin-top: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <h3 id="clock">--:--:--</h3>
+
+    <script>
+      function updateClock() {
+        const now = new Date();
+        let hours = now.getHours().toString().padStart(2, "0");
+        let minutes = now.getMinutes().toString().padStart(2, "0");
+        let seconds = now.getSeconds().toString().padStart(2, "0");
+
+        const timeString = `${hours}:${minutes}:${seconds}`;
+        document.getElementById("clock").textContent = timeString;
+      }
+
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.61: A live clock using Date and setInterval._
+
+---
+
+## 2.16 Interacting with the Browser
+
+JavaScript provides access to the browser environment through several built-in objects that are properties of the global `window` object. These objects enable scripts to interact with the browser window, the user's screen, and the browsing context.
+
+### 2.16.1 The Window Object
+
+The `window` object is the global object in browser-based JavaScript. All global variables, functions, and objects are properties of `window`. It provides properties for window dimensions, the current URL, and methods for user interaction and navigation.
+
+```javascript
+// Window dimension properties
+console.log(window.innerWidth); // Browser viewport width
+console.log(window.innerHeight); // Browser viewport height
+console.log(window.location.href); // Current page URL
+
+// User interaction methods
+window.alert("This is an alert!");
+let userResponse = window.confirm("Do you want to continue?");
+let userInput = window.prompt("Enter your name:");
+
+// Navigation
+window.open("https://example.com", "_blank"); // Open new window/tab
+window.location.href = "https://example.com"; // Navigate current window
+```
+
+_Listing 2.62: Window object properties and methods._
+
+**Window events:** The `window` object emits events that scripts can listen for using `addEventListener`:
+
+```javascript
+// Resize event
+window.addEventListener("resize", () => {
+  console.log(
+    "Window resized to: " + window.innerWidth + "x" + window.innerHeight,
+  );
+});
+
+// Scroll event
+window.addEventListener("scroll", () => {
+  console.log("Scroll position: " + window.scrollY);
+});
+```
+
+_Listing 2.63: Listening for window events._
+
+### 2.16.2 Dialog Boxes
+
+Dialog boxes are pop-up windows provided by the browser for basic user interaction. They are methods of the `window` object and are supported by all browsers. There are three types:
+
+- `alert(message)` — Displays a message to the user with an OK button. The user must dismiss it before interacting with the page.
+- `confirm(message)` — Displays a message with OK and Cancel buttons. Returns `true` if the user clicks OK, `false` otherwise.
+- `prompt(message, default)` — Displays a message with a text input field. Returns the entered string if the user clicks OK, or `null` if they click Cancel.
+
+```html
+<html>
+  <body>
+    <button onclick="showMessage()">Show Message</button>
+    <button onclick="confirmFromUser()">Confirm Delete</button>
+    <button onclick="inputName()">Input Name</button>
+
+    <script>
+      function showMessage() {
+        alert("This is your message");
+      }
+
+      function confirmFromUser() {
+        let isConfirmed = confirm("Are you sure to delete?");
+        isConfirmed ? alert("Deleted") : alert("Cancelled");
+      }
+
+      function inputName() {
+        let name = prompt("Enter your name");
+        name ? alert(`Your name is ${name}`) : alert("Empty");
+      }
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.64: Dialog box examples — alert, confirm, and prompt._
+
+**Integrated example:** The following example combines `confirm` and `prompt` to implement a deletion confirmation flow:
+
+```html
+<html>
+  <body>
+    <h1>Project 1</h1>
+    <button onclick="deleteProject()">Delete Project</button>
+    <script>
+      function deleteProject() {
+        const isConfirmed = confirm("Are you sure to delete?");
+        if (isConfirmed) {
+          const projectName = prompt("Type Project Name to Verify Deletion");
+          if (projectName == "Project 1") {
+            document.body.removeChild(document.getElementsByTagName("h1")[0]);
+          } else {
+            alert("Project Name did not match");
+          }
+        } else {
+          alert("Deletion Cancelled");
+        }
+      }
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.65: Multi-step deletion confirmation using dialog boxes._
+
+### 2.16.3 The Screen Object
+
+The `screen` object (accessed as `window.screen` or simply `screen`) provides information about the user's physical display:
+
+```javascript
+console.log(screen.width); // Total screen width in pixels
+console.log(screen.height); // Total screen height in pixels
+console.log(screen.availWidth); // Available width (excluding taskbar)
+console.log(screen.availHeight); // Available height (excluding taskbar)
+console.log(screen.colorDepth); // Colour depth in bits per pixel
+```
+
+_Listing 2.66: Screen object properties._
+
+### 2.16.4 The Navigator Object
+
+The `navigator` object (accessed as `window.navigator` or simply `navigator`) provides information about the browser and the user's system:
+
+```javascript
+console.log(navigator.userAgent); // Browser identification string
+console.log(navigator.platform); // Operating system platform
+console.log(navigator.language); // Browser's preferred language
+console.log(navigator.onLine); // Network connectivity status (boolean)
+console.log(navigator.cookieEnabled); // Whether cookies are enabled (boolean)
+```
+
+_Listing 2.67: Navigator object properties._
+
+---
+
+## 2.17 Windows and Frames
+
+### 2.17.1 Working with Windows
+
+The `window.open()` method creates and opens new browser windows or tabs. It accepts parameters for the URL, window name, and window features (dimensions, toolbar visibility, etc.):
+
+```javascript
+let newWindow = window.open("", "myWindow", "width=400,height=300");
+newWindow.document.write("<h1>New Window Content</h1>");
+// newWindow.close(); // Close the opened window
+```
+
+_Listing 2.68: Opening and writing to a new browser window._
+
+### 2.17.2 Working with Frames (Iframes)
+
+The `<iframe>` (inline frame) element embeds another HTML document within the current page. JavaScript can access and manipulate iframe content, subject to same-origin policy restrictions:
+
+```html
+<iframe id="myFrame" src="about:blank" width="300" height="200"></iframe>
+
+<script>
+  let frame = document.getElementById("myFrame");
+
+  // Set iframe content via src attribute
+  frame.src = "data:text/html,<h1>Frame Content</h1>";
+
+  // Load an external page
+  // frame.src = "example.html";
+</script>
+```
+
+_Listing 2.69: Creating and manipulating an iframe._
+
+---
+
+## 2.18 The Document Object Model (DOM)
+
+### 2.18.1 What Is the DOM?
+
+The Document Object Model (DOM) is a programming interface for web documents. It represents the structure of an HTML or XML document as a hierarchical tree of nodes, where each element in the HTML source (such as `<html>`, `<body>`, `<ul>`, `<li>`) becomes a node in this tree. Nodes are related to one another as parents, children, and siblings.
+
+### 2.18.2 Structure of the DOM
+
+The DOM tree is organised according to the following structural concepts:
+
+- **Root node:** The `<html>` element is the root of the DOM tree. It contains all other elements.
+- **Nodes:** All tags such as `<head>`, `<body>`, `<nav>`, and `<section>` are element nodes. Nodes can also represent text content, attributes, or comments.
+- **Parent-child relationships:** For example, `<ul>` is the parent of its `<li>` children, and `<body>` is the parent of elements such as `<nav>` and `<section>`.
+- **Leaf nodes:** Nodes without children (e.g., `<img>`, text nodes within `<li>` elements).
+- **Branch nodes:** Intermediate nodes that have children (e.g., `<nav>`, `<ul>`).
+
+```html
+<html>
+  <head>
+    <title>My Page</title>
+  </head>
+  <body>
+    <h1>Welcome</h1>
+    <p>This is some text.</p>
+  </body>
+</html>
+```
+
+_Listing 2.70: A simple HTML document and its corresponding DOM tree._
+
+### 2.18.3 Importance of the DOM
+
+The DOM is central to client-side web development for several reasons:
+
+- **Dynamic content:** JavaScript can access and modify the DOM to update web pages without reloading, enabling dynamic user interfaces.
+- **Interactivity:** The DOM enables scripts to respond to user interactions such as clicks, key presses, and form submissions.
+- **Structure and organisation:** The hierarchical tree representation provides a predictable, navigable structure for both developers and browsers.
+- **Foundation for frameworks:** Modern JavaScript frameworks such as React, Angular, and Vue.js are built upon DOM concepts, providing higher-level abstractions for efficient DOM management.
+
+### 2.18.4 Selecting Elements
+
+JavaScript provides several methods for selecting DOM elements, each suited to different use cases:
+
+_Table 2.13: DOM element selection methods._
+
+| Method                               | Returns        | Selector Type | forEach Support |
+| :----------------------------------- | :------------- | :------------ | :-------------- |
+| `document.getElementById(id)`        | Single element | ID            | —               |
+| `document.getElementsByClassName(c)` | HTMLCollection | Class name    | No              |
+| `document.getElementsByTagName(tag)` | HTMLCollection | Tag name      | No              |
+| `document.querySelector(sel)`        | First match    | CSS selector  | —               |
+| `document.querySelectorAll(sel)`     | NodeList       | CSS selector  | Yes             |
+
+```javascript
+// Select by ID
+let elementById = document.getElementById("myId");
+
+// Select by class name (returns HTMLCollection)
+let elementsByClass = document.getElementsByClassName("myClass");
+
+// Select by tag name (returns HTMLCollection)
+let elementsByTag = document.getElementsByTagName("p");
+
+// Query selector — first matching element
+let firstMatch = document.querySelector(".myClass");
+
+// Query selector all — all matching elements (returns NodeList)
+let allMatches = document.querySelectorAll(".myClass");
+```
+
+_Listing 2.71: DOM element selection methods._
+
+> `getElementsByClassName` and `getElementsByTagName` return an HTMLCollection, which does not have a built-in `forEach` method. To iterate, use `for...of` (which works because HTMLCollection implements the iterable protocol) or convert to an array with `[...collection]`. In contrast, `querySelectorAll` returns a NodeList, which does support `forEach`.
+
+**Complete example:**
+
+```html
+<html>
+  <body>
+    <h1 id="myId">Hello</h1>
+    <h1 class="myClass">Hi</h1>
+    <h1 class="myClass">Hi</h1>
+    <p>Hello</p>
+    <p>Hello</p>
+    <script>
+      window.onload = () => {
+        document.getElementById("myId").style.color = "green";
+
+        for (let element of document.getElementsByClassName("myClass")) {
+          element.style.background = "yellow";
+        }
+
+        for (let element of document.getElementsByTagName("p")) {
+          element.style.background = "pink";
+        }
+
+        document.querySelector(".myClass").style.color = "red";
+
+        document.querySelectorAll(".myClass").forEach((element) => {
+          element.style.fontStyle = "italic";
+        });
+      };
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.72: Selecting and styling elements using various DOM methods._
+
+### 2.18.5 Manipulating Elements
+
+Once selected, DOM elements can be modified in several ways:
+
+**Changing content:**
+
+```javascript
+document.getElementById("demo").innerHTML = "<b>New HTML content</b>";
+document.getElementById("demo").textContent = "New text content";
+```
+
+**Changing attributes:**
+
+```javascript
+let image = document.getElementById("myImage");
+image.src = "new-image.jpg";
+image.alt = "New image description";
+```
+
+**Changing styles:**
+
+```javascript
+let element = document.getElementById("myElement");
+element.style.color = "red";
+element.style.fontSize = "20px";
+element.style.display = "none";
+```
+
+**Managing CSS classes:**
+
+```javascript
+element.classList.add("newClass");
+element.classList.remove("oldClass");
+element.classList.toggle("toggleClass");
+```
+
+_Listing 2.73: Manipulating element content, attributes, styles, and classes._
+
+> `innerHTML` parses and renders HTML markup within the element, while `textContent` sets plain text content (HTML tags are displayed literally, not rendered). For inserting user-generated content, `textContent` is preferred to prevent cross-site scripting (XSS) vulnerabilities.
+
+### 2.18.6 Creating and Removing Elements
+
+Elements can be created programmatically, inserted into the DOM tree, and removed:
+
+```javascript
+// Create a new element
+let newParagraph = document.createElement("p");
+newParagraph.textContent = "This is a new paragraph";
+newParagraph.className = "highlight";
+
+// Append to the document body
+document.body.appendChild(newParagraph);
+
+// Insert before a specific element
+let existingElement = document.getElementById("existing");
+document.body.insertBefore(newParagraph, existingElement);
+
+// Remove an element (traditional method)
+let elementToRemove = document.getElementById("remove-me");
+elementToRemove.parentNode.removeChild(elementToRemove);
+
+// Remove an element (modern method)
+// elementToRemove.remove();
+```
+
+_Listing 2.74: Creating, inserting, and removing DOM elements._
+
+---
+
+## 2.19 Event Handling
+
+### 2.19.1 What Is an Event?
+
+A JavaScript event is an action or occurrence detected by the browser, such as a user clicking a button, a web page finishing loading, a form being submitted, or a key being pressed. Event handling is the mechanism by which JavaScript code "listens" for and "responds" to these occurrences.
+
+### 2.19.2 Common Event Types
+
+_Table 2.14: Common JavaScript event types._
+
+| Category | Events                              | Description                                   |
+| :------- | :---------------------------------- | :-------------------------------------------- |
+| Mouse    | `click`, `mouseenter`, `mouseleave` | User mouse interactions                       |
+| Keyboard | `keyup`, `keydown`, `keypress`      | Key press and release events                  |
+| Form     | `submit`, `change`, `input`         | Form submission and input changes             |
+| Focus    | `focus`, `blur`                     | Element gaining or losing focus               |
+| Window   | `load`, `resize`, `scroll`          | Page load and window dimension/scroll changes |
+
+### 2.19.3 Registering Event Handlers
+
+There are two primary approaches for attaching event handlers to elements.
+
+**Inline event handlers** embed JavaScript directly in HTML attributes:
+
+```html
+<button onclick="alert('Button clicked!')">Click Me</button>
+<input type="text" onchange="console.log('Input changed')" />
+```
+
+_Listing 2.75: Inline event handlers in HTML attributes._
+
+> Inline event handlers are suitable only for simple demonstrations. For production code, the `addEventListener` method is preferred because it separates behaviour from structure, allows multiple handlers per event, and provides greater control over event propagation.
+
+**The addEventListener method** attaches event handlers programmatically:
+
+```javascript
+// Anonymous function handler
+document.getElementById("myButton").addEventListener("click", function () {
+  alert("Button was clicked!");
+});
+
+// Named function handler
+function handleClick(event) {
+  console.log("Button clicked!");
+  console.log("Event type:", event.type);
+  console.log("Target element:", event.target);
+}
+
+document.getElementById("myButton").addEventListener("click", handleClick);
+
+// Multiple event types on one element
+let input = document.getElementById("myInput");
+input.addEventListener("focus", function () {
+  console.log("Input focused");
+});
+input.addEventListener("blur", function () {
+  console.log("Input lost focus");
+});
+input.addEventListener("keyup", function (e) {
+  console.log("Key pressed:", e.key);
+});
+```
+
+_Listing 2.76: Using addEventListener with anonymous and named handlers._
+
+### 2.19.4 The Event Object
+
+When an event occurs, the browser automatically creates an event object and passes it to the event handler function. This object contains detailed information about the event:
+
+- **`event.type`** — The type of event (e.g., `"click"`, `"keydown"`).
+- **`event.target`** — The element that triggered the event.
+- **`event.clientX` / `event.clientY`** — Mouse coordinates relative to the visible viewport.
+- **`event.pageX` / `event.pageY`** — Mouse coordinates relative to the entire rendered page (including scrolled areas).
+- **`event.screenX` / `event.screenY`** — Mouse coordinates relative to the physical screen.
+- **`event.key`** — The key value for keyboard events (e.g., `"a"`, `"Enter"`).
+- **`event.preventDefault()`** — Prevents the browser's default action for the event.
+- **`event.stopPropagation()`** — Stops the event from bubbling to parent elements.
+
+**Click event example:**
+
+```html
+<html>
+  <body>
+    <button id="myBtn">Click Me</button>
+    <script>
+      let btn = document.getElementById("myBtn");
+      btn.addEventListener("click", function (event) {
+        console.log("Event Type: " + event.type); // "click"
+        console.log("Target: " + event.target); // <button> element
+        console.log("Mouse X: " + event.clientX); // X coordinate
+        console.log("Mouse Y: " + event.clientY); // Y coordinate
+      });
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.77: Accessing event object properties in a click handler._
+
+**Keyboard event example:**
+
+```html
+<html>
+  <body>
+    <input type="text" id="myInput" placeholder="Type something..." />
+    <script>
+      let input = document.getElementById("myInput");
+      input.addEventListener("keydown", function (event) {
+        console.log("Key pressed: " + event.key);
+        console.log("Event type: " + event.type);
+      });
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.78: Handling keyboard events._
+
+### 2.19.5 Preventing Default Behaviour
+
+The `event.preventDefault()` method cancels the browser's default action for an event. A common use case is preventing a form from submitting (and reloading the page) so that validation can be performed in JavaScript:
+
+```html
+<html>
+  <body>
+    <form id="myForm">
+      <input type="text" placeholder="Type something..." />
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      let form = document.getElementById("myForm");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        console.log("Form submission prevented!");
+      });
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.79: Using preventDefault to intercept form submission._
+
+---
+
+## 2.20 Forms and Client-Side Validation
+
+Client-side form validation ensures that user input meets specified requirements before the data is submitted to the server. This improves user experience by providing immediate feedback and reduces unnecessary server requests.
+
+### 2.20.1 Accessing Form Data
+
+JavaScript provides two primary mechanisms for accessing form data:
+
+**Using the FormData API:** The `FormData` object captures all form field values. Individual values are accessed with `get()` for single values and `getAll()` for multiple values (e.g., checkboxes):
+
+```javascript
+function handleSubmit(event) {
+  event.preventDefault();
+
+  const form = document.forms["myForm"];
+  const formData = new FormData(form);
+
+  const name = formData.get("name").trim();
+  const gender = formData.get("gender");
+  const hobbies = formData.getAll("hobbies");
+  const email = formData.get("email").trim();
+  const password = formData.get("password").trim();
+}
+```
+
+_Listing 2.81: Accessing form data using the FormData API._
+
+**Using DOM selectors:** Form values can also be accessed by selecting individual elements:
+
+```javascript
+function handleSubmit(event) {
+  event.preventDefault();
+
+  const name = document.querySelector("#name").value;
+  const gender = document.querySelector("input[name='gender']:checked")?.value;
+  const hobbies = [
+    ...document.querySelectorAll("input[name='hobbies']:checked"),
+  ].map((hobby) => hobby.value);
+  const country = document.querySelector("#country").value;
+}
+```
+
+_Listing 2.82: Accessing form data using DOM selectors._
+
+### 2.20.2 Validation Techniques
+
+Client-side validation involves checking each field against its requirements and providing user feedback (typically via `alert()` or inline error messages). Common validation checks include:
+
+- **Required fields:** Verify that the field is not empty after trimming whitespace.
+- **Radio buttons and checkboxes:** Verify that at least one option is selected.
+- **Date validation:** Compare the selected date against the current date to prevent past dates.
+- **Email validation:** Check for the presence of the `@` character (or use a regular expression for stricter validation).
+- **File validation:** Check the file extension against an allowed list and verify that the file size does not exceed a maximum (e.g., 2 MB).
+- **Password validation:** Check minimum length and confirm that the password and confirmation fields match.
+
+### 2.20.3 Complete Validation Example
+
+The following example implements a comprehensive form with client-side validation for name, gender, hobbies, appointment date, country, email, resume upload, password, and password confirmation:
+
+```html
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Validation</title>
+  </head>
+  <body>
+    <form onsubmit="handleSubmit(event)" name="myForm">
+      <label for="name">Name: </label>
+      <input type="text" id="name" name="name" placeholder="Name" required />
+      <br /><br />
+
+      <label>Gender: </label>
+      <input type="radio" name="gender" id="male" value="M" required />
+      <label for="male">Male</label>
+      <input type="radio" name="gender" id="female" value="F" />
+      <label for="female">Female</label>
+      <input type="radio" name="gender" id="other" value="O" />
+      <label for="other">Other</label>
+      <br /><br />
+
+      <label>Hobbies: </label>
+      <input type="checkbox" name="hobbies" value="football" id="football" />
+      <label for="football">Football</label>
+      <input
+        type="checkbox"
+        name="hobbies"
+        value="tableTennis"
+        id="tableTennis"
+      />
+      <label for="tableTennis">Table Tennis</label>
+      <input
+        type="checkbox"
+        name="hobbies"
+        value="basketball"
+        id="basketball"
+      />
+      <label for="basketball">Basketball</label>
+      <br /><br />
+
+      <label for="appointment">Appointment Date & Time: </label>
+      <input
+        type="datetime-local"
+        id="appointment"
+        name="appointment"
+        required
+      />
+      <br /><br />
+
+      <label for="country">Country: </label>
+      <select id="country" name="country" required>
+        <option value="">-- Select --</option>
+        <option value="Nepal">Nepal</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+      </select>
+      <br /><br />
+
+      <label for="email">Email: </label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Email"
+        required
+      />
+      <br /><br />
+
+      <label for="resume">Upload Resume (PDF / Image / Word): </label>
+      <input
+        type="file"
+        id="resume"
+        name="resume"
+        accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+      />
+      <br /><br />
+
+      <label for="password">Password: </label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Password"
+        required
+      />
+      <br /><br />
+
+      <label for="confirmPassword">Confirm Password: </label>
+      <input
+        type="password"
+        id="confirmPassword"
+        name="confirmPassword"
+        placeholder="Confirm Password"
+        required
+      />
+      <br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      function handleSubmit(event) {
+        event.preventDefault();
+
+        const form = document.forms["myForm"];
+        const formData = new FormData(form);
+
+        const name = formData.get("name").trim();
+        const gender = formData.get("gender");
+        const hobbies = formData.getAll("hobbies");
+        const appointment = formData.get("appointment");
+        const country = formData.get("country");
+        const resume = formData.get("resume");
+        const email = formData.get("email").trim();
+        const password = formData.get("password").trim();
+        const confirmPassword = formData.get("confirmPassword").trim();
+
+        if (!name) return alert("Name is required");
+        if (!gender) return alert("Please select gender");
+        if (!hobbies.length) return alert("Please select at least one hobby");
+        if (!appointment) return alert("Please select appointment");
+
+        const now = new Date();
+        const selectedDate = new Date(appointment);
+        if (selectedDate < now) {
+          return alert("Appointment date & time cannot be in the past");
+        }
+
+        if (!country) return alert("Please select country");
+        if (!email) return alert("Email is required");
+        if (!email.includes("@")) return alert("Please enter a valid email");
+
+        if (!resume.name) return alert("Please upload resume");
+        const allowedExtensions = ["pdf", "jpg", "jpeg", "png", "doc", "docx"];
+        const extension = resume.name.split(".").pop().toLowerCase();
+        if (!allowedExtensions.includes(extension)) {
+          return alert("Unsupported file format");
+        }
+        const maxSize = 2 * 1024 * 1024; // 2 MB
+        if (resume.size > maxSize) {
+          return alert("File size should be less than 2MB");
+        }
+
+        if (!password) return alert("Password is required");
+        if (password.length < 6) {
+          return alert("Password must be at least 6 characters");
+        }
+        if (password !== confirmPassword) {
+          return alert("Password and Confirm Password did not match");
+        }
+
+        console.log("Form data:", {
+          name,
+          gender,
+          hobbies,
+          appointment,
+          country,
+          email,
+          resume,
+          password,
+          confirmPassword,
+        });
+        alert("Form submitted successfully!");
+      }
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.83: Comprehensive form with client-side validation._
+
+---
+
+## 2.21 Callbacks
+
+### 2.21.1 What Is a Callback?
+
+A callback is a function passed as an argument to another function, to be executed at a later time — typically after an asynchronous operation completes. Callbacks are fundamental to JavaScript's asynchronous programming model.
+
+JavaScript is single-threaded, meaning it can execute only one operation at a time. However, many tasks are inherently asynchronous: API calls, file reading, timers, and event handling. Callbacks allow JavaScript to continue executing other code while waiting for these tasks to complete, and then execute the callback function when the result is available.
+
+### 2.21.2 Basic Callback Examples
+
+**Timer callback:** The `setTimeout` function accepts a callback that executes after a specified delay:
+
+```javascript
+console.log("Start");
+
+setTimeout(function callback() {
+  console.log("Executed after 2 seconds");
+}, 2000);
+
+console.log("End");
+// Output: Start, End, Executed after 2 seconds
+```
+
+_Listing 2.84: Basic callback with setTimeout._
+
+**Event listener callback:** Event listeners are callbacks that execute when specific events occur:
+
+```javascript
+button.addEventListener("click", () => {
+  console.log("Button clicked");
+});
+```
+
+_Listing 2.85: Event listener as a callback._
+
+### 2.21.3 Sequential Asynchronous Operations
+
+Callbacks enable sequential execution of asynchronous operations by nesting each subsequent call within the previous callback:
+
+```javascript
+function fetchData(dataIdentifier, getNextData) {
+  setTimeout(() => {
+    console.log("data of", dataIdentifier);
+    if (getNextData) {
+      getNextData();
+    }
+  }, 2000);
+}
+
+fetchData("user", () => {
+  fetchData("post", () => {
+    fetchData("comment");
+  });
+});
+```
+
+_Listing 2.86: Sequential asynchronous operations using nested callbacks._
+
+### 2.21.4 Callback Hell
+
+When callbacks are nested deeply to handle sequences of asynchronous operations, the resulting code becomes difficult to read, debug, and maintain. This pattern is known as callback hell (or the "pyramid of doom"):
+
+```javascript
+fetchData("user", () => {
+  fetchData("post", () => {
+    fetchData("comment", () => {
+      // Further nesting continues...
+    });
+  });
+});
+```
+
+_Listing 2.87: Callback hell — deeply nested asynchronous callbacks._
+
+The principal problems with callback hell are poor readability, difficulty in debugging, and complex error handling. The modern solutions to callback hell are Promises and `async`/`await`, discussed in the following section.
+
+### 2.21.5 Error-First Callback Pattern
+
+A common convention for handling errors in callback-based code is the error-first callback pattern, where the first argument of the callback is an error object (or `null` if no error occurred), and the second argument is the result data:
+
+```javascript
+function fetchData(dataIdentifier, callback) {
+  console.log(`Fetching ${dataIdentifier}...`);
+
+  setTimeout(() => {
+    const error = Math.random() < 0.3;
+
+    if (error) {
+      callback(`Error fetching ${dataIdentifier}`, null);
+      return;
+    }
+
+    callback(null, `Data of ${dataIdentifier}`);
+  }, 2000);
+}
+
+fetchData("user", (err, data) => {
+  if (err) return console.error(err);
+  console.log(data);
+
+  fetchData("post", (err, data) => {
+    if (err) return console.error(err);
+    console.log(data);
+
+    fetchData("comment", (err, data) => {
+      if (err) return console.error(err);
+      console.log(data);
+    });
+  });
+});
+```
+
+_Listing 2.88: Error-first callback pattern with sequential operations._
+
+---
+
+## 2.22 Promises and Async/Await
+
+### 2.22.1 What Is a Promise?
+
+A Promise is an object representing the eventual completion (or failure) of an asynchronous operation. A Promise exists in one of three states:
+
+- **Pending** — The initial state; the operation has not yet completed.
+- **Fulfilled (resolved)** — The operation completed successfully, and the result is available.
+- **Rejected** — The operation failed, and an error reason is available.
+
+A Promise is created using the `Promise` constructor, which takes an executor function with two parameters: `resolve` (called on success) and `reject` (called on failure):
+
+```javascript
+function fetchData(dataIdentifier) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      resolve(`data of ${dataIdentifier}`);
+    }, 4000);
+  });
+}
+```
+
+_Listing 2.89: Creating a Promise._
+
+### 2.22.2 Consuming Promises with .then(), .catch(), and .finally()
+
+The `.then()` method registers a callback to be called when the Promise is fulfilled. The `.catch()` method handles rejections. The `.finally()` method executes regardless of whether the Promise was fulfilled or rejected:
+
+```javascript
+fetchData("user")
+  .then((res) => {
+    console.log(res);
+    return fetchData("post");
+  })
+  .then((res) => {
+    console.log(res);
+    return fetchData("comment");
+  })
+  .then((res) => {
+    console.log(res);
+    console.log("All data fetched successfully");
+  })
+  .catch((err) => {
+    console.error("Something went wrong");
+    console.error(err);
+  })
+  .finally(() => {
+    console.log("Request completed (success or failure)");
+  });
+```
+
+_Listing 2.90: Promise chaining with .then(), .catch(), and .finally()._
+
+### 2.22.3 Promise Chaining
+
+Promise chaining is the technique of returning a new Promise from within a `.then()` handler, creating a flat, readable sequence of asynchronous operations — the solution to callback hell:
+
+```javascript
+fetchData("user")
+  .then((res) => {
+    console.log(res);
+    return fetchData("post");
+  })
+  .then((res) => {
+    console.log(res);
+    return fetchData("comment");
+  })
+  .then((res) => {
+    console.log(res);
+  });
+```
+
+_Listing 2.91: Promise chaining for sequential asynchronous operations._
+
+### 2.22.4 Complete Promise Example with Error Handling
+
+```javascript
+function fetchData(dataIdentifier) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const error = Math.random() < 0.3;
+      if (error) {
+        reject(`Error fetching ${dataIdentifier}`);
+      } else {
+        resolve(`data of ${dataIdentifier}`);
+      }
+    }, 4000);
+  });
+}
+
+fetchData("user")
+  .then((res) => {
+    console.log(res);
+    return fetchData("post");
+  })
+  .then((res) => {
+    console.log(res);
+    return fetchData("comment");
+  })
+  .then((res) => {
+    console.log(res);
+    console.log("All data fetched successfully");
+  })
+  .catch((err) => {
+    console.error("Something went wrong");
+    console.error(err);
+  })
+  .finally(() => {
+    console.log("Request completed (success or failure)");
+  });
+```
+
+_Listing 2.92: Promise with error handling using reject, catch, and finally._
+
+### 2.22.5 Async/Await
+
+The `async`/`await` syntax (introduced in ES2017) is syntactic sugar over Promises that makes asynchronous code appear synchronous, significantly improving readability.
+
+A function declared with the `async` keyword always returns a Promise. Within an `async` function, the `await` keyword pauses execution until the awaited Promise settles, then returns the resolved value:
+
+```javascript
+async function fetchAllData() {
+  const user = await fetchData("user");
+  console.log(user);
+  const posts = await fetchData("post");
+  console.log(posts);
+  const comments = await fetchData("comment");
+  console.log(comments);
+}
+
+fetchAllData();
+```
+
+_Listing 2.93: Async/await for sequential asynchronous operations._
+
+**Async/await with IIFE:** An Immediately Invoked Function Expression can be used to execute asynchronous code at the top level:
+
+```javascript
+(async function () {
+  const user = await fetchData("user");
+  console.log(user);
+  const posts = await fetchData("post");
+  console.log(posts);
+  const comments = await fetchData("comment");
+  console.log(comments);
+})();
+```
+
+_Listing 2.94: Async IIFE for top-level await._
+
+**Error handling with try/catch:** Errors in `async`/`await` code are handled using the standard `try...catch` construct:
+
+```javascript
+(async function () {
+  try {
+    const user = await fetchData("user");
+    console.log(user);
+    const posts = await fetchData("post");
+    console.log(posts);
+    const comments = await fetchData("comment");
+    console.log(comments);
+  } catch (err) {
+    console.error("Something went wrong!");
+    console.error(err);
+  }
+})();
+```
+
+_Listing 2.95: Error handling in async/await with try/catch._
+
+### 2.22.6 Parallel Execution with Promise.all
+
+When multiple asynchronous operations are independent of each other, they can be executed in parallel using `Promise.all()`, which accepts an array of Promises and returns a single Promise that resolves when all input Promises have resolved:
+
+```javascript
+(async function () {
+  try {
+    const [result1, result2, result3] = await Promise.all([
+      fetchData("user"),
+      fetchData("post"),
+      fetchData("comment"),
+    ]);
+    console.log(result1, result2, result3);
+  } catch (error) {
+    console.log(error);
+  }
+})();
+```
+
+_Listing 2.96: Parallel execution using Promise.all with destructuring._
+
+### 2.22.7 Real-World Example with Fetch API
+
+The `fetch` API is the modern, Promise-based mechanism for making HTTP requests. It returns a Promise that resolves to the Response object:
+
+```javascript
+(async function () {
+  try {
+    const res = await fetch("https://jsonplaceholder.typicode.com/posts/1");
+    const data = await res.json();
+    console.log(data.title);
+  } catch (error) {
+    console.error("Error fetching posts:", error);
+  }
+})();
+```
+
+_Listing 2.97: Fetching data from a REST API using fetch and async/await._
+
+---
+
+## 2.23 The JavaScript Execution Model
+
+Understanding JavaScript's execution model is essential for writing effective asynchronous code and diagnosing timing-related issues in web applications.
+
+### 2.23.1 Single-Threaded Execution
+
+JavaScript executes on a single thread, meaning only one piece of code runs at any given time. All synchronous code executes sequentially, from top to bottom:
+
+```javascript
+console.log("First");
+console.log("Second");
+console.log("Third");
+// Output: First, Second, Third
+```
+
+_Listing 2.98: Sequential single-threaded execution._
+
+Despite being single-threaded, JavaScript handles asynchronous operations efficiently through its event-driven architecture.
+
+### 2.23.2 The Call Stack
+
+The call stack is a data structure that tracks function execution. It operates on a Last-In-First-Out (LIFO) principle: when a function is called, it is pushed onto the stack; when it returns, it is popped off.
+
+```javascript
+function multiply(a, b) {
+  return a * b;
+}
+
+function square(n) {
+  return multiply(n, n);
+}
+
+function printSquare(n) {
+  const result = square(n);
+  console.log(result);
+}
+
+printSquare(4);
+```
+
+_Listing 2.99: Functions and the call stack._
+
+**Call stack progression for `printSquare(4)`:**
+
+1. `printSquare(4)` is pushed onto the stack.
+2. `square(4)` is pushed onto the stack.
+3. `multiply(4, 4)` is pushed onto the stack.
+4. `multiply` returns `16` and is popped off.
+5. `square` returns `16` and is popped off.
+6. `printSquare` logs `16` and is popped off.
+
+### 2.23.3 The Event Loop
+
+The event loop is JavaScript's mechanism for handling asynchronous operations without blocking the main thread. It coordinates four components:
+
+- **Call stack** — Executes synchronous code.
+- **Web APIs** — Browser-provided APIs that handle asynchronous operations (e.g., `setTimeout`, `fetch`, DOM events). These run outside the main thread.
+- **Callback queue (task queue)** — Holds callbacks from completed asynchronous operations, waiting to be executed.
+- **Event loop** — Continuously monitors the call stack and callback queue. When the call stack is empty, the event loop moves the first callback from the queue onto the stack for execution.
+
+```javascript
+console.log("Start");
+
+setTimeout(() => {
+  console.log("Timeout");
+}, 0);
+
+console.log("End");
+
+// Output: Start, End, Timeout
+```
+
+_Listing 2.100: Demonstrating the event loop with setTimeout(0)._
+
+**Execution order explained:**
+
+1. `console.log("Start")` executes immediately on the call stack.
+2. `setTimeout` registers the callback with the Web API and returns immediately.
+3. `console.log("End")` executes immediately on the call stack.
+4. The call stack is now empty. The event loop moves the timeout callback to the stack.
+5. `console.log("Timeout")` executes.
+
+Even with a delay of `0` milliseconds, the timeout callback does not execute until the call stack is empty, because the event loop only transfers callbacks when the stack has no active frames.
+
+### 2.23.4 Microtasks vs Macrotasks
+
+JavaScript maintains two categories of task queues with different priority levels:
+
+**Microtasks** (higher priority):
+
+- Promise callbacks (`.then()`, `.catch()`, `.finally()`)
+- `MutationObserver` callbacks
+
+**Macrotasks** (lower priority):
+
+- `setTimeout` and `setInterval` callbacks
+- I/O operations
+- UI rendering events
+
+The critical rule is: all microtasks in the queue must complete before the event loop processes the next macrotask. This means Promise callbacks always execute before `setTimeout` callbacks, even if both are ready simultaneously.
+
+```javascript
+console.log("1");
+
+setTimeout(() => console.log("2"), 0);
+
+Promise.resolve().then(() => console.log("3"));
+
+console.log("4");
+
+// Output: 1, 4, 3, 2
+```
+
+_Listing 2.101: Microtask (Promise) executing before macrotask (setTimeout)._
+
+### 2.23.5 Execution Context
+
+Every time JavaScript code runs, the engine creates an execution context — an internal data structure containing:
+
+- **Variable environment** — The variables and function declarations accessible in the current scope.
+- **Scope chain** — Access to variables declared in outer (enclosing) scopes.
+- **`this` binding** — The reference to the current object context.
+
+There are two types of execution context:
+
+- **Global Execution Context** — Created when the script is first loaded. There is exactly one global context.
+- **Function Execution Context** — Created each time a function is called. Destroyed when the function returns.
+
+### 2.23.6 Comprehensive Example: Microtask and Macrotask Priority
+
+The following example demonstrates the complete interplay between synchronous code, microtasks, and macrotasks:
+
+```javascript
+console.log("Script start");
+
+setTimeout(() => {
+  console.log("Timeout 1");
+  Promise.resolve().then(() => {
+    console.log("Promise in Timeout 1");
+  });
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("Promise 1.1");
+  Promise.resolve().then(() => {
+    console.log("Promise 1.2");
+  });
+});
+
+Promise.resolve().then(() => {
+  console.log("Promise 2.1");
+  Promise.resolve().then(() => {
+    console.log("Promise 2.2");
+  });
+});
+
+setTimeout(() => {
+  console.log("Timeout 2");
+}, 0);
+
+console.log("Script end");
+```
+
+_Listing 2.102: Complex microtask and macrotask interleaving._
+
+**Output:**
+
+```text
+Script start
+Script end
+Promise 1.1
+Promise 2.1
+Promise 1.2
+Promise 2.2
+Timeout 1
+Promise in Timeout 1
+Timeout 2
+```
+
+**Execution breakdown:**
+
+**Step 1 — Synchronous code executes:** `"Script start"` and `"Script end"` are logged. Two setTimeout callbacks are registered as macrotasks. Two Promise callbacks are registered as microtasks.
+
+**Step 2 — Microtask queue is processed:** `"Promise 1.1"` logs, and its nested Promise adds `"Promise 1.2"` to the microtask queue. `"Promise 2.1"` logs, and its nested Promise adds `"Promise 2.2"` to the microtask queue.
+
+**Step 3 — Remaining microtasks execute:** `"Promise 1.2"` and `"Promise 2.2"` log. The microtask queue is now empty.
+
+**Step 4 — First macrotask executes:** `"Timeout 1"` logs, which creates a new microtask (Promise in Timeout 1).
+
+**Step 5 — Microtasks from macrotask are processed:** `"Promise in Timeout 1"` logs. The microtask queue is empty again.
+
+**Step 6 — Next macrotask executes:** `"Timeout 2"` logs. All queues are empty.
+
+> **The rule:** All microtasks must complete before any macrotask executes. Nested promises are added to the end of the microtask queue. When the "call stack is empty," it means the current synchronous execution is complete and control returns to the event loop.
+
+---
+
+## 2.24 Cookies
+
+### 2.24.1 What Is a Cookie?
+
+A cookie is a small piece of data, stored as a key–value pair with optional attributes (expiration, path, domain, security flags), that a web server sends to the user's browser. The browser stores it and sends it back with subsequent requests to the same server, enabling the server to remember information about the user across pages and visits.
+
+Key characteristics of cookies:
+
+- Size limit of approximately 4 KB per cookie, with roughly 20 cookies per domain.
+- Cookies are sent to the server with every HTTP request — avoid storing sensitive or large data in them.
+- For larger or complex data, `localStorage` or IndexedDB is more appropriate.
+
+### 2.24.2 Types of Cookies
+
+**Based on how they are managed:**
+
+_Table 2.15: Cookie management types._
+
+| Type               | Description                                                           | Example                                  |
+| :----------------- | :-------------------------------------------------------------------- | :--------------------------------------- |
+| HTTP-managed       | Created by the server via the `Set-Cookie` HTTP response header       | `Set-Cookie: sessionId=abc123; HttpOnly` |
+| JavaScript-managed | Created or modified by client-side JavaScript using `document.cookie` | `document.cookie = "theme=dark"`         |
+
+**Based on lifetime:**
+
+_Table 2.16: Cookie lifetime types._
+
+| Type       | Description                                                      | Example                               |
+| :--------- | :--------------------------------------------------------------- | :------------------------------------ |
+| Session    | Exists only until the browser is closed (no `Expires` attribute) | `Set-Cookie: sessionId=abc123`        |
+| Persistent | Remains after the browser closes, until a specific expiry date   | `Set-Cookie: theme=dark; Expires=...` |
+
+**Based on domain relationship:**
+
+_Table 2.17: Cookie domain types._
+
+| Type        | Description                                                           | Example                                     |
+| :---------- | :-------------------------------------------------------------------- | :------------------------------------------ |
+| First-party | Belongs to the same domain as the website the user is visiting        | `Domain=example.com`                        |
+| Third-party | Belongs to a different domain (e.g., advertising or analytics domain) | `Domain=ad.com` (from ads on `example.com`) |
+
+### 2.24.3 Creating, Reading, and Deleting Cookies
+
+**Modern approach — Cookie Store API:**
+
+The Cookie Store API provides an asynchronous, Promise-based interface for cookie manipulation:
+
+```html
+<script type="module">
+  // Set cookie (expires in 7 days)
+  await cookieStore.set({
+    name: "username",
+    value: "john_doe",
+    path: "/",
+    expires: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
+  });
+
+  // Get cookie
+  const cookie = await cookieStore.get("username");
+  console.log(cookie?.value);
+
+  // Delete cookie
+  await cookieStore.delete("username");
+</script>
+```
+
+_Listing 2.103: Cookie operations using the Cookie Store API._
+
+**Traditional approach — document.cookie:**
+
+The `document.cookie` property provides a string-based interface for cookie manipulation. Helper functions are typically required for reliable usage.
+
+---
+
+## 2.25 Web Storage: Session Storage and Local Storage
+
+The Web Storage API provides two mechanisms for storing key–value pairs in the browser: `sessionStorage` and `localStorage`. Both store values as strings only and provide a synchronous API.
+
+### 2.25.1 Session Storage
+
+`sessionStorage` stores data temporarily for a single tab or session:
+
+- Data persists until the tab or browser window is closed.
+- Each tab has its own independent `sessionStorage` — data is not shared across tabs.
+- Storage capacity is approximately 5 MB.
+
+```javascript
+// Store a value
+sessionStorage.setItem("username", "Bidur");
+
+// Read a value
+const name = sessionStorage.getItem("username");
+console.log(name); // "Bidur"
+
+// Remove a specific item
+sessionStorage.removeItem("username");
+
+// Clear all session storage data
+sessionStorage.clear();
+```
+
+_Listing 2.105: Basic sessionStorage operations._
+
+**Storing objects and arrays:** Since `sessionStorage` only stores strings, objects must be serialised with `JSON.stringify()` and deserialised with `JSON.parse()`:
+
+```javascript
+const user = { id: 1, role: "admin" };
+
+// Store object
+sessionStorage.setItem("user", JSON.stringify(user));
+
+// Retrieve object
+const userData = JSON.parse(sessionStorage.getItem("user"));
+console.log(userData.role); // "admin"
+```
+
+_Listing 2.106: Storing and retrieving objects in sessionStorage._
+
+### 2.25.2 Local Storage
+
+`localStorage` stores data permanently in the browser until explicitly cleared:
+
+- Data persists even after the browser or system restarts.
+- Data is shared across all tabs and windows of the same origin.
+- Storage capacity is approximately 5–10 MB.
+
+```javascript
+// Storing a string
+localStorage.setItem("username", "John Doe");
+
+// Storing an object
+const user = {
+  name: "John Doe",
+  age: 30,
+  email: "johndoe@example.com",
+};
+localStorage.setItem("user", JSON.stringify(user));
+
+// Retrieving a string
+const username = localStorage.getItem("username");
+console.log(username); // "John Doe"
+
+// Retrieving an object
+const userRetrieved = JSON.parse(localStorage.getItem("user"));
+console.log(userRetrieved);
+// { name: "John Doe", age: 30, email: "johndoe@example.com" }
+```
+
+_Listing 2.107: localStorage operations with strings and objects._
+
+### 2.25.3 Comparison: sessionStorage vs localStorage
+
+_Table 2.18: Comparison of sessionStorage and localStorage._
+
+| Feature       | sessionStorage           | localStorage              |
+| :------------ | :----------------------- | :------------------------ |
+| Lifetime      | Until the tab closes     | Permanent (until cleared) |
+| Tab-specific  | Yes                      | No (shared across tabs)   |
+| Use case      | Login session, temp data | Preferences, theme        |
+| Storage limit | ~5 MB                    | ~5–10 MB                  |
+
+---
+
+## 2.26 Regular Expressions
+
+Regular expressions (regex) are patterns used to match, search, and manipulate text. They are essential for input validation, text searching, and data extraction.
+
+### 2.26.1 Creating Regular Expressions
+
+JavaScript provides two syntaxes for creating regular expressions:
+
+**Literal notation:**
+
+```javascript
+let regex1 = /pattern/flags;
+```
+
+**Constructor notation:**
+
+```javascript
+let regex2 = new RegExp("pattern", "flags");
+```
+
+_Listing 2.108: Two syntaxes for creating regular expressions._
+
+### 2.26.2 Flags
+
+Flags modify how the pattern is applied:
+
+_Table 2.19: Regular expression flags._
+
+| Flag | Name             | Description                                                  |
+| :--- | :--------------- | :----------------------------------------------------------- |
+| `g`  | Global           | Find all matches, not just the first                         |
+| `i`  | Case insensitive | Match regardless of letter case                              |
+| `m`  | Multiline        | `^` and `$` match at line breaks, not just string boundaries |
+
+```javascript
+let text = `hello Hello HELLO hello
+hello`;
+let globalMatch = text.match(/hello/g); // ["hello", "hello", "hello"]
+let caseInsensitive = text.match(/hello/gi); // all five occurrences
+let globalMatchStart = text.match(/^hello/g); // ["hello"] (first line only)
+let multiline = text.match(/^hello/gm); // ["hello", "hello"] (both lines)
+```
+
+_Listing 2.109: Demonstrating regex flags._
+
+### 2.26.3 Pattern Matching Methods
+
+_Table 2.20: Methods used with regular expressions._
+
+| Method                     | Description                                    | Returns             |
+| :------------------------- | :--------------------------------------------- | :------------------ |
+| `regex.test(string)`       | Tests whether the pattern exists in the string | Boolean             |
+| `string.match(regex)`      | Returns an array of matches                    | Array or `null`     |
+| `string.replace(regex, r)` | Replaces matches with the replacement string   | New string          |
+| `string.split(regex)`      | Splits the string at each match                | Array of substrings |
+
+```javascript
+let text = "The quick brown fox jumps over the lazy dog";
+
+// test() — check if pattern exists
+console.log(/quick/i.test(text)); // true
+
+// match() — find matches
+console.log(text.match(/the/gi)); // ["The", "the"]
+
+// replace() — replace matches
+console.log(text.replace(/the/gi, "a"));
+// "a quick brown fox jumps over a lazy dog"
+
+// split() — split at pattern
+let fruits = "apple,banana;cherry orange";
+console.log(fruits.split(/[,;\s]+/));
+// ["apple", "banana", "cherry", "orange"]
+```
+
+_Listing 2.110: Pattern matching methods with regular expressions._
+
+### 2.26.4 Character Classes
+
+Character classes define sets of characters to match.
+
+**Built-in character classes:**
+
+_Table 2.21: Built-in character classes._
+
+| Pattern | Matches                             | Negation | Matches             |
+| :------ | :---------------------------------- | :------- | :------------------ |
+| `.`     | Any character except newline        | —        | —                   |
+| `\w`    | Word characters (a-z, A-Z, 0-9, \_) | `\W`     | Non-word characters |
+| `\d`    | Digits (0-9)                        | `\D`     | Non-digits          |
+| `\s`    | Whitespace (space, tab, newline)    | `\S`     | Non-whitespace      |
+
+```javascript
+let text = "Hello123_ 456?";
+
+console.log(text.match(/\w/g)); // ['H','e','l','l','o','1','2','3','_']
+console.log(text.match(/\d/g)); // ['1','2','3','4','5','6']
+console.log(text.match(/\s/g)); // [' ']
+console.log(text.match(/\W/g)); // [' ', '?']
+console.log(text.match(/\D/g)); // ['H','e','l','l','o','_',' ','?']
+```
+
+_Listing 2.111: Built-in and negated character classes._
+
+**Custom character classes:** Square brackets `[]` define custom sets of characters:
+
+```javascript
+let text = "apple banana cherry";
+
+// Match a, b, or c
+console.log(text.match(/[abc]/g)); // ['a','b','a','a','a','c']
+
+// Match anything except a, b, or c
+console.log(text.match(/[^abc]/g)); // ['p','p','l','e',' ','n','n','n',' ','h','e','r','r','y']
+
+// Match characters in range a-g
+console.log(text.match(/[a-g]/g)); // ['a','e','b','a','a','a','c','e','e']
+
+// Match digits 0-5
+console.log("12345678".match(/[0-5]/g)); // ['1','2','3','4','5']
+```
+
+_Listing 2.112: Custom character classes with ranges and negation._
+
+### 2.26.5 Anchors and Boundaries
+
+Anchors specify position in the text rather than matching actual characters.
+
+_Table 2.22: Anchor and boundary patterns._
+
+| Pattern | Matches              |
+| :------ | :------------------- |
+| `^`     | Start of string/line |
+| `$`     | End of string/line   |
+| `\b`    | Word boundary        |
+| `\B`    | Non-word boundary    |
+
+```javascript
+let text1 = "abc";
+let text2 = "abc def abc";
+
+// Exact match from start to end
+console.log(/^abc$/.test(text1)); // true
+console.log(/^abc$/.test(text2)); // false
+
+// Word boundaries — match whole words only
+let text3 = "hello world wonderful";
+console.log(text3.match(/\bworld\b/)); // ["world"]
+console.log(text3.match(/\bwor\b/)); // null (not a complete word)
+
+// Non-word boundary — match within words
+console.log(text3.match(/\Bell\B/)); // ["ell"] (within "hello")
+```
+
+_Listing 2.113: Anchors and word boundary assertions._
+
+### 2.26.6 Escaped Characters
+
+Special regex characters (`.`, `*`, `+`, `?`, `(`, `)`, `[`, `]`, `{`, `}`, `\`, `^`, `$`, `|`) must be escaped with a backslash `\` to match them literally:
+
+```javascript
+// Literal dot
+let price = "The price is $5.99";
+console.log(price.match(/\./g)); // ["."]
+
+// Literal asterisk
+let rating = "Rating: 4* out of 5*";
+console.log(rating.match(/\*/g)); // ["*", "*"]
+
+// Tab and newline
+let formatted = "Name:\tJohn\nAge:\t25";
+console.log(formatted.match(/\t/g)); // ["\t", "\t"]
+console.log(formatted.match(/\n/g)); // ["\n"]
+```
+
+_Listing 2.114: Escaping special characters in regular expressions._
+
+### 2.26.7 Quantifiers
+
+Quantifiers specify how many times the preceding pattern element should match.
+
+**Basic quantifiers:**
+
+_Table 2.23: Basic quantifiers._
+
+| Pattern | Matches   |
+| :------ | :-------- |
+| `*`     | 0 or more |
+| `+`     | 1 or more |
+| `?`     | 0 or 1    |
+
+**Specific quantifiers:**
+
+_Table 2.24: Specific quantifiers._
+
+| Pattern | Matches               |
+| :------ | :-------------------- |
+| `{n}`   | Exactly n times       |
+| `{n,}`  | n or more times       |
+| `{n,m}` | Between n and m times |
+
+```javascript
+let text = "a aa aaa aaaa aaaaa aaaaaa";
+
+// 1 or more 'a's (greedy)
+console.log(text.match(/a+/g)); // ["a", "aa", "aaa", "aaaa", "aaaaa", "aaaaaa"]
+
+// Exactly 3 'a's
+console.log(text.match(/a{3}/g)); // ["aaa", "aaa", "aaa", "aaa"]
+
+// 4 or more 'a's
+console.log(text.match(/a{4,}/g)); // ["aaaa", "aaaaa", "aaaaaa"]
+
+// Between 2 and 4 'a's
+console.log(text.match(/a{2,4}/g)); // ["aa", "aaa", "aaaa", "aaaa", "aaaa"]
+```
+
+_Listing 2.115: Quantifier examples._
+
+**Greedy vs lazy quantifiers:** By default, quantifiers are greedy — they match as many characters as possible. Adding `?` after a quantifier makes it lazy, matching as few characters as possible:
+
+```javascript
+let html = "<div>content</div><span>more</span>";
+
+// Greedy — matches too much
+console.log(html.match(/<.*>/g));
+// ["<div>content</div><span>more</span>"]
+
+// Lazy — matches correctly
+console.log(html.match(/<.*?>/g));
+// ["<div>", "</div>", "<span>", "</span>"]
+```
+
+_Listing 2.116: Greedy versus lazy quantifier behaviour._
+
+### 2.26.8 Alternation
+
+The pipe character `|` provides "OR" matching:
+
+```javascript
+let text = "I like cats and dogs, but not birds";
+console.log(text.match(/cats|dogs/g)); // ["cats", "dogs"]
+```
+
+_Listing 2.117: Alternation with the pipe operator._
+
+### 2.26.9 Groups and Capturing
+
+**Capturing groups:** Parentheses `()` create capturing groups that remember the matched text. Captured groups can be referenced in replacement strings using `$1`, `$2`, etc.:
+
+```javascript
+let dateString = "Today is 2024-06-23";
+let dateMatch = dateString.match(/(\d{4})-(\d{2})-(\d{2})/);
+console.log(dateMatch);
+// ["2024-06-23", "2024", "06", "23"]
+// [full match, group 1, group 2, group 3]
+
+// Use captured groups in replacement
+let reformatted = dateString.replace(/(\d{4})-(\d{2})-(\d{2})/, "$3/$2/$1");
+console.log(reformatted); // "Today is 23/06/2024"
+```
+
+_Listing 2.118: Capturing groups and backreferences in replacements._
+
+**Backreferences:** Previously captured groups can be referenced within the same pattern using `\n` (where n is the group number):
+
+```javascript
+// Match repeated words
+let text = "This is is a test test";
+let repeatedWords = text.match(/\b(\w+)\s+\1\b/g);
+console.log(repeatedWords); // ["is is", "test test"]
+
+// Match HTML tags (opening and closing must match)
+let html = "<div>content</div>";
+let tagMatch = html.match(/<(\w+)>.*<\/\1>/);
+console.log(tagMatch); // ["<div>content</div>", "div"]
+```
+
+_Listing 2.119: Backreferences for matching repeated patterns._
+
+**Non-capturing groups:** Use `(?:...)` to group without capturing — useful when grouping is needed for alternation or quantifiers but the matched text does not need to be remembered:
+
+```javascript
+let captureTest = "redapple".match(/(red)apple/);
+console.log(captureTest); // ["redapple", "red"] — captures "red"
+
+let nonCaptureTest = "redapple".match(/(?:red)apple/);
+console.log(nonCaptureTest); // ["redapple"] — does not capture "red"
+```
+
+_Listing 2.120: Capturing vs non-capturing groups._
+
+### 2.26.10 Lookaround Assertions
+
+Lookaround assertions check what comes before or after a position without including the matched text in the result.
+
+_Table 2.25: Lookaround assertion types._
+
+| Assertion           | Syntax     | Description                            |
+| :------------------ | :--------- | :------------------------------------- |
+| Positive lookahead  | `(?=...)`  | Matches if followed by the pattern     |
+| Negative lookahead  | `(?!...)`  | Matches if NOT followed by the pattern |
+| Positive lookbehind | `(?<=...)` | Matches if preceded by the pattern     |
+| Negative lookbehind | `(?<!...)` | Matches if NOT preceded by the pattern |
+
+```javascript
+// Positive lookahead — numbers followed by " dollars"
+let prices = "I have 100 dollars and 50 cents";
+console.log(prices.match(/\d+(?= dollars)/g)); // ["100"]
+
+// Negative lookahead — filenames NOT ending in .txt
+let files = "file1.txt file2.jpg file3.txt file4.pdf";
+console.log(files.match(/file\d+(?!\.txt)/g)); // ["file2", "file4"]
+
+// Positive lookbehind — numbers preceded by "$"
+let amounts = "$100 €200 £300";
+console.log(amounts.match(/(?<=\$)\d+/g)); // ["100"]
+
+// Negative lookbehind — numbers NOT preceded by "abc"
+let mixed = "abc123 def456 ghi789";
+console.log(mixed.match(/(?<!abc)\d+/g)); // ["456", "789"]
+```
+
+_Listing 2.121: Lookahead and lookbehind assertions._
+
+### 2.26.11 Common Validation Patterns
+
+**Email validation:**
+
+```javascript
+function validateEmail(email) {
+  let emailRegex = /^[a-zA-Z0-9\.\-_]+@[a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,}$/;
+  return emailRegex.test(email);
+}
+
+console.log(validateEmail("user@example.com")); // true
+console.log(validateEmail("invalid.email")); // false
+```
+
+_Listing 2.122: Email validation using a regular expression._
+
+**Phone number validation:**
+
+```javascript
+function validatePhone(phone) {
+  // Matches: 9xxxxxxxxx (10 digits starting with 9) or 01xxxxxxx (9 digits starting with 01)
+  let phoneRegex = /^(?:9\d{9}|01\d{7})$/;
+  return phoneRegex.test(phone);
+}
+
+console.log(validatePhone("9865711882")); // true
+console.log(validatePhone("016221938")); // false
+```
+
+_Listing 2.123: Phone number validation using a regular expression._
+
+> The non-capturing group `(?:...)` ensures the anchors `^` and `$` apply to the entire pattern. Without it, `/^9\d{9}|01\d{7}$/` would allow partial matches — the `^` would only anchor the first alternative, and `$` would only anchor the second.
+
+**Password strength validation:**
+
+```javascript
+function validatePassword(password) {
+  // At least 8 characters, 1 uppercase, 1 lowercase, 1 digit, 1 symbol
+  let passwordRegex =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d\s]).{8,}$/;
+  return passwordRegex.test(password);
+}
+
+console.log(validatePassword("MyPass123#$")); // true
+console.log(validatePassword("weakpass")); // false
+```
+
+_Listing 2.124: Password strength validation using lookahead assertions._
+
+---
+
+## 2.27 Form Validation with Regular Expressions
+
+The following example demonstrates a complete form with regex-based validation for name, email, phone number, and password:
+
+```html
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Validation with Regex</title>
+  </head>
+  <body>
+    <form onsubmit="handleSubmit(event)" name="myForm">
+      <label for="name">Name: </label>
+      <input type="text" id="name" name="name" placeholder="Name" />
+      <br /><br />
+      <label for="email">Email: </label>
+      <input type="email" id="email" name="email" placeholder="Email" />
+      <br /><br />
+      <label for="phone">Phone: </label>
+      <input type="number" id="phone" name="phone" placeholder="Phone Number" />
+      <br /><br />
+      <label for="password">Password: </label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Password"
+      />
+      <br /><br />
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      function handleSubmit(event) {
+        event.preventDefault();
+
+        const form = document.forms["myForm"];
+        const formData = new FormData(form);
+
+        const name = formData.get("name").trim();
+        const email = formData.get("email").trim();
+        const phone = formData.get("phone");
+        const password = formData.get("password").trim();
+
+        if (!name) return alert("Name is required");
+        if (!email) return alert("Email is required");
+
+        const emailRegex = /^[a-zA-Z0-9\.\-_]+@[a-zA-Z0-9\.\-]+\.[a-zA-Z]{2,}$/;
+        if (!emailRegex.test(email)) return alert("Please enter a valid email");
+
+        if (!phone) return alert("Phone Number is required");
+
+        const phoneRegex = /^(?:9\d{9}|01\d{7})$/;
+        if (!phoneRegex.test(phone))
+          return alert("Please enter a valid phone number");
+
+        if (!password) return alert("Password is required");
+
+        const passwordRegex =
+          /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d\s]).{8,}$/;
+        if (!passwordRegex.test(password)) {
+          return alert(
+            "Password must be at least 8 characters long with at least " +
+              "one uppercase letter, one lowercase letter, one number, and one symbol",
+          );
+        }
+
+        console.log("Form data:", { name, email, password });
+        alert("Form submitted successfully!");
+      }
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.125: Complete form with regex-based validation._
+
+---
+
+## 2.28 Immediately Invoked Function Expressions (IIFE)
+
+An Immediately Invoked Function Expression (IIFE) is a function that executes immediately after it is defined. IIFEs are used to avoid polluting the global scope and to create private, encapsulated scopes for variables.
+
+```javascript
+// IIFE with function declaration syntax
+(function () {
+  let message = "Hello from IIFE!";
+  console.log(message);
+})();
+
+// IIFE with arrow function syntax
+(() => {
+  let message = "Hello from arrow IIFE!";
+  console.log(message);
+})();
+```
+
+_Listing 2.126: IIFE syntax using function declaration and arrow function._
+
+**Use case — avoiding global variable conflicts:**
+
+```html
+<script>
+  var globalVar = "Outside";
+
+  (function () {
+    var globalVar = "Inside";
+    console.log("IIFE: " + globalVar); // "Inside"
+  })();
+
+  console.log("Global: " + globalVar); // "Outside"
+</script>
+```
+
+_Listing 2.127: IIFE creating a private scope to avoid global conflicts._
+
+Before the introduction of `let`, `const`, and modules in ES6, IIFEs were the primary mechanism for creating private variable scopes. They remain useful for immediately-executing initialisation code and for wrapping asynchronous operations (as seen in Section 2.22.5 with async IIFEs).
+
+---
+
+## 2.29 Practical Exercises
+
+### 2.29.1 Basic Arithmetic Calculator
+
+The following example implements a calculator that performs arithmetic operations (addition, subtraction, multiplication, division, modulus) based on user input:
+
+```html
+<html>
+  <head>
+    <title>Basic Arithmetic Functions</title>
+    <style>
+      body {
+        text-align: center;
+        margin-top: 50px;
+      }
+      input,
+      button {
+        margin: 10px;
+        padding: 10px;
+        font-size: 16px;
+      }
+      #container {
+        display: inline-block;
+        border: 2px solid black;
+        padding: 20px;
+        border-radius: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+      <h2>Basic Arithmetic Functions</h2>
+      <input type="number" id="operand1" placeholder="Operand" /><br />
+      <input type="number" id="operand2" placeholder="Operand" /><br />
+      <button onclick="calculate('add')">Add</button>
+      <button onclick="calculate('sub')">Sub</button>
+      <button onclick="calculate('mul')">Mul</button><br />
+      <button onclick="calculate('div')">Div</button>
+      <button onclick="calculate('mod')">Mod</button><br />
+      <h3>Result:</h3>
+      <input type="text" id="result" readonly />
+    </div>
+
+    <script>
+      function calculate(operation) {
+        const op1 = parseFloat(document.getElementById("operand1").value);
+        const op2 = parseFloat(document.getElementById("operand2").value);
+        let res;
+
+        if (isNaN(op1) || isNaN(op2)) {
+          res = "Invalid input";
+        } else {
+          switch (operation) {
+            case "add":
+              res = op1 + op2;
+              break;
+            case "sub":
+              res = op1 - op2;
+              break;
+            case "mul":
+              res = op1 * op2;
+              break;
+            case "div":
+              res = op2 !== 0 ? op1 / op2 : "Divide by 0 error";
+              break;
+            case "mod":
+              res = op2 !== 0 ? op1 % op2 : "Divide by 0 error";
+              break;
+          }
+        }
+
+        document.getElementById("result").value = res;
+      }
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.128: Basic arithmetic calculator using DOM manipulation and switch statement._
+
+### 2.29.2 Grid-Based Calculator
+
+The following example implements a grid-based calculator with number and operator buttons:
+
+```html
+<html>
+  <head>
+    <title>Basic Calculator</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        align-content: center;
+      }
+      .calculator {
+        border: 5px solid #aea3b0;
+        padding: 10px;
+        width: 350px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        background: #8e7f8e;
+      }
+      input {
+        height: 40px;
+        font-size: 20px;
+        grid-column: 1 / 4;
+        background: #aea3b0;
+        outline: none;
+        border: none;
+        color: #333;
+      }
+      button {
+        height: 40px;
+        cursor: pointer;
+        background: #aea3b0;
+        border: none;
+        border-radius: 2px;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" id="display" readonly />
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="appendNumber('1')">1</button>
+      <button onclick="appendNumber('2')">2</button>
+      <button onclick="appendNumber('3')">3</button>
+      <button onclick="appendOperator('+')">+</button>
+      <button onclick="appendNumber('4')">4</button>
+      <button onclick="appendNumber('5')">5</button>
+      <button onclick="appendNumber('6')">6</button>
+      <button onclick="appendOperator('-')">-</button>
+      <button onclick="appendNumber('7')">7</button>
+      <button onclick="appendNumber('8')">8</button>
+      <button onclick="appendNumber('9')">9</button>
+      <button onclick="appendNumber('10')">10</button>
+      <button onclick="appendNumber('0')">0</button>
+      <button onclick="appendOperator('*')">*</button>
+      <button onclick="appendOperator('/')">/</button>
+      <button onclick="calculate()">=</button>
+    </div>
+
+    <script>
+      function appendNumber(num) {
+        document.getElementById("display").value += num;
+      }
+
+      function appendOperator(op) {
+        const display = document.getElementById("display");
+        const lastChar = display.value.slice(-1);
+        if ("+-*/".includes(lastChar)) return;
+        display.value += op;
+      }
+
+      function clearDisplay() {
+        document.getElementById("display").value = "";
+      }
+
+      function calculate() {
+        const display = document.getElementById("display");
+        try {
+          display.value = eval(display.value);
+        } catch {
+          display.value = "Error";
+        }
+      }
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.129: Grid-based calculator with dynamic display._
+
+### 2.29.3 Background Colour Changer
+
+The following example changes the page background colour every second using `setInterval` and random hex colour generation:
+
+```html
+<html>
+  <head>
+    <title>Change Background Color</title>
+  </head>
+  <body>
+    <script>
+      function getRandomColor() {
+        const letters = "0123456789ABCDEF";
+        let color = "#";
+        for (let i = 0; i < 6; i++) {
+          color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+      }
+
+      setInterval(() => {
+        document.body.style.backgroundColor = getRandomColor();
+      }, 1000);
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.130: Automatic background colour change using setInterval._
+
+### 2.29.4 Image Hover Description
+
+The following example changes a paragraph's description when the user hovers over an image, using `onmouseover` and `onmouseout` events:
+
+```html
+<html>
+  <head>
+    <title>Image Description Change</title>
+    <style>
+      img {
+        width: 200px;
+      }
+    </style>
+  </head>
+  <body>
+    <img
+      src="https://www.bidursapkota.com.np/images/profile3.webp"
+      alt="Sample Image"
+      onmouseover="changeDescription()"
+      onmouseout="resetDescription()"
+    />
+    <p id="description">This is a sample image description.</p>
+
+    <script>
+      function changeDescription() {
+        document.getElementById("description").textContent =
+          "You are hovering over the image!";
+      }
+
+      function resetDescription() {
+        document.getElementById("description").textContent =
+          "This is a sample image description.";
+      }
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.131: Dynamic paragraph text on image hover._
+
+### 2.29.5 Dynamic Dropdown Menu
+
+The following example creates a navigation bar with a dropdown submenu that toggles visibility when clicked:
+
+```html
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>JS Dynamic Menu</title>
+    <style>
+      nav {
+        background: #333;
+      }
+      nav ul {
+        list-style: none;
+        padding: 10px;
+        gap: 20px;
+      }
+      nav > ul {
+        display: flex;
+        gap: 20px;
+      }
+      nav li {
+        position: relative;
+      }
+      nav a {
+        color: white;
+        text-decoration: none;
+        padding: 6px 8px;
+        display: inline-block;
+      }
+      nav a:hover {
+        text-decoration: underline;
+      }
+      .dropdown {
+        position: absolute;
+        top: 32px;
+        left: 0;
+        background: white;
+        min-width: 200px;
+        border: 1px solid #ccc;
+      }
+      .dropdown.hide {
+        display: none;
+      }
+      .dropdown a {
+        color: black;
+        padding: 8px 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="/home">Home</a></li>
+        <li id="services">
+          <a href="#">Services</a>
+          <ul class="dropdown hide" id="servicesSubMenu">
+            <li><a href="/services/web">Web Development</a></li>
+            <li><a href="/services/mobile">Mobile Apps</a></li>
+            <li><a href="/services/seo">SEO</a></li>
+          </ul>
+        </li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <script>
+      const servicesMenu = document.getElementById("services");
+      const servicesSubMenu = document.getElementById("servicesSubMenu");
+
+      servicesMenu.addEventListener("click", (event) => {
+        event.preventDefault();
+        servicesSubMenu.classList.toggle("hide");
+      });
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.132: Dynamic dropdown menu using classList.toggle._
+
+### 2.29.6 Modal Popup
+
+The following example implements a simple modal dialog that opens and closes on button clicks:
+
+```html
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Modal Popup</title>
+    <style>
+      .modal {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+      }
+      .modal-content {
+        background: white;
+        padding: 20px;
+        width: 200px;
+        margin: 100px auto;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <button onclick="openModal()">Open Modal</button>
+
+    <div id="modal" class="modal">
+      <div class="modal-content">
+        <p>This is a modal</p>
+        <button onclick="closeModal()">Close</button>
+      </div>
+    </div>
+
+    <script>
+      function openModal() {
+        document.getElementById("modal").style.display = "block";
+      }
+
+      function closeModal() {
+        document.getElementById("modal").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.133: Modal popup with open and close functionality._
+
+### 2.29.7 Background Colour Selector with Radio Buttons
+
+The following example changes the page background colour based on which radio button the user selects:
+
+```html
+<html>
+  <head>
+    <title>Background Color Selector</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 20px;
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Choose Background Color</h1>
+    <form id="form">
+      <input type="radio" id="green" name="color" value="green" />
+      <label for="green">Green</label><br /><br />
+      <input type="radio" id="red" name="color" value="red" />
+      <label for="red">Red</label><br /><br />
+      <input type="radio" id="blue" name="color" value="blue" />
+      <label for="blue">Blue</label><br /><br />
+      <input type="radio" id="black" name="color" value="black" />
+      <label for="black">Black</label>
+    </form>
+
+    <script>
+      const radioButtons = document.querySelectorAll('input[name="color"]');
+
+      radioButtons.forEach((radio) => {
+        radio.addEventListener("change", function () {
+          if (this.checked) {
+            document.body.style.backgroundColor = this.value;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.134: Background colour selection using radio buttons and event listeners._
+
+### 2.29.8 Name Reverser
+
+The following example accepts a user's first and last name and displays them in reverse order:
+
+```html
+<html>
+  <head>
+    <title>Name Reverser</title>
+  </head>
+  <body>
+    <h1>Name Reverser</h1>
+    <input type="text" id="firstName" placeholder="Enter your first name" />
+    <br /><br />
+    <input type="text" id="lastName" placeholder="Enter your last name" />
+    <br /><br />
+    <button onclick="reverseName()">Reverse Name</button>
+    <br /><br />
+    <div id="result"></div>
+
+    <script>
+      function reverseName() {
+        var firstName = document.getElementById("firstName").value.trim();
+        var lastName = document.getElementById("lastName").value.trim();
+
+        if (firstName === "" || lastName === "") {
+          alert("Please enter both first and last name!");
+          return;
+        }
+
+        var reversedName = lastName + " " + firstName;
+        document.getElementById("result").innerHTML =
+          "Reversed Name: " + reversedName;
+      }
+
+      document.addEventListener("keypress", function (event) {
+        if (event.key === "Enter") {
+          reverseName();
+        }
+      });
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.135: Name reverser using DOM manipulation._
+
+### 2.29.9 Word Highlighter
+
+The following example highlights all words longer than 8 characters with a red background:
+
+```html
+<html>
+  <head>
+    <title>Word Highlighter</title>
+  </head>
+  <body>
+    <h1>Word Highlighter</h1>
+    <p id="paragraph">
+      Lorem ipsum, dolor sit amet consectetur adipisicing elit. Praesentium
+      tenetur esse velit expedita dolor mollitia libero explicabo, quam porro
+      tempora perferendis qui suscipit tempore temporibus hic voluptatem!
+      Eligendi, ad corrupti?
+    </p>
+
+    <button onclick="highlightLongWords()">
+      Highlight Words Over 8 Characters
+    </button>
+
+    <script>
+      function highlightLongWords() {
+        const paragraph = document.getElementById("paragraph");
+        const text = paragraph.innerText;
+        const words = text.split(" ");
+
+        const highlightedText = words
+          .map((word) => {
+            if (word.length > 8) {
+              return `<mark style="background: red">${word}</mark>`;
+            }
+            return word;
+          })
+          .join(" ");
+
+        paragraph.innerHTML = highlightedText;
+      }
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.136: Highlighting long words using string manipulation and innerHTML._
+
+---
