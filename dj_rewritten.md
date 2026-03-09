@@ -959,11 +959,11 @@ _Listing 3.38: Adding a global templates directory in settings.py._
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block page_title %}My Challenges{% endblock %}</title>
-    {% block css_files %}{% endblock %}
+    <title>{% block page_title %}My Challenges{% endblock page_title %}</title>
+    {% block css_files %}{% endblock css_files %}
   </head>
   <body>
-    {% block content %}{% endblock %}
+    {% block content %}{% endblock content %}
   </body>
 </html>
 </pre>
@@ -980,7 +980,7 @@ _Listing 3.39: Base template with named blocks._
 
 {% block page_title %}
   All Challenges
-{% endblock %}
+{% endblock page_title %}
 
 {% block content %}
   <ul>
@@ -988,7 +988,7 @@ _Listing 3.39: Base template with named blocks._
       <li><a href="{% url 'monthly-challenge' month %}">{{ month|title }}</a></li>
     {% endfor %}
   </ul>
-{% endblock %}
+{% endblock content %}
 </pre>
 ```
 
@@ -1001,7 +1001,7 @@ _Listing 3.40: Child template extending the base template._
 
 {% block page_title %}
   {{ month_name|title }} Challenge
-{% endblock %}
+{% endblock page_title %}
 
 {% block content %}
   <h1>{{ month_name|title }} Challenge</h1>
@@ -1010,7 +1010,7 @@ _Listing 3.40: Child template extending the base template._
   {% else %}
     <p>There is no challenge for this month yet!</p>
   {% endif %}
-{% endblock %}
+{% endblock content %}
 </pre>
 ```
 
@@ -1043,7 +1043,7 @@ _Listing 3.42: A reusable header partial template._
 {% block content %}
   {% include "challenges/includes/header.html" %}
   <!-- Remaining content -->
-{% endblock %}
+{% endblock content %}
 </pre>
 ```
 
@@ -1070,12 +1070,12 @@ Django allows custom error pages. To create a custom 404 page, place a `404.html
 
 {% block page_title %}
   Page Not Found
-{% endblock %}
+{% endblock page_title %}
 
 {% block content %}
   <h1>We could not find that page!</h1>
   <p>Sorry, but we could not find a matching page.</p>
-{% endblock %}
+{% endblock content %}
 </pre>
 ```
 
@@ -1136,7 +1136,7 @@ First, add a block for CSS files in the base template:
 <pre>
 <!-- templates/base.html -->
 <head>
-  {% block css_files %}{% endblock %}
+  {% block css_files %}{% endblock css_files %}
 </head>
 </pre>
 ```
@@ -1149,8 +1149,8 @@ Then load the stylesheet in the child template:
 {% load static %}
 
 {% block css_files %}
-  <link rel="stylesheet" href="{% static 'challenges/css/challenges.css' %}">
-{% endblock %}
+  <link rel="stylesheet" href="{% static 'challenges/css/challenges.css' %}" />
+{% endblock css_files %}
 </pre>
 ```
 
@@ -1196,7 +1196,7 @@ The global stylesheet is loaded in the base template so that it applies to all p
 
 <head>
   <link rel="stylesheet" href="{% static 'styles.css' %}" />
-  {% block css_files %}{% endblock %}
+  {% block css_files %}{% endblock css_files %}
 </head>
 </pre>
 ```
@@ -1214,7 +1214,7 @@ Individual app templates can then load their own additional stylesheets in the `
 {% block css_files %}
   <link rel="stylesheet" href="{% static 'challenges/css/challenge.css' %}" />
   <link rel="stylesheet" href="{% static 'challenges/includes/header.css' %}" />
-{% endblock %}
+{% endblock css_files %}
 </pre>
 ```
 
@@ -1229,7 +1229,7 @@ _Listing 3.53: Loading app-specific stylesheets alongside the global stylesheet.
 {% block css_files %}
   <link rel="stylesheet" href="{% static 'challenges/css/challenges.css' %}" />
   <link rel="stylesheet" href="{% static 'challenges/includes/header.css' %}" />
-{% endblock %}
+{% endblock css_files %}
 </pre>
 ```
 
