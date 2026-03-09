@@ -3844,7 +3844,7 @@ _Listing 2.132: Highlighting long words using string manipulation and innerHTML.
 
 ---
 
-## 2.30 Questions
+## 2.30 Questions — JavaScript
 
 1. What is JavaScript? What are the potential platforms where JavaScript can be used?
 2. Explain the key features of JavaScript.
@@ -3875,5 +3875,1051 @@ _Listing 2.132: Highlighting long words using string manipulation and innerHTML.
 27. Write HTML and JavaScript code to design a form with radio buttons for colours (green, red, blue, black). Write JavaScript to change the page background colour when the user selects a radio button.
 28. Write JavaScript that accepts a user's first and last name and prints them in reverse order with a space between them.
 29. Write a JavaScript program that highlights all words over 8 characters long with a red background.
+
+---
+
+## 2.31 jQuery
+
+### 2.31.1 Introduction to jQuery
+
+jQuery is a fast, lightweight JavaScript library that simplifies HTML document manipulation, event handling, animation, and asynchronous server communication (AJAX). Created by John Resig in 2006, jQuery provides a concise, cross-browser API built on top of standard JavaScript. Its core philosophy—"write less, do more"—enables developers to accomplish complex DOM operations, event management, and animation tasks with significantly less code than equivalent vanilla JavaScript.
+
+jQuery abstracts away browser inconsistencies that historically plagued web development. The same jQuery code executes identically across different browsers (Chrome, Firefox, Safari, Internet Explorer, Edge), eliminating the need for browser-specific workarounds. Although modern JavaScript and browser APIs have reduced the necessity of jQuery for new projects, the library remains widely used in legacy codebases and continues to be a valuable pedagogical tool for understanding DOM manipulation concepts.
+
+**Primary uses of jQuery include:**
+
+- **DOM manipulation** — Selecting and modifying HTML elements using concise CSS-style selectors.
+- **Event handling** — Attaching handlers for user interactions such as clicks, hovers, key presses, and form submissions.
+- **Animation and effects** — Creating visual transitions including fading, sliding, and custom property animations.
+- **AJAX communication** — Sending and receiving data from a server asynchronously without requiring a full page reload.
+- **Cross-browser compatibility** — Providing a uniform API that functions consistently across different browser environments.
+- **Form validation and UI enhancement** — Simplifying common user interface tasks through built-in methods and an extensive plugin ecosystem.
+
+### 2.31.2 JavaScript versus jQuery
+
+It is important to understand that jQuery is not a separate language—it is a library written in JavaScript. The relationship is analogous to that between a programming language and a framework built upon it. Any operation performed using jQuery can also be accomplished using vanilla JavaScript; jQuery simply provides a more concise syntax.
+
+_Table 2.6: Comparison of JavaScript and jQuery._
+
+| Feature                   | **JavaScript**                                        | **jQuery**                                      |
+| :------------------------ | :---------------------------------------------------- | :---------------------------------------------- |
+| **Type**                  | A programming language                                | A library built with JavaScript                 |
+| **Syntax**                | More verbose and explicit                             | Shorter and more concise                        |
+| **DOM Manipulation**      | Uses `document.getElementById()` or `querySelector()` | Uses `$("#id")`, `$(".class")`                  |
+| **Browser Compatibility** | May require additional code for older browsers        | Handles compatibility automatically             |
+| **AJAX and Animations**   | Manual implementation required                        | Built-in methods such as `.ajax()`, `.fadeIn()` |
+| **Learning Curve**        | Requires deeper understanding of browser APIs         | Lower barrier to entry for beginners            |
+
+The following example illustrates the syntactic difference between native JavaScript and jQuery for a simple DOM operation:
+
+```javascript
+// Native JavaScript
+document.getElementById("myElement").style.display = "none";
+
+// jQuery equivalent
+$("#myElement").hide();
+```
+
+_Listing 2.133: Comparison of native JavaScript and jQuery syntax for hiding an element._
+
+### 2.31.3 Including jQuery in a Project
+
+Before using jQuery, the library must be loaded into the HTML document. There are two standard approaches.
+
+**CDN (Content Delivery Network):** The library is loaded from an external server. This approach benefits from browser caching across different websites that use the same CDN resource:
+
+```html
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+```
+
+_Listing 2.134: Including jQuery via CDN._
+
+**Local hosting:** The library file is downloaded and served from the project's own directory structure:
+
+```html
+<script src="js/jquery-3.6.0.min.js"></script>
+```
+
+_Listing 2.135: Including a locally hosted jQuery file._
+
+### 2.31.4 The Document Ready Handler
+
+jQuery code that manipulates the DOM must execute only after the DOM has been fully constructed by the browser. The `$(document).ready()` method ensures that the enclosed code runs only when the DOM is ready for manipulation, analogous to the native `DOMContentLoaded` event:
+
+```javascript
+// Full syntax
+$(document).ready(function () {
+  // jQuery code executes after the DOM is fully loaded
+});
+
+// Shorthand syntax
+$(function () {
+  // Equivalent to $(document).ready()
+});
+```
+
+_Listing 2.136: The document ready handler in full and shorthand syntax._
+
+### 2.31.5 Selectors
+
+Selectors are the foundation of jQuery. They identify the DOM elements upon which operations will be performed. jQuery selectors use the same syntax as CSS selectors, enclosed within the `$()` function (also known as the jQuery function or factory function).
+
+#### Basic Selectors
+
+Basic selectors target elements by their ID, class name, or tag name:
+
+```javascript
+// Select by ID (returns a single element)
+$("#myId");
+
+// Select by class name (returns all matching elements)
+$(".myClass");
+
+// Select by tag name (returns all matching elements)
+$("p");
+```
+
+_Listing 2.137: Basic jQuery selectors._
+
+#### Attribute Selectors
+
+Attribute selectors target elements based on the presence or value of HTML attributes:
+
+```javascript
+// Elements possessing a specific attribute
+$("[data-toggle]");
+
+// Elements with a specific attribute value
+$('[data-toggle="modal"]');
+$("img[alt='profile picture']");
+
+// Combining attribute and pseudo-class selectors
+$("input[name='gender']:checked");
+```
+
+_Listing 2.138: Attribute selectors._
+
+#### Hierarchy Selectors
+
+Hierarchy selectors target elements based on their positional relationship within the DOM tree:
+
+```javascript
+// Descendant selector — all <p> elements inside any <div>, at any depth
+$("div p");
+
+// Child selector — only direct <p> children of <div>
+$("div > p");
+```
+
+_Listing 2.139: Hierarchy selectors._
+
+#### Pseudo-Class Selectors
+
+Pseudo-class selectors filter elements based on their position, state, or visibility:
+
+```javascript
+// Positional pseudo-classes
+$("li:first"); // First <li> element in the document
+$("li:last"); // Last <li> element in the document
+
+// Index-based pseudo-classes (zero-indexed)
+$("tr:even"); // Even-indexed table rows (0, 2, 4, …)
+$("tr:odd"); // Odd-indexed table rows (1, 3, 5, …)
+
+// Visibility pseudo-classes
+$(":visible"); // All currently visible elements
+$(":hidden"); // All currently hidden elements
+```
+
+_Listing 2.140: Pseudo-class selectors._
+
+#### Combined Selector Example
+
+The following complete example demonstrates the use of multiple selector types within a single document:
+
+```html
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>jQuery Selectors Example</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      .highlight {
+        background-color: yellow;
+      }
+      p,
+      table {
+        border-collapse: collapse;
+      }
+      td {
+        border: 1px solid #aaa;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>jQuery Selector Examples</h2>
+
+    <!-- Basic Selectors -->
+    <div id="myId">This is selected by <b>ID</b>.</div>
+    <div class="myClass">This is selected by <b>Class</b>.</div>
+    <p>This is selected by <b>Element</b>.</p>
+
+    <hr />
+
+    <!-- Attribute Selectors -->
+    <button data-toggle="modal">Open Modal</button>
+    <br />
+    <label
+      ><input type="radio" name="gender" value="male" checked /> Male</label
+    >
+    <label><input type="radio" name="gender" value="female" /> Female</label>
+
+    <hr />
+
+    <!-- Hierarchy Selectors -->
+    <div>
+      <p>Paragraph inside div (descendant)</p>
+      <span><p>Nested paragraph (still descendant)</p></span>
+      <p>Direct child paragraph</p>
+    </div>
+
+    <hr />
+
+    <!-- Pseudo-Class Selectors -->
+    <ul>
+      <li>First item</li>
+      <li>Second item</li>
+      <li>Third item</li>
+    </ul>
+
+    <table>
+      <tr>
+        <td>Row 1</td>
+      </tr>
+      <tr>
+        <td>Row 2</td>
+      </tr>
+      <tr>
+        <td>Row 3</td>
+      </tr>
+    </table>
+
+    <p style="display: none">This paragraph is hidden</p>
+
+    <script>
+      $(document).ready(function () {
+        // Basic selectors
+        $("#myId").addClass("highlight");
+        $(".myClass").addClass("highlight");
+        $("p").first().addClass("highlight");
+
+        // Attribute selectors
+        $("[data-toggle]").addClass("highlight");
+        $('[data-toggle="modal"]').text(
+          "Changed button text by Attribute selector",
+        );
+        $("input[name='gender']:checked").parent().addClass("highlight");
+
+        // Hierarchy selectors
+        $("div p").eq(0).addClass("highlight");
+        $("div > p").last().addClass("highlight");
+
+        // Pseudo-class selectors
+        $("li:first").addClass("highlight");
+        $("li:last").addClass("highlight");
+        $("tr:even").addClass("highlight");
+        $("tr:odd").css("background-color", "#d0f0d0");
+        $(":visible").first().css("border", "2px solid blue");
+        $("p:hidden").show().css("color", "red");
+      });
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.141: Complete example demonstrating basic, attribute, hierarchy, and pseudo-class selectors._
+
+### 2.31.6 DOM Manipulation
+
+jQuery provides a comprehensive set of methods for reading and modifying the content, attributes, classes, and styles of DOM elements.
+
+#### Getting and Setting Content
+
+The `.text()`, `.html()`, and `.val()` methods retrieve or update the textual content, HTML content, and form element values, respectively. When called without arguments, these methods act as getters; when called with an argument, they act as setters:
+
+```javascript
+// Get and set text content
+$("#myDiv").text(); // Returns the text content
+$("#myDiv").text("New text"); // Sets the text content
+
+// Get and set HTML content
+$("#myDiv").html(); // Returns the inner HTML
+$("#myDiv").html("<p>New HTML</p>"); // Sets the inner HTML
+
+// Get and set form input values
+$("#myInput").val(); // Returns the input value
+$("#myInput").val("New value"); // Sets the input value
+```
+
+_Listing 2.142: Getting and setting content with jQuery._
+
+#### Working with Attributes
+
+The `.attr()` method reads or writes HTML attributes. The `.removeAttr()` method removes an attribute entirely:
+
+```javascript
+// Get an attribute value
+$("#myImg").attr("src");
+
+// Set a single attribute
+$("#myImg").attr("src", "new-image.jpg");
+
+// Set multiple attributes simultaneously
+$("#myImg").attr({
+  src: "new-image.jpg",
+  alt: "New image description",
+});
+
+// Remove an attribute
+$("#myImg").removeAttr("alt");
+```
+
+_Listing 2.143: Reading, writing, and removing element attributes._
+
+#### Manipulating CSS Classes
+
+jQuery provides dedicated methods for adding, removing, toggling, and checking CSS classes on elements:
+
+```javascript
+// Add a single class
+$(".myElement").addClass("active");
+
+// Remove a class
+$(".myElement").removeClass("active");
+
+// Toggle a class (add if absent, remove if present)
+$(".myElement").toggleClass("active");
+
+// Check whether an element has a specific class
+$(".myElement").hasClass("active"); // Returns true or false
+
+// Add multiple classes simultaneously
+$(".myElement").addClass("class1 class2 class3");
+```
+
+_Listing 2.144: CSS class manipulation methods._
+
+#### Manipulating Inline Styles
+
+The `.css()` method reads or writes inline CSS properties:
+
+```javascript
+// Get a CSS property value
+$("#myDiv").css("color");
+
+// Set a single CSS property
+$("#myDiv").css("color", "red");
+
+// Set multiple CSS properties simultaneously
+$("#myDiv").css({
+  color: "red",
+  "font-size": "16px",
+  "background-color": "blue",
+});
+```
+
+_Listing 2.145: Reading and setting inline CSS styles._
+
+#### Creating and Inserting Elements
+
+New DOM elements can be created using the jQuery function and inserted into the document at various positions relative to existing elements:
+
+```javascript
+// Create a new element with content
+var newDiv = $("<div>Hello World</div>");
+
+// Create a new element with attributes
+var newP = $("<p>", {
+  text: "Paragraph text",
+  class: "my-class",
+  id: "my-id",
+});
+
+// Insert content at the end of the target element's children
+$(".container").append("<p>Added at end</p>");
+
+// Insert content at the beginning of the target element's children
+$(".container").prepend("<p>Added at beginning</p>");
+
+// Insert content immediately after the target element
+$(".element").after("<p>Added after</p>");
+
+// Insert content immediately before the target element
+$(".element").before("<p>Added before</p>");
+```
+
+_Listing 2.146: Creating and inserting DOM elements._
+
+#### Removing Elements
+
+The `.remove()` method removes the selected element and all its descendants from the DOM. The `.empty()` method removes all child elements while preserving the parent element itself:
+
+```javascript
+// Remove the element and its children
+$(".element").remove();
+
+// Remove all child elements, keeping the parent
+$(".container").empty();
+```
+
+_Listing 2.147: Removing elements from the DOM._
+
+#### Traversing Parent and Child Elements
+
+jQuery provides methods for navigating the DOM tree relative to a selected element:
+
+```javascript
+// Select the direct parent of the matched element
+$(".child").parent();
+
+// Select all direct children of the matched element
+$(".parent").children();
+
+// Select only children matching a specific selector
+$(".parent").children(".specific-class");
+```
+
+_Listing 2.148: DOM traversal methods for parent and child elements._
+
+### 2.31.7 Event Handling
+
+Event handling is one of jQuery's most widely used features. jQuery normalises event handling across browsers and provides a consistent API for attaching, removing, and responding to user interactions.
+
+#### Common Event Methods
+
+jQuery provides shorthand methods for frequently used events:
+
+```javascript
+// Click event
+$("#button").click(function () {
+  alert("Button clicked!");
+});
+
+// Mouse events
+$("#element").mouseenter(function () {
+  /* handler code */
+});
+$("#element").mouseleave(function () {
+  /* handler code */
+});
+
+// Keyboard events
+$("#input").keyup(function () {
+  /* handler code */
+});
+$("#input").keydown(function () {
+  /* handler code */
+});
+$("#input").keypress(function () {
+  /* handler code */
+});
+
+// Form events
+$("#form").submit(function () {
+  /* handler code */
+});
+$("#input").focus(function () {
+  /* handler code */
+});
+$("#input").blur(function () {
+  /* handler code */
+});
+$("#input").change(function () {
+  /* handler code */
+});
+```
+
+_Listing 2.149: Common jQuery event methods._
+
+#### The Event Object
+
+When an event handler is invoked, jQuery passes a normalised event object as the first argument. This object contains information about the event and provides methods for controlling event propagation:
+
+```javascript
+$("#button").click(function (event) {
+  event.preventDefault(); // Prevent the default browser action
+  event.stopPropagation(); // Stop the event from bubbling up the DOM tree
+
+  console.log("Event type:", event.type); // e.g., "click"
+  console.log("Target element:", event.target); // The DOM element that triggered the event
+  console.log("Mouse coordinates:", event.pageX, event.pageY);
+});
+```
+
+_Listing 2.150: Accessing the jQuery event object._
+
+#### Event Handling Example: Hover Effects and Real-Time Input
+
+The following example demonstrates mouse event handling for hover effects and keyboard event handling for real-time input mirroring:
+
+```html
+<html>
+  <head>
+    <title>Events with jQuery</title>
+  </head>
+  <body>
+    <h1>Hello</h1>
+    <br /><br />
+    <input type="text" placeholder="Type something" />
+    <p></p>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+      $("h1")
+        .mouseenter(function () {
+          $(this).css("background", "red");
+        })
+        .mouseleave(function () {
+          $(this).css("background", "blue");
+        });
+
+      $("input").keyup(function () {
+        $("p").text($(this).val());
+      });
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.151: Hover effects and real-time input mirroring using jQuery events._
+
+In this example, the `mouseenter` and `mouseleave` events change the background colour of the `<h1>` element as the mouse pointer enters and leaves it. The `keyup` event on the input field copies the current input value into the paragraph element in real time.
+
+#### Show/Hide Example
+
+The following example demonstrates element visibility toggling using the `.show()`, `.hide()`, and `.toggle()` methods in response to button click events:
+
+```html
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Show/Hide Div Example</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+      #myDiv {
+        width: 300px;
+        height: 150px;
+        background-color: lightblue;
+        display: none;
+        text-align: center;
+        font-size: 20px;
+        margin-top: 20px;
+      }
+      button {
+        margin-right: 10px;
+        padding: 10px 15px;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="showBtn">Show</button>
+    <button id="hideBtn">Hide</button>
+    <button id="toggleBtn">Toggle</button>
+
+    <div id="myDiv">Hello! I am a div</div>
+
+    <script>
+      $(document).ready(function () {
+        $("#showBtn").click(function () {
+          $("#myDiv").show();
+        });
+
+        $("#hideBtn").click(function () {
+          $("#myDiv").hide();
+        });
+
+        $("#toggleBtn").click(function () {
+          $("#myDiv").toggle();
+        });
+      });
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.152: Showing, hiding, and toggling element visibility with jQuery._
+
+### 2.31.8 Effects and Animations
+
+jQuery provides a rich set of built-in methods for creating visual effects and animations. These methods animate CSS properties over a specified duration, creating smooth transitions.
+
+#### Show, Hide, and Toggle
+
+The `.show()`, `.hide()`, and `.toggle()` methods control element visibility. An optional duration parameter (in milliseconds, or the strings `"slow"` and `"fast"`) animates the transition:
+
+```javascript
+// Show an element (instantly or animated)
+$(".element").show();
+$(".element").show(1000); // Animate over 1 second
+$(".element").show("slow"); // Predefined speed
+
+// Hide an element
+$(".element").hide();
+$(".element").hide("fast");
+
+// Toggle visibility
+$(".element").toggle();
+
+// Delay before an animation
+$(".element").delay(1000).show("slow");
+```
+
+_Listing 2.153: Show, hide, and toggle with optional animation durations._
+
+#### Fading Effects
+
+Fading methods animate the opacity of elements:
+
+```javascript
+// Fade in (from hidden to fully visible)
+$(".element").fadeIn();
+$(".element").fadeIn(2000);
+
+// Fade out (from visible to hidden)
+$(".element").fadeOut("slow");
+
+// Fade to a specific opacity level
+$(".element").fadeTo(1000, 0.5); // Animate to 50% opacity over 1 second
+
+// Toggle between faded in and faded out
+$(".element").fadeToggle();
+```
+
+_Listing 2.154: Fading effect methods._
+
+#### Sliding Effects
+
+Sliding methods animate the height of elements, creating a sliding motion:
+
+```javascript
+// Slide down (reveal the element)
+$(".element").slideDown();
+
+// Slide up (conceal the element)
+$(".element").slideUp("fast");
+
+// Toggle between slid down and slid up
+$(".element").slideToggle(500);
+```
+
+_Listing 2.155: Sliding effect methods._
+
+#### Custom Animations
+
+The `.animate()` method allows animation of arbitrary numeric CSS properties. Multiple `.animate()` calls can be chained to create sequential animation queues:
+
+```javascript
+// Animate multiple CSS properties simultaneously
+$(".element").animate(
+  {
+    left: "250px",
+    opacity: "0.5",
+    height: "150px",
+    width: "150px",
+  },
+  1000,
+);
+
+// Chain multiple animations (executed sequentially)
+$(".element")
+  .animate({ left: "250px" }, 1000)
+  .animate({ top: "250px" }, 1000)
+  .animate({ opacity: 0.5 }, 500);
+```
+
+_Listing 2.156: Custom animations using the .animate() method._
+
+#### Animation Example with Looping
+
+The following example demonstrates a looping animation where an element moves horizontally, pauses, and then repeats:
+
+```html
+<html>
+  <head>
+    <title>jQuery Animation</title>
+    <style>
+      .box {
+        background: #000;
+        width: 100px;
+        height: 100px;
+      }
+      #box1 {
+        position: relative;
+        left: 250px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="box1" class="box"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      $("#box1")
+        .animate({ left: "+=250px", top: "150px", opacity: 0.25 }, 2000)
+        .delay(2000)
+        .animate({ top: 0, opacity: 1 }, 2000, animateLoop);
+
+      function animateLoop() {
+        $("#box1")
+          .animate({ left: "-=250px" }, 2000)
+          .animate({ left: "+=250px" }, 2000, animateLoop);
+      }
+    </script>
+  </body>
+</html>
+```
+
+_Listing 2.157: Looping animation with .animate() and callback-based recursion._
+
+The animation begins by moving the box to the right while lowering its opacity, pauses for two seconds using `.delay()`, then restores the original position and opacity. The `animateLoop` callback function creates an infinite oscillation effect.
+
+### 2.31.9 Iteration
+
+jQuery provides methods for iterating over collections of DOM elements and JavaScript data structures.
+
+The `.each()` method iterates over a jQuery object (a collection of matched DOM elements), executing a callback function for each element:
+
+```javascript
+$(".item").each(function (index, element) {
+  console.log("Index:", index);
+  console.log("Element:", element);
+  console.log("Text:", $(element).text());
+});
+```
+
+_Listing 2.158: Iterating over matched DOM elements with .each()._
+
+The `$.each()` utility function iterates over arrays and objects. The `$.map()` utility function transforms each element of an array and returns a new array:
+
+```javascript
+// Iterating over an array
+$.each(["apple", "banana", "orange"], function (index, value) {
+  console.log(index + ": " + value);
+});
+
+// Transforming an array
+var numbers = [1, 2, 3, 4, 5];
+var doubled = $.map(numbers, function (value, index) {
+  return value * 2;
+});
+// doubled = [2, 4, 6, 8, 10]
+```
+
+_Listing 2.159: Iterating and mapping over arrays with $.each() and $.map()._
+
+### 2.31.10 String Utilities and Object Extension
+
+jQuery provides several utility methods for common operations.
+
+**String trimming:** The `$.trim()` method removes leading and trailing whitespace from a string:
+
+```javascript
+var trimmed = $.trim("  hello world  "); // "hello world"
+```
+
+_Listing 2.160: Trimming whitespace with $.trim()._
+
+**Object extension:** The `$.extend()` method merges the properties of two or more objects into a target object. This is functionally analogous to the spread operator (`...`) in modern JavaScript:
+
+```javascript
+let object1 = { name: "John" };
+let object2 = { age: 30, city: "New York" };
+let extendedObject = $.extend({}, object1, object2);
+// extendedObject = { name: "John", age: 30, city: "New York" }
+
+// Equivalent using modern JavaScript spread syntax:
+// let extendedObject = { ...object1, ...object2 };
+```
+
+_Listing 2.161: Merging objects with $.extend()._
+
+### 2.31.11 Method Chaining
+
+One of jQuery's most distinctive features is method chaining. Most jQuery methods return the jQuery object itself, allowing multiple method calls to be linked in a single statement. This produces concise, readable code that performs a sequence of operations without intermediate variable assignments:
+
+```javascript
+$(".element")
+  .addClass("active")
+  .css("color", "red")
+  .fadeIn(1000)
+  .delay(2000)
+  .fadeOut(500);
+```
+
+_Listing 2.162: Method chaining in jQuery._
+
+In this example, a single chain of method calls adds a CSS class, changes the text colour, fades the element in over one second, waits two seconds, and then fades it out over half a second.
+
+### 2.31.12 AJAX with jQuery
+
+AJAX (Asynchronous JavaScript and XML) is a technique that enables web pages to communicate with a server asynchronously—exchanging data in the background without requiring a full page reload. jQuery greatly simplifies AJAX operations through its `$.ajax()` method and several shorthand methods.
+
+**Benefits of AJAX:**
+
+- **Asynchronous communication** — Parts of a web page can be updated without refreshing the entire page, enabling features such as live search, chat applications, and auto-saving.
+- **Reduced server load and bandwidth usage** — Only the necessary data is transmitted, rather than an entire HTML document.
+- **Improved user experience** — The elimination of full page reloads makes web applications feel more responsive, approaching the fluidity of desktop applications.
+- **Faster interaction** — Data exchanges are smaller and handled in the background, resulting in quicker response times.
+- **Multiple data format support** — AJAX supports JSON (the most common format), XML, HTML, and plain text.
+
+The following example demonstrates a basic AJAX GET request using jQuery:
+
+```html
+<html>
+  <head>
+    <title>AJAX Example (jQuery)</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  </head>
+
+  <script>
+    function loadContent() {
+      $.ajax({
+        url: "https://jsonplaceholder.typicode.com/posts",
+        method: "GET",
+        success: function (data) {
+          $("#content").empty();
+
+          data.forEach(function (post) {
+            $("#content").append(
+              `<p><strong>${post.id}:</strong> ${post.title}</p>`,
+            );
+          });
+        },
+        error: function (error) {
+          console.error("Error fetching posts:", error);
+          $("#content").text("Error fetching posts");
+        },
+      });
+    }
+  </script>
+
+  <body>
+    <h1>AJAX Demo (jQuery)</h1>
+    <button onclick="loadContent()">Load Content</button>
+    <div id="content"></div>
+  </body>
+</html>
+```
+
+_Listing 2.163: Fetching and displaying data from a REST API using jQuery AJAX._
+
+In this example, clicking the "Load Content" button triggers an asynchronous GET request to a public REST API. The `success` callback processes the returned JSON data and appends formatted post titles to the `#content` container. The `error` callback handles any network or server errors gracefully.
+
+### 2.31.13 Form Handling and Validation with jQuery
+
+Form validation is a critical aspect of web application development. Client-side validation using jQuery provides immediate feedback to the user, reduces unnecessary server requests, and improves the overall user experience. The following example demonstrates comprehensive form validation covering required fields, date constraints, file type and size restrictions, email and phone number format validation using regular expressions, and password strength enforcement.
+
+**Form Layout:**
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Validation (jQuery)</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+  <body>
+    <form id="myForm">
+      <label for="name">Name: </label>
+      <input type="text" id="name" name="name" placeholder="Name" />
+      <br /><br />
+
+      <label>Gender: </label>
+      <input type="radio" name="gender" id="male" value="M" />
+      <label for="male">Male</label>
+      <input type="radio" name="gender" id="female" value="F" />
+      <label for="female">Female</label>
+      <input type="radio" name="gender" id="other" value="O" />
+      <label for="other">Other</label>
+      <br /><br />
+
+      <label>Hobbies: </label>
+      <input type="checkbox" name="hobbies" value="football" id="football" />
+      <label for="football">Football</label>
+      <input
+        type="checkbox"
+        name="hobbies"
+        value="tableTennis"
+        id="tableTennis"
+      />
+      <label for="tableTennis">Table Tennis</label>
+      <input
+        type="checkbox"
+        name="hobbies"
+        value="basketball"
+        id="basketball"
+      />
+      <label for="basketball">Basketball</label>
+      <br /><br />
+
+      <label for="appointment">Appointment Date &amp; Time: </label>
+      <input type="datetime-local" id="appointment" name="appointment" />
+      <br /><br />
+
+      <label for="country">Country: </label>
+      <select id="country" name="country">
+        <option value="">-- Select --</option>
+        <option value="Nepal">Nepal</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+      </select>
+      <br /><br />
+
+      <label for="email">Email: </label>
+      <input type="email" id="email" name="email" placeholder="Email" />
+      <br /><br />
+
+      <label for="phone">Phone: </label>
+      <input type="number" id="phone" name="phone" placeholder="Phone Number" />
+      <br /><br />
+
+      <label for="resume">Upload Resume (PDF / Image / Word): </label>
+      <input
+        type="file"
+        id="resume"
+        name="resume"
+        accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+      />
+      <br /><br />
+
+      <label for="password">Password: </label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Password"
+      />
+      <br /><br />
+
+      <label for="confirmPassword">Confirm Password: </label>
+      <input
+        type="password"
+        id="confirmPassword"
+        name="confirmPassword"
+        placeholder="Confirm Password"
+      />
+      <br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+  </body>
+</html>
+```
+
+_Listing 2.164: HTML form layout with diverse input types._
+
+**Validation Script:**
+
+```html
+<script>
+  $(document).ready(function () {
+    $("#myForm").on("submit", function (e) {
+      e.preventDefault();
+
+      const name = $.trim($("#name").val());
+      const gender = $("input[name='gender']:checked").val();
+      const hobbies = $("input[name='hobbies']:checked")
+        .map(function () {
+          return this.value;
+        })
+        .get();
+      const appointment = $("#appointment").val();
+      const country = $("#country").val();
+      const phone = $.trim($("#phone").val());
+      const email = $.trim($("#email").val());
+      const resume = $("#resume")[0].files[0];
+      const password = $.trim($("#password").val());
+      const confirmPassword = $.trim($("#confirmPassword").val());
+
+      if (!name) return alert("Name is required");
+      if (!gender) return alert("Please select gender");
+      if (!hobbies.length) return alert("Please select at least one hobby");
+
+      if (!appointment) return alert("Please select appointment");
+      const now = new Date();
+      const selectedDate = new Date(appointment);
+      if (selectedDate < now)
+        return alert("Appointment date & time cannot be in the past");
+
+      if (!country) return alert("Please select country");
+
+      if (!email) return alert("Email is required");
+      const emailRegex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+      if (!emailRegex.test(email)) return alert("Please enter a valid email");
+
+      if (!phone) return alert("Phone Number is required");
+      const phoneRegex = /^(?:9\d{9}|01\d{7})$/;
+      if (!phoneRegex.test(phone))
+        return alert("Please enter a valid phone number");
+
+      if (!resume) return alert("Please upload resume");
+      const allowedExtensions = ["pdf", "jpg", "jpeg", "png", "doc", "docx"];
+      const extension = resume.name.split(".").pop().toLowerCase();
+      if (!allowedExtensions.includes(extension))
+        return alert("Unsupported file format");
+
+      const maxSize = 2 * 1024 * 1024; // 2 MB
+      if (resume.size > maxSize)
+        return alert("File size should be less than 2MB");
+
+      if (!password) return alert("Password is required");
+      const passwordRegex =
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d\s]).{8,}$/;
+      if (!passwordRegex.test(password))
+        return alert(
+          "Password must be at least 8 characters long and include " +
+            "one uppercase letter, one lowercase letter, one number, and one symbol",
+        );
+
+      if (password !== confirmPassword)
+        return alert("Password and Confirm Password did not match");
+
+      alert("Form submitted successfully!");
+      console.log({
+        name,
+        gender,
+        hobbies,
+        appointment,
+        country,
+        phone,
+        email,
+        resume,
+        password,
+        confirmPassword,
+      });
+    });
+  });
+</script>
+```
+
+_Listing 2.165: Comprehensive jQuery form validation script._
+
+The validation logic proceeds sequentially through each field: it verifies that required fields are not empty, checks that the appointment date is not in the past by comparing with the current `Date` object, validates the uploaded file's extension and size, tests the email and phone number against regular expression patterns, enforces password complexity requirements, and confirms that the password and confirmation fields match.
+
+---
+
+## 2.32 Questions — jQuery
+
+1. What is jQuery? What is the use of jQuery?
+2. How does jQuery differ from native JavaScript? Compare the two with examples.
+3. Discuss different types of jQuery selectors with examples.
+4. Illustrate different types of selectors in jQuery with an appropriate example.
+5. Write a sample program to show and hide a `<div>` element using jQuery.
+6. Explain jQuery effects and animations with examples of fading, sliding, and custom animations.
+7. Create a form to input Name, Gender, Hobbies, Appointment Date & Time, Country, Resume, Email, Password, and Confirm Password. All fields are required. Appointment date cannot be in the past. Resume should be either PDF, MS Word, or image with file size less than 2 MB. Email should be valid. Phone number should be valid. Password must be at least 8 characters long with at least one lowercase letter, one uppercase letter, one number, and one symbol. Password and Confirm Password should match. Validate the form using jQuery.
 
 ---
