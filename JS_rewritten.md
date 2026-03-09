@@ -721,7 +721,7 @@ if (age >= 18) {
 }
 ```
 
-_Listing 2.29: if-else conditional branching._
+_Listing 2.28: if-else conditional branching._
 
 ### 2.10.2 The switch Statement
 
@@ -748,7 +748,7 @@ switch (day) {
 console.log(dayName); // Wednesday
 ```
 
-_Listing 2.30: Switch statement with multiple cases._
+_Listing 2.29: Switch statement with multiple cases._
 
 ### 2.10.3 Loops
 
@@ -765,7 +765,7 @@ for (let i = 0; i < colors.length; i++) {
 }
 ```
 
-_Listing 2.31: The for loop._
+_Listing 2.30: The for loop._
 
 **The while loop** executes a block as long as its condition remains truthy. The condition is evaluated before each iteration:
 
@@ -777,7 +777,7 @@ while (count <= 3) {
 }
 ```
 
-_Listing 2.32: The while loop._
+_Listing 2.31: The while loop._
 
 **The do-while loop** is similar to the `while` loop, except that the condition is evaluated after each iteration, guaranteeing at least one execution:
 
@@ -789,7 +789,7 @@ do {
 } while (num <= 3);
 ```
 
-_Listing 2.33: The do-while loop._
+_Listing 2.32: The do-while loop._
 
 ---
 
@@ -805,7 +805,7 @@ let numbers = [1, 2, 3, 4, 5];
 let mixed = ["text", 42, true, null];
 ```
 
-_Listing 2.34: Array creation with different value types._
+_Listing 2.33: Array creation with different value types._
 
 _Table 2.6: Common array manipulation methods._
 
@@ -826,7 +826,7 @@ fruits.shift(); // Remove from beginning
 fruits.splice(1, 1); // Remove one element at index 1
 ```
 
-_Listing 2.35: Array manipulation methods._
+_Listing 2.34: Array manipulation methods._
 
 ### 2.11.2 Iteration Methods
 
@@ -847,7 +847,7 @@ animals.forEach((animal, index) => {
 });
 ```
 
-_Listing 2.36: Array iteration with forEach._
+_Listing 2.35: Array iteration with forEach._
 
 **The for...in loop** iterates over the enumerable property keys (indices) of an object or array:
 
@@ -865,7 +865,7 @@ for (let animal of animals) {
 }
 ```
 
-_Listing 2.37: for...in and for...of loop comparison._
+_Listing 2.36: for...in and for...of loop comparison._
 
 > **Recommendation:** For arrays, prefer `for...of` or `forEach` over `for...in`. The `for...in` loop iterates over all enumerable properties, including inherited ones, which can produce unexpected results with arrays.
 
@@ -886,7 +886,7 @@ console.log("Smallest:", smallest); // 1
 console.log("Largest:", largest); // 27
 ```
 
-_Listing 2.38: Finding minimum and maximum values using a loop._
+_Listing 2.37: Finding minimum and maximum values using a loop._
 
 Alternatively, the `Math.min()` and `Math.max()` functions can be used with the spread operator:
 
@@ -895,7 +895,7 @@ const smallest = Math.min(...numbers);
 const largest = Math.max(...numbers);
 ```
 
-_Listing 2.39: Finding minimum and maximum values using Math functions._
+_Listing 2.38: Finding minimum and maximum values using Math functions._
 
 ---
 
@@ -916,7 +916,7 @@ let message = greet("John");
 console.log(message); // Hello, John!
 ```
 
-_Listing 2.40: Function declaration and invocation._
+_Listing 2.39: Function declaration and invocation._
 
 Function declarations are hoisted, meaning they can be called before their definition appears in the source code.
 
@@ -932,7 +932,7 @@ let multiply = function (a, b) {
 console.log(multiply(4, 5)); // 20
 ```
 
-_Listing 2.41: Function expression._
+_Listing 2.40: Function expression._
 
 Function expressions are not hoisted — they cannot be called before the variable assignment is executed.
 
@@ -948,7 +948,7 @@ console.log(add(3, 4)); // 7
 console.log(square(5)); // 25
 ```
 
-_Listing 2.42: Arrow function syntax._
+_Listing 2.41: Arrow function syntax._
 
 When the function body contains a single expression, the curly braces and `return` keyword can be omitted (implicit return). For multi-line bodies, curly braces and an explicit `return` are required.
 
@@ -965,7 +965,7 @@ console.log(introduce()); // Hi, I'm Guest and I'm 0 years old.
 console.log(introduce("Alice", 25)); // Hi, I'm Alice and I'm 25 years old.
 ```
 
-_Listing 2.43: Function with default parameter values._
+_Listing 2.42: Function with default parameter values._
 
 ### 2.12.5 Anonymous Functions
 
@@ -975,7 +975,7 @@ An anonymous function is a function without a name. Anonymous functions are comm
 <button onclick="(function(){console.log('button clicked');})();">Click</button>
 ```
 
-_Listing 2.44: Inline anonymous function as an IIFE._
+_Listing 2.43: Inline anonymous function as an IIFE._
 
 ### 2.12.6 Differences Between Regular Functions and Arrow Functions
 
@@ -1011,7 +1011,7 @@ const obj2 = {
 obj2.getValue();
 ```
 
-_Listing 2.45: Demonstrating the difference in `this` binding._
+_Listing 2.44: Demonstrating the difference in `this` binding._
 
 > **Hoisting behaviour:** Function declarations are hoisted, allowing them to be called before their definition. Function expressions and arrow functions assigned to variables are not hoisted:
 
@@ -1029,7 +1029,7 @@ const sayHi = (name) => {
 sayHi("Alice"); // Works — called after declaration
 ```
 
-_Listing 2.46: Hoisting behaviour of function declarations versus expressions._
+_Listing 2.45: Hoisting behaviour of function declarations versus expressions._
 
 **Example: Factorial using an arrow function:**
 
@@ -1046,7 +1046,7 @@ const factorial = (n) => {
 console.log(`Factorial of 5 is ${factorial(5)}`); // Factorial of 5 is 120
 ```
 
-_Listing 2.47: Calculating factorial using an arrow function._
+_Listing 2.46: Calculating factorial using an arrow function._
 
 ---
 
@@ -1100,7 +1100,7 @@ const car = new Car("red", "V6", 4);
 car.start();
 ```
 
-_Listing 2.48: Class hierarchy with public, protected, and private members._
+_Listing 2.47: Class hierarchy with public, protected, and private members._
 
 ### 2.13.2 Ways to Create Objects
 
@@ -1122,7 +1122,7 @@ const person = {
 };
 ```
 
-_Listing 2.49: Creating an object using literal notation._
+_Listing 2.48: Creating an object using literal notation._
 
 **Constructor functions** use the `new` keyword to create object instances:
 
@@ -1135,7 +1135,7 @@ function Person(name, age) {
 const person2 = new Person("Ram", 50);
 ```
 
-_Listing 2.50: Creating an object using a constructor function._
+_Listing 2.49: Creating an object using a constructor function._
 
 **The Object constructor** creates an object from a plain object passed as argument:
 
@@ -1147,7 +1147,7 @@ const person3 = new Object({
 });
 ```
 
-_Listing 2.51: Creating an object using the Object constructor._
+_Listing 2.50: Creating an object using the Object constructor._
 
 **Property access** can use either dot notation (`person.name`) or bracket notation (`person["name"]`). Properties can be added or removed dynamically:
 
@@ -1157,7 +1157,7 @@ person["isDead"] = false; // Add property using bracket notation
 delete person.isAlive; // Remove property
 ```
 
-_Listing 2.52: Dynamic property manipulation._
+_Listing 2.51: Dynamic property manipulation._
 
 ---
 
@@ -1209,7 +1209,7 @@ let num = "2";
 console.log(num.padStart(3, "0")); // "002"
 ```
 
-_Listing 2.53: String method examples._
+_Listing 2.52: String method examples._
 
 > All string methods return new strings; they do not modify the original string, since strings are immutable in JavaScript.
 
@@ -1228,7 +1228,7 @@ console.log(Number("hello")); // NaN
 console.log(Number(undefined)); // NaN
 ```
 
-_Listing 2.54: Type conversion using the Number function._
+_Listing 2.53: Type conversion using the Number function._
 
 **Numeric constants:**
 
@@ -1262,7 +1262,7 @@ console.log(num.toFixed(2)); // "123.46"  (rounds to 2 decimal places)
 console.log(num.toPrecision(4)); // "123.5"   (4 significant digits)
 ```
 
-_Listing 2.55: Number formatting methods._
+_Listing 2.54: Number formatting methods._
 
 ### 2.14.3 NaN (Not a Number)
 
@@ -1277,7 +1277,7 @@ console.log(parseInt("abc")); // NaN
 console.log(typeof NaN); // "number"
 ```
 
-_Listing 2.56: Operations that produce NaN._
+_Listing 2.55: Operations that produce NaN._
 
 **Detecting NaN:** The `Number.isNaN()` method is the way to check for `NaN`:
 
@@ -1286,7 +1286,7 @@ console.log(Number.isNaN(NaN)); // true
 console.log(Number.isNaN("hello")); // false (the string is not NaN)
 ```
 
-_Listing 2.57: Checking for NaN using Number.isNaN._
+_Listing 2.56: Checking for NaN using Number.isNaN._
 
 ---
 
@@ -1325,7 +1325,7 @@ let specificDate = new Date(2024, 0, 15); // January 15, 2024 (months are 0-inde
 let fromString = new Date("2024-01-15"); // From ISO date string
 ```
 
-_Listing 2.59: Creating Date objects._
+_Listing 2.57: Creating Date objects._
 
 > Note: Month values are zero-indexed in JavaScript — January is `0`, February is `1`, and so on through December (`11`).
 
@@ -1364,7 +1364,7 @@ console.log(now.toDateString()); // e.g., "Thu Dec 25 2025"
 console.log(now.toTimeString()); // e.g., "10:30:00 GMT+0545"
 ```
 
-_Listing 2.60: Getting and setting Date components._
+_Listing 2.58: Getting and setting Date components._
 
 ### 2.15.3 Practical Example: Live Clock
 
@@ -1402,7 +1402,7 @@ The following example displays a continuously updating clock on a web page in HH
 </html>
 ```
 
-_Listing 2.61: A live clock using Date and setInterval._
+_Listing 2.59: A live clock using Date and setInterval._
 
 ---
 
@@ -1430,7 +1430,7 @@ window.open("https://example.com", "_blank"); // Open new window/tab
 window.location.href = "https://example.com"; // Navigate current window
 ```
 
-_Listing 2.62: Window object properties and methods._
+_Listing 2.60: Window object properties and methods._
 
 **Window events:** The `window` object emits events that scripts can listen for using `addEventListener`:
 
@@ -1448,7 +1448,7 @@ window.addEventListener("scroll", () => {
 });
 ```
 
-_Listing 2.63: Listening for window events._
+_Listing 2.61: Listening for window events._
 
 ### 2.16.2 Dialog Boxes
 
@@ -1484,7 +1484,7 @@ Dialog boxes are pop-up windows provided by the browser for basic user interacti
 </html>
 ```
 
-_Listing 2.64: Dialog box examples — alert, confirm, and prompt._
+_Listing 2.62: Dialog box examples — alert, confirm, and prompt._
 
 **Integrated example:** The following example combines `confirm` and `prompt` to implement a deletion confirmation flow:
 
@@ -1512,7 +1512,7 @@ _Listing 2.64: Dialog box examples — alert, confirm, and prompt._
 </html>
 ```
 
-_Listing 2.65: Multi-step deletion confirmation using dialog boxes._
+_Listing 2.63: Multi-step deletion confirmation using dialog boxes._
 
 ### 2.16.3 The Screen Object
 
@@ -1526,7 +1526,7 @@ console.log(screen.availHeight); // Available height (excluding taskbar)
 console.log(screen.colorDepth); // Colour depth in bits per pixel
 ```
 
-_Listing 2.66: Screen object properties._
+_Listing 2.64: Screen object properties._
 
 ### 2.16.4 The Navigator Object
 
@@ -1540,7 +1540,7 @@ console.log(navigator.onLine); // Network connectivity status (boolean)
 console.log(navigator.cookieEnabled); // Whether cookies are enabled (boolean)
 ```
 
-_Listing 2.67: Navigator object properties._
+_Listing 2.65: Navigator object properties._
 
 ---
 
@@ -1556,7 +1556,7 @@ newWindow.document.write("<h1>New Window Content</h1>");
 // newWindow.close(); // Close the opened window
 ```
 
-_Listing 2.68: Opening and writing to a new browser window._
+_Listing 2.66: Opening and writing to a new browser window._
 
 ### 2.17.2 Working with Frames (Iframes)
 
@@ -1576,7 +1576,7 @@ The `<iframe>` (inline frame) element embeds another HTML document within the cu
 </script>
 ```
 
-_Listing 2.69: Creating and manipulating an iframe._
+_Listing 2.67: Creating and manipulating an iframe._
 
 ---
 
@@ -1610,7 +1610,7 @@ The DOM tree is organised according to the following structural concepts:
 </html>
 ```
 
-_Listing 2.70: A simple HTML document and its corresponding DOM tree._
+_Listing 2.68: A simple HTML document and its corresponding DOM tree._
 
 ### 2.18.3 Importance of the DOM
 
@@ -1652,7 +1652,7 @@ let firstMatch = document.querySelector(".myClass");
 let allMatches = document.querySelectorAll(".myClass");
 ```
 
-_Listing 2.71: DOM element selection methods._
+_Listing 2.69: DOM element selection methods._
 
 > `getElementsByClassName` and `getElementsByTagName` return an HTMLCollection, which does not have a built-in `forEach` method. To iterate, use `for...of` (which works because HTMLCollection implements the iterable protocol) or convert to an array with `[...collection]`. In contrast, `querySelectorAll` returns a NodeList, which does support `forEach`.
 
@@ -1689,7 +1689,7 @@ _Listing 2.71: DOM element selection methods._
 </html>
 ```
 
-_Listing 2.72: Selecting and styling elements using various DOM methods._
+_Listing 2.70: Selecting and styling elements using various DOM methods._
 
 ### 2.18.5 Manipulating Elements
 
@@ -1727,7 +1727,7 @@ element.classList.remove("oldClass");
 element.classList.toggle("toggleClass");
 ```
 
-_Listing 2.73: Manipulating element content, attributes, styles, and classes._
+_Listing 2.71: Manipulating element content, attributes, styles, and classes._
 
 > `innerHTML` parses and renders HTML markup within the element, while `textContent` sets plain text content (HTML tags are displayed literally, not rendered). For inserting user-generated content, `textContent` is preferred to prevent cross-site scripting (XSS) vulnerabilities.
 
@@ -1756,7 +1756,7 @@ elementToRemove.parentNode.removeChild(elementToRemove);
 // elementToRemove.remove();
 ```
 
-_Listing 2.74: Creating, inserting, and removing DOM elements._
+_Listing 2.72: Creating, inserting, and removing DOM elements._
 
 ---
 
@@ -1789,7 +1789,7 @@ There are two primary approaches for attaching event handlers to elements.
 <input type="text" onchange="console.log('Input changed')" />
 ```
 
-_Listing 2.75: Inline event handlers in HTML attributes._
+_Listing 2.73: Inline event handlers in HTML attributes._
 
 > Inline event handlers are suitable only for simple demonstrations. For production code, the `addEventListener` method is preferred because it separates behaviour from structure, allows multiple handlers per event, and provides greater control over event propagation.
 
@@ -1823,7 +1823,7 @@ input.addEventListener("keyup", function (e) {
 });
 ```
 
-_Listing 2.76: Using addEventListener with anonymous and named handlers._
+_Listing 2.74: Using addEventListener with anonymous and named handlers._
 
 ### 2.19.4 The Event Object
 
@@ -1857,7 +1857,7 @@ When an event occurs, the browser automatically creates an event object and pass
 </html>
 ```
 
-_Listing 2.77: Accessing event object properties in a click handler._
+_Listing 2.75: Accessing event object properties in a click handler._
 
 **Keyboard event example:**
 
@@ -1876,7 +1876,7 @@ _Listing 2.77: Accessing event object properties in a click handler._
 </html>
 ```
 
-_Listing 2.78: Handling keyboard events._
+_Listing 2.76: Handling keyboard events._
 
 ### 2.19.5 Preventing Default Behaviour
 
@@ -1901,7 +1901,7 @@ The `event.preventDefault()` method cancels the browser's default action for an 
 </html>
 ```
 
-_Listing 2.79: Using preventDefault to intercept form submission._
+_Listing 2.77: Using preventDefault to intercept form submission._
 
 ---
 
@@ -1930,7 +1930,7 @@ function handleSubmit(event) {
 }
 ```
 
-_Listing 2.81: Accessing form data using the FormData API._
+_Listing 2.78: Accessing form data using the FormData API._
 
 **Using DOM selectors:** Form values can also be accessed by selecting individual elements:
 
@@ -1947,7 +1947,7 @@ function handleSubmit(event) {
 }
 ```
 
-_Listing 2.82: Accessing form data using DOM selectors._
+_Listing 2.79: Accessing form data using DOM selectors._
 
 ### 2.20.2 Validation Techniques
 
@@ -2133,7 +2133,7 @@ The following example implements a comprehensive form with client-side validatio
 </html>
 ```
 
-_Listing 2.83: Comprehensive form with client-side validation._
+_Listing 2.80: Comprehensive form with client-side validation._
 
 ---
 
@@ -2160,7 +2160,7 @@ console.log("End");
 // Output: Start, End, Executed after 2 seconds
 ```
 
-_Listing 2.84: Basic callback with setTimeout._
+_Listing 2.81: Basic callback with setTimeout._
 
 **Event listener callback:** Event listeners are callbacks that execute when specific events occur:
 
@@ -2170,7 +2170,7 @@ button.addEventListener("click", () => {
 });
 ```
 
-_Listing 2.85: Event listener as a callback._
+_Listing 2.82: Event listener as a callback._
 
 ### 2.21.3 Sequential Asynchronous Operations
 
@@ -2193,7 +2193,7 @@ fetchData("user", () => {
 });
 ```
 
-_Listing 2.86: Sequential asynchronous operations using nested callbacks._
+_Listing 2.83: Sequential asynchronous operations using nested callbacks._
 
 ### 2.21.4 Callback Hell
 
@@ -2209,7 +2209,7 @@ fetchData("user", () => {
 });
 ```
 
-_Listing 2.87: Callback hell — deeply nested asynchronous callbacks._
+_Listing 2.84: Callback hell — deeply nested asynchronous callbacks._
 
 The principal problems with callback hell are poor readability, difficulty in debugging, and complex error handling. The modern solutions to callback hell are Promises and `async`/`await`, discussed in the following section.
 
@@ -2249,7 +2249,7 @@ fetchData("user", (err, data) => {
 });
 ```
 
-_Listing 2.88: Error-first callback pattern with sequential operations._
+_Listing 2.85: Error-first callback pattern with sequential operations._
 
 ---
 
@@ -2275,7 +2275,7 @@ function fetchData(dataIdentifier) {
 }
 ```
 
-_Listing 2.89: Creating a Promise._
+_Listing 2.86: Creating a Promise._
 
 ### 2.22.2 Consuming Promises with .then(), .catch(), and .finally()
 
@@ -2304,7 +2304,7 @@ fetchData("user")
   });
 ```
 
-_Listing 2.90: Promise chaining with .then(), .catch(), and .finally()._
+_Listing 2.87: Promise chaining with .then(), .catch(), and .finally()._
 
 ### 2.22.3 Promise Chaining
 
@@ -2325,7 +2325,7 @@ fetchData("user")
   });
 ```
 
-_Listing 2.91: Promise chaining for sequential asynchronous operations._
+_Listing 2.88: Promise chaining for sequential asynchronous operations._
 
 ### 2.22.4 Complete Promise Example with Error Handling
 
@@ -2365,7 +2365,7 @@ fetchData("user")
   });
 ```
 
-_Listing 2.92: Promise with error handling using reject, catch, and finally._
+_Listing 2.89: Promise with error handling using reject, catch, and finally._
 
 ### 2.22.5 Async/Await
 
@@ -2386,7 +2386,7 @@ async function fetchAllData() {
 fetchAllData();
 ```
 
-_Listing 2.93: Async/await for sequential asynchronous operations._
+_Listing 2.90: Async/await for sequential asynchronous operations._
 
 **Async/await with IIFE:** An Immediately Invoked Function Expression can be used to execute asynchronous code at the top level:
 
@@ -2401,7 +2401,7 @@ _Listing 2.93: Async/await for sequential asynchronous operations._
 })();
 ```
 
-_Listing 2.94: Async IIFE for top-level await._
+_Listing 2.91: Async IIFE for top-level await._
 
 **Error handling with try/catch:** Errors in `async`/`await` code are handled using the standard `try...catch` construct:
 
@@ -2421,7 +2421,7 @@ _Listing 2.94: Async IIFE for top-level await._
 })();
 ```
 
-_Listing 2.95: Error handling in async/await with try/catch._
+_Listing 2.92: Error handling in async/await with try/catch._
 
 ### 2.22.6 Parallel Execution with Promise.all
 
@@ -2442,7 +2442,7 @@ When multiple asynchronous operations are independent of each other, they can be
 })();
 ```
 
-_Listing 2.96: Parallel execution using Promise.all with destructuring._
+_Listing 2.93: Parallel execution using Promise.all with destructuring._
 
 ### 2.22.7 Real-World Example with Fetch API
 
@@ -2460,7 +2460,7 @@ The `fetch` API is the modern, Promise-based mechanism for making HTTP requests.
 })();
 ```
 
-_Listing 2.97: Fetching data from a REST API using fetch and async/await._
+_Listing 2.94: Fetching data from a REST API using fetch and async/await._
 
 ---
 
@@ -2479,7 +2479,7 @@ console.log("Third");
 // Output: First, Second, Third
 ```
 
-_Listing 2.98: Sequential single-threaded execution._
+_Listing 2.95: Sequential single-threaded execution._
 
 Despite being single-threaded, JavaScript handles asynchronous operations efficiently through its event-driven architecture.
 
@@ -2504,7 +2504,7 @@ function printSquare(n) {
 printSquare(4);
 ```
 
-_Listing 2.99: Functions and the call stack._
+_Listing 2.96: Functions and the call stack._
 
 **Call stack progression for `printSquare(4)`:**
 
@@ -2536,7 +2536,7 @@ console.log("End");
 // Output: Start, End, Timeout
 ```
 
-_Listing 2.100: Demonstrating the event loop with setTimeout(0)._
+_Listing 2.97: Demonstrating the event loop with setTimeout(0)._
 
 **Execution order explained:**
 
@@ -2577,7 +2577,7 @@ console.log("4");
 // Output: 1, 4, 3, 2
 ```
 
-_Listing 2.101: Microtask (Promise) executing before macrotask (setTimeout)._
+_Listing 2.98: Microtask (Promise) executing before macrotask (setTimeout)._
 
 ### 2.23.5 Execution Context
 
@@ -2627,7 +2627,7 @@ setTimeout(() => {
 console.log("Script end");
 ```
 
-_Listing 2.102: Complex microtask and macrotask interleaving._
+_Listing 2.99: Complex microtask and macrotask interleaving._
 
 **Output:**
 
@@ -2727,7 +2727,7 @@ The Cookie Store API provides an asynchronous, Promise-based interface for cooki
 </script>
 ```
 
-_Listing 2.103: Cookie operations using the Cookie Store API._
+_Listing 2.100: Cookie operations using the Cookie Store API._
 
 **Traditional approach — document.cookie:**
 
@@ -2762,7 +2762,7 @@ sessionStorage.removeItem("username");
 sessionStorage.clear();
 ```
 
-_Listing 2.105: Basic sessionStorage operations._
+_Listing 2.101: Basic sessionStorage operations._
 
 **Storing objects and arrays:** Since `sessionStorage` only stores strings, objects must be serialised with `JSON.stringify()` and deserialised with `JSON.parse()`:
 
@@ -2777,7 +2777,7 @@ const userData = JSON.parse(sessionStorage.getItem("user"));
 console.log(userData.role); // "admin"
 ```
 
-_Listing 2.106: Storing and retrieving objects in sessionStorage._
+_Listing 2.102: Storing and retrieving objects in sessionStorage._
 
 ### 2.25.2 Local Storage
 
@@ -2809,7 +2809,7 @@ console.log(userRetrieved);
 // { name: "John Doe", age: 30, email: "johndoe@example.com" }
 ```
 
-_Listing 2.107: localStorage operations with strings and objects._
+_Listing 2.103: localStorage operations with strings and objects._
 
 ### 2.25.3 Comparison: sessionStorage vs localStorage
 
@@ -2844,7 +2844,7 @@ let regex1 = /pattern/flags;
 let regex2 = new RegExp("pattern", "flags");
 ```
 
-_Listing 2.108: Two syntaxes for creating regular expressions._
+_Listing 2.104: Two syntaxes for creating regular expressions._
 
 ### 2.26.2 Flags
 
@@ -2867,7 +2867,7 @@ let globalMatchStart = text.match(/^hello/g); // ["hello"] (first line only)
 let multiline = text.match(/^hello/gm); // ["hello", "hello"] (both lines)
 ```
 
-_Listing 2.109: Demonstrating regex flags._
+_Listing 2.105: Demonstrating regex flags._
 
 ### 2.26.3 Pattern Matching Methods
 
@@ -2899,7 +2899,7 @@ console.log(fruits.split(/[,;\s]+/));
 // ["apple", "banana", "cherry", "orange"]
 ```
 
-_Listing 2.110: Pattern matching methods with regular expressions._
+_Listing 2.106: Pattern matching methods with regular expressions._
 
 ### 2.26.4 Character Classes
 
@@ -2926,7 +2926,7 @@ console.log(text.match(/\W/g)); // [' ', '?']
 console.log(text.match(/\D/g)); // ['H','e','l','l','o','_',' ','?']
 ```
 
-_Listing 2.111: Built-in and negated character classes._
+_Listing 2.107: Built-in and negated character classes._
 
 **Custom character classes:** Square brackets `[]` define custom sets of characters:
 
@@ -2946,7 +2946,7 @@ console.log(text.match(/[a-g]/g)); // ['a','e','b','a','a','a','c','e','e']
 console.log("12345678".match(/[0-5]/g)); // ['1','2','3','4','5']
 ```
 
-_Listing 2.112: Custom character classes with ranges and negation._
+_Listing 2.108: Custom character classes with ranges and negation._
 
 ### 2.26.5 Anchors and Boundaries
 
@@ -2978,7 +2978,7 @@ console.log(text3.match(/\bwor\b/)); // null (not a complete word)
 console.log(text3.match(/\Bell\B/)); // ["ell"] (within "hello")
 ```
 
-_Listing 2.113: Anchors and word boundary assertions._
+_Listing 2.109: Anchors and word boundary assertions._
 
 ### 2.26.6 Escaped Characters
 
@@ -2999,7 +2999,7 @@ console.log(formatted.match(/\t/g)); // ["\t", "\t"]
 console.log(formatted.match(/\n/g)); // ["\n"]
 ```
 
-_Listing 2.114: Escaping special characters in regular expressions._
+_Listing 2.110: Escaping special characters in regular expressions._
 
 ### 2.26.7 Quantifiers
 
@@ -3041,7 +3041,7 @@ console.log(text.match(/a{4,}/g)); // ["aaaa", "aaaaa", "aaaaaa"]
 console.log(text.match(/a{2,4}/g)); // ["aa", "aaa", "aaaa", "aaaa", "aaaa"]
 ```
 
-_Listing 2.115: Quantifier examples._
+_Listing 2.111: Quantifier examples._
 
 **Greedy vs lazy quantifiers:** By default, quantifiers are greedy — they match as many characters as possible. Adding `?` after a quantifier makes it lazy, matching as few characters as possible:
 
@@ -3057,7 +3057,7 @@ console.log(html.match(/<.*?>/g));
 // ["<div>", "</div>", "<span>", "</span>"]
 ```
 
-_Listing 2.116: Greedy versus lazy quantifier behaviour._
+_Listing 2.112: Greedy versus lazy quantifier behaviour._
 
 ### 2.26.8 Alternation
 
@@ -3068,7 +3068,7 @@ let text = "I like cats and dogs, but not birds";
 console.log(text.match(/cats|dogs/g)); // ["cats", "dogs"]
 ```
 
-_Listing 2.117: Alternation with the pipe operator._
+_Listing 2.113: Alternation with the pipe operator._
 
 ### 2.26.9 Groups and Capturing
 
@@ -3086,7 +3086,7 @@ let reformatted = dateString.replace(/(\d{4})-(\d{2})-(\d{2})/, "$3/$2/$1");
 console.log(reformatted); // "Today is 23/06/2024"
 ```
 
-_Listing 2.118: Capturing groups and backreferences in replacements._
+_Listing 2.114: Capturing groups and backreferences in replacements._
 
 **Backreferences:** Previously captured groups can be referenced within the same pattern using `\n` (where n is the group number):
 
@@ -3102,7 +3102,7 @@ let tagMatch = html.match(/<(\w+)>.*<\/\1>/);
 console.log(tagMatch); // ["<div>content</div>", "div"]
 ```
 
-_Listing 2.119: Backreferences for matching repeated patterns._
+_Listing 2.115: Backreferences for matching repeated patterns._
 
 **Non-capturing groups:** Use `(?:...)` to group without capturing — useful when grouping is needed for alternation or quantifiers but the matched text does not need to be remembered:
 
@@ -3114,7 +3114,7 @@ let nonCaptureTest = "redapple".match(/(?:red)apple/);
 console.log(nonCaptureTest); // ["redapple"] — does not capture "red"
 ```
 
-_Listing 2.120: Capturing vs non-capturing groups._
+_Listing 2.116: Capturing vs non-capturing groups._
 
 ### 2.26.10 Lookaround Assertions
 
@@ -3147,7 +3147,7 @@ let mixed = "abc123 def456 ghi789";
 console.log(mixed.match(/(?<!abc)\d+/g)); // ["456", "789"]
 ```
 
-_Listing 2.121: Lookahead and lookbehind assertions._
+_Listing 2.117: Lookahead and lookbehind assertions._
 
 ### 2.26.11 Common Validation Patterns
 
@@ -3163,7 +3163,7 @@ console.log(validateEmail("user@example.com")); // true
 console.log(validateEmail("invalid.email")); // false
 ```
 
-_Listing 2.122: Email validation using a regular expression._
+_Listing 2.118: Email validation using a regular expression._
 
 **Phone number validation:**
 
@@ -3178,7 +3178,7 @@ console.log(validatePhone("9865711882")); // true
 console.log(validatePhone("016221938")); // false
 ```
 
-_Listing 2.123: Phone number validation using a regular expression._
+_Listing 2.119: Phone number validation using a regular expression._
 
 > The non-capturing group `(?:...)` ensures the anchors `^` and `$` apply to the entire pattern. Without it, `/^9\d{9}|01\d{7}$/` would allow partial matches — the `^` would only anchor the first alternative, and `$` would only anchor the second.
 
@@ -3196,7 +3196,7 @@ console.log(validatePassword("MyPass123#$")); // true
 console.log(validatePassword("weakpass")); // false
 ```
 
-_Listing 2.124: Password strength validation using lookahead assertions._
+_Listing 2.120: Password strength validation using lookahead assertions._
 
 ---
 
@@ -3275,7 +3275,7 @@ The following example demonstrates a complete form with regex-based validation f
 </html>
 ```
 
-_Listing 2.125: Complete form with regex-based validation._
+_Listing 2.121: Complete form with regex-based validation._
 
 ---
 
@@ -3297,7 +3297,7 @@ An Immediately Invoked Function Expression (IIFE) is a function that executes im
 })();
 ```
 
-_Listing 2.126: IIFE syntax using function declaration and arrow function._
+_Listing 2.122: IIFE syntax using function declaration and arrow function._
 
 **Use case — avoiding global variable conflicts:**
 
@@ -3314,7 +3314,7 @@ _Listing 2.126: IIFE syntax using function declaration and arrow function._
 </script>
 ```
 
-_Listing 2.127: IIFE creating a private scope to avoid global conflicts._
+_Listing 2.123: IIFE creating a private scope to avoid global conflicts._
 
 Before the introduction of `let`, `const`, and modules in ES6, IIFEs were the primary mechanism for creating private variable scopes. They remain useful for immediately-executing initialisation code and for wrapping asynchronous operations (as seen in Section 2.22.5 with async IIFEs).
 
@@ -3400,7 +3400,7 @@ The following example implements a calculator that performs arithmetic operation
 </html>
 ```
 
-_Listing 2.128: Basic arithmetic calculator using DOM manipulation and switch statement._
+_Listing 2.124: Basic arithmetic calculator using DOM manipulation and switch statement._
 
 ### 2.29.2 Grid-Based Calculator
 
@@ -3499,7 +3499,7 @@ The following example implements a grid-based calculator with number and operato
 </html>
 ```
 
-_Listing 2.129: Grid-based calculator with dynamic display._
+_Listing 2.125: Grid-based calculator with dynamic display._
 
 ### 2.29.3 Background Colour Changer
 
@@ -3529,7 +3529,7 @@ The following example changes the page background colour every second using `set
 </html>
 ```
 
-_Listing 2.130: Automatic background colour change using setInterval._
+_Listing 2.126: Automatic background colour change using setInterval._
 
 ### 2.29.4 Image Hover Description
 
@@ -3569,7 +3569,7 @@ The following example changes a paragraph's description when the user hovers ove
 </html>
 ```
 
-_Listing 2.131: Dynamic paragraph text on image hover._
+_Listing 2.127: Dynamic paragraph text on image hover._
 
 ### 2.29.5 Dynamic Dropdown Menu
 
@@ -3652,7 +3652,7 @@ The following example creates a navigation bar with a dropdown submenu that togg
 </html>
 ```
 
-_Listing 2.132: Dynamic dropdown menu using classList.toggle._
+_Listing 2.128: Dynamic dropdown menu using classList.toggle._
 
 ### 2.29.6 Modal Popup
 
@@ -3702,7 +3702,7 @@ The following example implements a simple modal dialog that opens and closes on 
 </html>
 ```
 
-_Listing 2.133: Modal popup with open and close functionality._
+_Listing 2.129: Modal popup with open and close functionality._
 
 ### 2.29.7 Background Colour Selector with Radio Buttons
 
@@ -3748,7 +3748,7 @@ The following example changes the page background colour based on which radio bu
 </html>
 ```
 
-_Listing 2.134: Background colour selection using radio buttons and event listeners._
+_Listing 2.130: Background colour selection using radio buttons and event listeners._
 
 ### 2.29.8 Name Reverser
 
@@ -3794,7 +3794,7 @@ The following example accepts a user's first and last name and displays them in 
 </html>
 ```
 
-_Listing 2.135: Name reverser using DOM manipulation._
+_Listing 2.131: Name reverser using DOM manipulation._
 
 ### 2.29.9 Word Highlighter
 
@@ -3840,7 +3840,7 @@ The following example highlights all words longer than 8 characters with a red b
 </html>
 ```
 
-_Listing 2.136: Highlighting long words using string manipulation and innerHTML._
+_Listing 2.132: Highlighting long words using string manipulation and innerHTML._
 
 ---
 
