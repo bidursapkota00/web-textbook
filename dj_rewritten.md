@@ -3774,3 +3774,2076 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 _Listing 3.141: Media settings for file uploads._
 
 ---
+
+### 3.11.4 Exercise: Project File Submission
+
+**Problem statement.** Design a form to upload and submit a student project file into a database. The form fields are: TU Registration Number, Email Address, and Project File. The validation rules are:
+
+- All fields are mandatory.
+- Email address must be in a valid format.
+- The uploaded file must be in PDF, DOC, DOCX, PPT, PPTX, or JPEG format.
+- The file size must be less than 5 MB.
+
+**Model:**
+
+```python
+# models.py
+from django.db import models
+
+
+class ProjectSubmission(models.Model):
+    tu_registration_number = models.CharField(max_length=50, unique=True)
+    email = models.EmailField()
+    project_file = models.FileField(upload_to='projects/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.tu_registration_number} - {self.email}"
+```
+
+_Listing 3.142: ProjectSubmission model._
+
+**Form with validation:**
+
+```python
+# forms.py
+from django import forms
+
+
+class ProjectSubmissionForm(forms.Form):
+    tu_registration_number = forms.CharField(
+        max_length=50,
+        error_messages={'required': 'TU Registration Number is required'}
+    )
+
+    email = forms.EmailField(
+        error_messages={
+            'required': 'Email Address is required',
+            'invalid': 'Please enter a valid email address'
+        }
+    )
+
+    project_file = forms.FileField(
+        error_messages={'required': 'Project File is required'}
+    )
+
+    def clean_project_file(self):
+        """Validate file type and size."""
+        project_file = self.cleaned_data.get('project_file')
+
+        allowed_extensions = ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'jpeg', 'jpg']
+        file_extension = project_file.name.split('.')[-1].lower()
+        if file_extension not in allowed_extensions:
+            raise forms.ValidationError(
+                'File format must be PDF, DOC, DOCX, PPT, PPTX, or JPEG'
+            )
+
+        max_size = 5 * 1024 * 1024    # 5 MB in bytes
+        if project_file.size > max_size:
+            raise forms.ValidationError('File size must be less than 5 MB')
+
+        return project_file
+```
+
+_Listing 3.143: Project submission form with file type and size validation._
+
+**View:**
+
+```python
+# views.py
+from django.shortcuts import render, redirect
+from django.contrib import messages
+from .forms import ProjectSubmissionForm
+from .models import ProjectSubmission
+
+
+def project_upload(request):
+    if request.method == 'POST':
+        form = ProjectSubmissionForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            reg_number = form.cleaned_data['tu_registration_number']
+            if ProjectSubmission.objects.filter(tu_registration_number=reg_number).exists():
+                form.add_error('tu_registration_number',
+                               'This registration number has already submitted')
+                return render(request, 'projectsubmission/project_form.html', {'form': form})
+
+            submission = ProjectSubmission(
+                tu_registration_number=reg_number,
+                email=form.cleaned_data['email'],
+                project_file=form.cleaned_data['project_file'],
+            )
+            submission.save()
+
+            messages.success(request, 'Project submitted successfully!')
+            return redirect('submission_list')
+    else:
+        form = ProjectSubmissionForm()
+
+    return render(request, 'projectsubmission/project_form.html', {'form': form})
+
+
+def submission_list(request):
+    submissions = ProjectSubmission.objects.all()
+    return render(request, 'projectsubmission/submission_list.html', {'submissions': submissions})
+```
+
+_Listing 3.144: Project upload and submission list views._
+
+**Form template:**
+
+```html
+<pre>
+<!-- templates/projectsubmission/project_form.html -->
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Project Submission</title>
+    <style>
+      .errorlist { color: red; }
+      input { padding: 8px; width: 300px; }
+    </style>
+  </head>
+  <body>
+    <h1>Project File Submission</h1>
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Submit Project</button>
+    </form>
+  </body>
+</html>
+</pre>
+```
+
+_Listing 3.145: Project submission form template._
+
+**Submission list template:**
+
+```html
+<pre>
+<!-- templates/projectsubmission/submission_list.html -->
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Submissions List</title>
+    </head>
+    <body>
+        <h1>Project Submissions</h1>
+        <a href="{% url 'project_upload' %}">+ Submit New Project</a>
+        <table border="1" cellpadding="10" style="margin-top: 20px;">
+            <tr>
+                <th>Registration No.</th>
+                <th>Email</th>
+                <th>Project File</th>
+                <th>Uploaded At</th>
+            </tr>
+            {% for submission in submissions %}
+                <tr>
+                    <td>{{ submission.tu_registration_number }}</td>
+                    <td>{{ submission.email }}</td>
+                    <td>
+                        <a href="{{ submission.project_file.url }}" target="_blank">View File</a>
+                    </td>
+                    <td>{{ submission.uploaded_at }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4">No submissions yet.</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </body>
+</html>
+</pre>
+```
+
+_Listing 3.146: Submission list template._
+
+**URL and media configuration:**
+
+```python
+# app-level urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.submission_list, name='submission_list'),
+    path('submit/', views.project_upload, name='project_upload'),
+]
+```
+
+```python
+# project-level urls.py
+from django.contrib import admin
+from django.urls import path, include
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('projectsubmission/', include('projectsubmission.urls')),
+]
+
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+```
+
+_Listing 3.147: URL and media configurations for the project submission app._
+
+### 3.11.5 Exercise: CRUD Operations
+
+**Problem statement.** Implement complete CRUD (Create, Read, Update, Delete) operations in Django for a notes application.
+
+**Step 1: Create the project and app.**
+
+```bash
+django-admin startproject crud .
+python manage.py startapp notes
+```
+
+_Listing 3.148: Creating the CRUD project._
+
+Register the app in `settings.py`:
+
+```python
+# crud/settings.py
+INSTALLED_APPS = [
+    # ... default apps ...
+    'notes',
+]
+```
+
+_Listing 3.149: Registering the notes app._
+
+**Step 2: Define the model.**
+
+```python
+# notes/models.py
+from django.db import models
+
+
+class Note(models.Model):
+    title = models.CharField(max_length=100)
+    description = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        ordering = ['-id']    # Latest first
+```
+
+_Listing 3.150: Note model with default ordering._
+
+The equivalent SQL for this model is:
+
+```sql
+CREATE TABLE notes_note (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL,
+    created_at DATETIME NOT NULL
+);
+```
+
+_Listing 3.151: SQL equivalent of the Note model._
+
+Run migrations:
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+_Listing 3.152: Running migrations for the Note model._
+
+**Step 3: Create the CRUD views.** The four operations are implemented as separate view functions:
+
+```python
+# notes/views.py
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from .models import Note
+
+
+# READ — Display all notes
+def index(request):
+    notes = Note.objects.all()
+    return render(request, 'notes/index.html', {'notes': notes})
+
+
+# CREATE — Add a new note
+def add_note(request):
+    if request.method == 'POST':
+        title = request.POST.get('title', '').strip()
+        description = request.POST.get('description', '').strip()
+
+        errors = []
+        if not title:
+            errors.append('Title field is empty.')
+        if not description:
+            errors.append('Description field is empty.')
+
+        if errors:
+            return render(request, 'notes/add.html', {'errors': errors})
+
+        Note.objects.create(title=title, description=description)
+        messages.success(request, 'Data added successfully!')
+        return redirect('notes:index')
+
+    return render(request, 'notes/add.html')
+
+
+# UPDATE — Edit an existing note
+def edit_note(request, note_id):
+    note = get_object_or_404(Note, id=note_id)
+
+    if request.method == 'POST':
+        title = request.POST.get('title', '').strip()
+        description = request.POST.get('description', '').strip()
+
+        errors = []
+        if not title:
+            errors.append('Title field is empty.')
+        if not description:
+            errors.append('Description field is empty.')
+
+        if errors:
+            return render(request, 'notes/edit.html', {
+                'note': note,
+                'errors': errors
+            })
+
+        note.title = title
+        note.description = description
+        note.save()
+        messages.success(request, 'Data updated successfully!')
+        return redirect('notes:index')
+
+    return render(request, 'notes/edit.html', {'note': note})
+
+
+# DELETE — Remove a note
+def delete_note(request, note_id):
+    note = get_object_or_404(Note, id=note_id)
+    note.delete()
+    messages.success(request, 'Note deleted successfully!')
+    return redirect('notes:index')
+```
+
+_Listing 3.153: Complete CRUD views for the notes app._
+
+**Step 4: Create templates.**
+
+**Index template** (`notes/templates/notes/index.html`):
+
+```html
+<pre>
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Homepage</title>
+        <style>
+            table, th, td { border: 1px solid black; border-collapse: collapse; }
+            th, td { padding: 10px; }
+            .success { color: green; }
+        </style>
+    </head>
+    <body>
+        <h2>Homepage</h2>
+        <p>
+            <a href="{% url 'notes:add' %}">Add New Data</a>
+        </p>
+        {% if messages %}
+            {% for message in messages %}<p class="success">{{ message }}</p>{% endfor %}
+        {% endif %}
+        <table width="80%">
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+            {% for note in notes %}
+                <tr>
+                    <td>{{ note.title }}</td>
+                    <td>{{ note.description }}</td>
+                    <td>
+                        <a href="{% url 'notes:edit' note.id %}">Edit</a>
+                        |
+                        <a href="{% url 'notes:delete' note.id %}"
+                           onclick="return confirm('Are you sure you want to delete this note?');">Delete</a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">No results found.</td>
+                </tr>
+            {% endfor %}
+        </table>
+    </body>
+</html>
+</pre>
+```
+
+_Listing 3.154: Index template displaying all notes with edit and delete actions._
+
+**Add template** (`notes/templates/notes/add.html`):
+
+```html
+<pre>
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Add Note</title>
+        <style>
+            .error { color: red; }
+        </style>
+    </head>
+    <body>
+        <h2>Add Note</h2>
+        <p>
+            <a href="{% url 'notes:index' %}">Home</a>
+        </p>
+        {% if errors %}
+            {% for error in errors %}<p class="error">{{ error }}</p>{% endfor %}
+        {% endif %}
+        <form action="{% url 'notes:add' %}" method="post">
+            {% csrf_token %}
+            <label for="title">Title:</label>
+            <input type="text" name="title" id="title" />
+            <br /><br />
+            <label for="description">Description:</label>
+            <textarea name="description" id="description"></textarea>
+            <br /><br />
+            <input type="submit" value="Submit" />
+        </form>
+    </body>
+</html>
+</pre>
+```
+
+_Listing 3.155: Add note template._
+
+**Edit template** (`notes/templates/notes/edit.html`):
+
+```html
+<pre>
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Edit Note</title>
+        <style>
+            .error { color: red; }
+        </style>
+    </head>
+    <body>
+        <h2>Edit Note</h2>
+        <p>
+            <a href="{% url 'notes:index' %}">Home</a>
+        </p>
+        {% if errors %}
+            {% for error in errors %}<p class="error">{{ error }}</p>{% endfor %}
+        {% endif %}
+        <form method="post">
+            {% csrf_token %}
+            <label>Title:</label>
+            <input type="text" name="title" value="{{ note.title }}" />
+            <br /><br />
+            <label>Description:</label>
+            <textarea name="description">{{ note.description }}</textarea>
+            <br /><br />
+            <input type="submit" value="Update" />
+        </form>
+    </body>
+</html>
+</pre>
+```
+
+_Listing 3.156: Edit note template with pre-populated values._
+
+**Step 5: Configure URLs.**
+
+```python
+# notes/urls.py
+from django.urls import path
+from . import views
+
+app_name = 'notes'
+
+urlpatterns = [
+    path('', views.index, name='index'),
+    path('add/', views.add_note, name='add'),
+    path('edit/<int:note_id>/', views.edit_note, name='edit'),
+    path('delete/<int:note_id>/', views.delete_note, name='delete'),
+]
+```
+
+```python
+# crud/urls.py
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('notes/', include('notes.urls')),
+]
+```
+
+_Listing 3.157: URL configurations for the notes CRUD app._
+
+---
+
+## 3.12 Middleware
+
+### 3.12.1 What Is Middleware?
+
+Middleware is a layer of software that sits between the incoming HTTP request and the outgoing HTTP response, processing each as it flows through the Django application. Middleware components form a chain—each request passes through every middleware in order before reaching the view, and each response passes back through the same chain in reverse order.
+
+Each middleware component can:
+
+- Inspect or modify an incoming request before it reaches the view.
+- Inspect or modify an outgoing response before it is sent to the client.
+- Short-circuit the request processing by returning a response early (without calling the view).
+- Add headers, log information, handle errors, or perform other cross-cutting concerns.
+
+_Table 3.19: Common middleware use cases._
+
+| Use Case               | Description                                         |
+| :--------------------- | :-------------------------------------------------- |
+| **Authentication**     | Verify that the user is logged in                   |
+| **Logging**            | Record all requests for debugging and auditing      |
+| **Security**           | Add security headers (HSTS, X-Frame-Options)        |
+| **CORS**               | Handle cross-origin resource sharing                |
+| **Compression**        | Compress response bodies (e.g., gzip)               |
+| **Caching**            | Cache responses to improve performance              |
+| **Session Management** | Read and write session data                         |
+| **Error Handling**     | Catch exceptions and produce custom error responses |
+
+### 3.12.2 Django's Built-In Middleware
+
+Django ships with several middleware classes enabled by default in `settings.py`. Each serves a specific purpose:
+
+```python
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    # Adds security headers; redirects HTTP to HTTPS
+
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    # Reads the session ID from cookies and loads session data
+
+    'django.middleware.common.CommonMiddleware',
+    # URL normalisation (e.g., appending trailing slashes)
+
+    'django.middleware.csrf.CsrfViewMiddleware',
+    # Validates CSRF tokens on POST requests
+
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    # Attaches request.user by resolving the user from the session
+
+    'django.contrib.messages.middleware.MessageMiddleware',
+    # Enables the messages framework
+
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # Adds X-Frame-Options header to prevent clickjacking
+]
+```
+
+_Listing 3.158: Django's default middleware stack with annotations._
+
+> **Important:** The order of middleware in the `MIDDLEWARE` list matters. Middleware is processed top-to-bottom for requests and bottom-to-top for responses. For example, `SecurityMiddleware` should be near the top to ensure security headers are added to all responses, while `AuthenticationMiddleware` must come after `SessionMiddleware` because it depends on session data.
+
+### 3.12.3 Creating Custom Middleware
+
+Django supports function-based middleware. A function-based middleware is a callable that accepts a `get_response` callable and returns a middleware function:
+
+**Example: Request Timing Middleware.** The following middleware logs the processing time for each request:
+
+Create a `middleware.py` file in the project configuration package:
+
+```python
+# myproject/middleware.py
+import time
+
+
+def request_timing_middleware(get_response):
+    """Log the time taken to process each request."""
+
+    def middleware(request):
+        start_time = time.time()
+
+        response = get_response(request)
+
+        duration = time.time() - start_time
+        print(f"{request.path} took {duration:.2f} seconds. "
+              f"Completed with status {response.status_code}.")
+
+        return response
+
+    return middleware
+```
+
+_Listing 3.159: Custom function-based middleware for request timing._
+
+**Register the middleware** in `settings.py`:
+
+```python
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+
+    # Custom middleware
+    'myproject.middleware.request_timing_middleware',
+
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+]
+```
+
+_Listing 3.160: Registering custom middleware in settings.py._
+
+When a request is processed, the terminal displays output such as:
+
+```text
+/login/ took 0.08 seconds. Completed with status 200.
+/dashboard/ took 0.34 seconds. Completed with status 200.
+```
+
+_Listing 3.161: Terminal output from the request timing middleware._
+
+### 3.12.4 Error Handling Middleware
+
+A more advanced middleware example intercepts exceptions raised by views and returns structured JSON error responses instead of Django's default error pages:
+
+```python
+# myproject/middleware.py
+from django.http import JsonResponse
+
+
+def error_handling_middleware(get_response):
+    """Catch exceptions and return structured JSON error responses."""
+
+    def middleware(request):
+        return get_response(request)
+
+    def process_exception(request, exception):
+        print(f"Error {request.method} on {request.path}")
+
+        if isinstance(exception, PermissionError):
+            return JsonResponse(
+                {"error": "Forbidden", "detail": str(exception)}, status=403)
+
+        if isinstance(exception, FileNotFoundError):
+            return JsonResponse(
+                {"error": "Not Found", "detail": str(exception)}, status=404)
+
+        if isinstance(exception, ValueError):
+            return JsonResponse(
+                {"error": "Bad Request", "detail": str(exception)}, status=400)
+
+        return JsonResponse(
+            {"error": "Internal Server Error",
+             "detail": "An unexpected error occurred."}, status=500)
+
+    middleware.process_exception = process_exception
+    return middleware
+```
+
+_Listing 3.162: Error handling middleware that returns JSON responses for different exception types._
+
+To test this middleware, create views that raise different exceptions:
+
+```python
+# views.py
+from django.http import HttpResponse
+
+def trigger_value_error(request):
+    raise ValueError("Invalid input: age cannot be negative")
+
+def trigger_permission_error(request):
+    raise PermissionError("You do not have access to this resource")
+
+def trigger_generic_error(request):
+    raise RuntimeError("Something went catastrophically wrong")
+
+def safe_view(request):
+    return HttpResponse("Everything is fine")
+```
+
+_Listing 3.163: Test views that raise various exceptions._
+
+```python
+# app-level urls.py
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('value-error/', views.trigger_value_error, name='value_error'),
+    path('permission-error/', views.trigger_permission_error, name='permission_error'),
+    path('generic-error/', views.trigger_generic_error, name='generic_error'),
+    path('safe/', views.safe_view, name='safe'),
+]
+```
+
+_Listing 3.164: URL patterns for testing error handling middleware._
+
+Register the error handling middleware above `SessionMiddleware` so that it can catch exceptions from all subsequent middleware and views:
+
+```python
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'myproject.middleware.error_handling_middleware',    # Error handling
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'myproject.middleware.request_timing_middleware',    # Timing
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+```
+
+_Listing 3.165: Middleware stack with both custom middleware components._
+
+---
+
+## 3.13 Comparison of Backend Frameworks
+
+### 3.13.1 What Is a Web Framework?
+
+A web framework is a software library designed to support the development of web applications. It provides pre-built components for common tasks (routing, database access, authentication), a structure and set of conventions for organising code, tools for handling HTTP requests and responses, database integration, security features, and development utilities (development servers, debugging tools, migration systems).
+
+Using a framework saves development time, enforces best practices, and reduces the likelihood of security vulnerabilities.
+
+### 3.13.2 Types of Web Frameworks
+
+_Table 3.20: Categories of web frameworks._
+
+| Type           | Description                                       | Examples               |
+| :------------- | :------------------------------------------------ | :--------------------- |
+| **Full-Stack** | Comprehensive—includes ORM, templates, admin      | Django, Rails, Laravel |
+| **Micro**      | Minimal core; developers add extensions as needed | Flask, Express.js      |
+| **API-First**  | Optimised for building APIs                       | FastAPI, .NET Web API  |
+
+### 3.13.3 Django (Python)
+
+Django is a full-stack framework following the "batteries included" philosophy. It ships with a built-in admin panel, ORM, authentication system, form handling, template engine, CSRF/XSS protection, URL routing, and middleware support.
+
+Django is best suited for content management systems, e-commerce sites, social networks, and data-driven applications. It powers large-scale platforms such as Instagram and Pinterest.
+
+_Table 3.21: Django — advantages and disadvantages._
+
+| Advantages                                  | Disadvantages                                |
+| :------------------------------------------ | :------------------------------------------- |
+| Complete package with all features built in | Can be excessive for small projects          |
+| Automatic admin interface                   | Steeper learning curve due to many concepts  |
+| Built-in protection against common attacks  | Encourages the "Django way" over flexibility |
+| Excellent official documentation            |                                              |
+| Large, active community                     |                                              |
+
+### 3.13.4 Flask (Python)
+
+Flask is a micro framework with a minimal core and maximum flexibility. It provides Jinja2 templating and the Werkzeug WSGI toolkit but does not include an ORM, form validation, or admin panel—these are added through extensions (e.g., SQLAlchemy, WTForms).
+
+Flask is best suited for small to medium applications, APIs, microservices, prototypes, and learning web development.
+
+_Table 3.22: Flask — advantages and disadvantages._
+
+| Advantages                           | Disadvantages                           |
+| :----------------------------------- | :-------------------------------------- |
+| Simple and easy to learn             | Must add extensions for common features |
+| Full control over component choices  | No standard project structure           |
+| Lightweight footprint                | No built-in admin, forms, or ORM        |
+| Explicit code with no hidden "magic" |                                         |
+
+### 3.13.5 FastAPI (Python)
+
+FastAPI is an API-first micro framework designed for speed, modern Python features, and automatic documentation. It supports native async/await, automatic API documentation (Swagger/OpenAPI), type-hint-based validation, dependency injection, and OAuth2.
+
+FastAPI is best suited for REST APIs, microservices, high-performance applications, and machine learning APIs.
+
+_Table 3.23: FastAPI — advantages and disadvantages._
+
+| Advantages                                   | Disadvantages                              |
+| :------------------------------------------- | :----------------------------------------- |
+| One of the fastest Python frameworks         | Not ideal for traditional web applications |
+| Native async/await and type hints            | Smaller community than Django or Flask     |
+| Automatic Swagger UI documentation           | Async code can be harder to debug          |
+| Automatic request validation from type hints |                                            |
+
+### 3.13.6 ASP.NET Core MVC (C#/.NET)
+
+ASP.NET Core is a full-stack, cross-platform framework built on .NET Core. It features MVC architecture, Entity Framework ORM, Razor templating, dependency injection, strong typing, and the Identity system for authentication.
+
+It is best suited for enterprise applications, Windows environments, large-scale systems, and projects within the Microsoft ecosystem.
+
+_Table 3.24: ASP.NET Core — advantages and disadvantages._
+
+| Advantages                       | Disadvantages                       |
+| :------------------------------- | :---------------------------------- |
+| Very fast (compiled language)    | Steeper learning curve              |
+| Designed for large organisations | More verbose than dynamic languages |
+| Excellent Visual Studio tooling  | Some tools require licences         |
+| Compile-time type safety         |                                     |
+
+### 3.13.7 Ruby on Rails (Ruby)
+
+Ruby on Rails is a full-stack framework following the "convention over configuration" philosophy. It features MVC architecture, Active Record ORM, scaffold generation, database migrations, an asset pipeline, and Action Cable for WebSockets.
+
+It is best suited for startups, rapid prototyping, MVPs, e-commerce platforms, and content-heavy sites.
+
+_Table 3.25: Ruby on Rails — advantages and disadvantages._
+
+| Advantages                              | Disadvantages                       |
+| :-------------------------------------- | :---------------------------------- |
+| Very rapid development                  | Slower than compiled languages      |
+| Strong conventions reduce configuration | Fewer hosting options               |
+| Clean, readable Ruby syntax             | Requires learning the Ruby language |
+| Mature ecosystem (20+ years)            |                                     |
+
+### 3.13.8 Spring Boot (Java)
+
+Spring Boot is a full-stack framework that simplifies enterprise Java development. It provides standalone applications, embedded servers, auto-configuration, the Spring ecosystem (Security, Data JPA), and dependency injection.
+
+It is best suited for enterprise applications, microservices, large-scale systems, and Java ecosystem projects.
+
+_Table 3.26: Spring Boot — advantages and disadvantages._
+
+| Advantages                          | Disadvantages                 |
+| :---------------------------------- | :---------------------------- |
+| Huge Spring ecosystem               | Verbose with boilerplate code |
+| Industry standard for large systems | Many concepts to learn        |
+| JVM performance optimisation        | JVM memory overhead           |
+| Massive community support           |                               |
+
+### 3.13.9 Express.js (JavaScript/Node.js)
+
+Express.js is a minimalist, unopinionated micro framework for Node.js. It provides JavaScript on the server, non-blocking I/O, the npm ecosystem, middleware-based architecture, template engine support, and WebSocket support.
+
+It is best suited for real-time applications, APIs and microservices, single-page applications (with React or Vue), and JavaScript full-stack development.
+
+_Table 3.27: Express.js — advantages and disadvantages._
+
+| Advantages                                         | Disadvantages                              |
+| :------------------------------------------------- | :----------------------------------------- |
+| Same language (JavaScript) on frontend and backend | Async code can become complex              |
+| Millions of npm packages                           | No enforced project structure              |
+| Excellent for real-time and streaming              | Single-threaded; CPU-intensive tasks block |
+| Fast V8 engine with non-blocking I/O               |                                            |
+
+### 3.13.10 Framework Comparison
+
+_Table 3.28: Side-by-side comparison of popular backend frameworks._
+
+| Feature         | Django    | Flask     | FastAPI   | ASP.NET Core   | Rails  | Spring Boot | Express.js |
+| :-------------- | :-------- | :-------- | :-------- | :------------- | :----- | :---------- | :--------- |
+| **Language**    | Python    | Python    | Python    | C#             | Ruby   | Java        | JavaScript |
+| **Type**        | Full      | Micro     | API       | Full           | Full   | Full        | Micro      |
+| **ORM**         | Built-in  | Extension | Extension | EF Core        | AR     | JPA         | Extension  |
+| **Admin**       | Built-in  | No        | No        | No             | No     | No          | No         |
+| **Learning**    | Medium    | Easy      | Easy      | Hard           | Medium | Hard        | Easy       |
+| **Performance** | Good      | Good      | Excellent | Excellent      | Fair   | Excellent   | Good       |
+| **Async**       | Limited   | Limited   | Native    | Native         | No     | Yes         | Native     |
+| **Used By**     | Instagram | Netflix   | Microsoft | Stack Overflow | GitHub | Alibaba     | Netflix    |
+
+### 3.13.11 Choosing the Right Framework
+
+_Table 3.29: Framework recommendations by project type._
+
+| Consideration         | Recommendation                          |
+| :-------------------- | :-------------------------------------- |
+| **Beginner**          | Flask, Express.js                       |
+| **Rapid Development** | Django, Rails                           |
+| **APIs**              | FastAPI, Express.js                     |
+| **Enterprise**        | Spring Boot, ASP.NET Core               |
+| **Full-Stack**        | Django, Rails, ASP.NET Core             |
+| **Microservices**     | FastAPI, Express.js, Spring Boot        |
+| **Real-Time**         | Express.js (Socket.io), Django Channels |
+
+---
+
+## 3.14 Database Types
+
+### 3.14.1 What Is a Database?
+
+A database is an organised collection of structured data stored electronically. Databases enable applications to store data permanently, retrieve data efficiently, update and delete data, maintain data integrity through constraints, and handle concurrent access from multiple users.
+
+### 3.14.2 Relational Databases (SQL)
+
+Relational databases store data in tables consisting of rows and columns. Tables can be related to one another through keys (primary keys and foreign keys). Relational databases use SQL (Structured Query Language) for data manipulation and are ACID compliant (Atomicity, Consistency, Isolation, Durability), ensuring reliable transactions.
+
+Key characteristics:
+
+- Data is stored in structured tables with a predefined schema.
+- Strong data integrity enforced through constraints and relationships.
+- Complex queries involving joins across multiple tables are supported.
+- Transactions guarantee that a series of operations either all succeed or all fail.
+
+_Table 3.30: Popular relational databases._
+
+| Database       | Description                         |
+| :------------- | :---------------------------------- |
+| **PostgreSQL** | Advanced, open-source, feature-rich |
+| **MySQL**      | Popular, fast, widely used          |
+| **SQLite**     | Lightweight, file-based, embedded   |
+| **Oracle**     | Enterprise, commercial              |
+| **SQL Server** | Microsoft, enterprise               |
+
+**Example table structure:**
+
+```text
+┌─────────────────────────────────────────────────────┐
+│                    users TABLE                      │
+├─────┬──────────┬─────────────────────┬──────────────┤
+│ id  │ username │ email               │ created_at   │
+├─────┼──────────┼─────────────────────┼──────────────┤
+│ 1   │ john     │ john@example.com    │ 2026-01-15   │
+│ 2   │ jane     │ jane@example.com    │ 2026-01-16   │
+│ 3   │ bob      │ bob@example.com     │ 2026-01-17   │
+└─────┴──────────┴─────────────────────┴──────────────┘
+```
+
+_Listing 3.166: Visual representation of a relational database table._
+
+### 3.14.3 NoSQL Databases
+
+NoSQL databases store data in flexible formats other than traditional tables. They are designed for scalability and handling unstructured or semi-structured data.
+
+_Table 3.31: Types of NoSQL databases._
+
+| Type              | Description                     | Examples         |
+| :---------------- | :------------------------------ | :--------------- |
+| **Document**      | Stores JSON-like documents      | MongoDB, CouchDB |
+| **Key-Value**     | Simple key-value pairs          | Redis, DynamoDB  |
+| **Column-Family** | Columns grouped into families   | Cassandra, HBase |
+| **Graph**         | Nodes and edges (relationships) | Neo4j, ArangoDB  |
+
+Key characteristics:
+
+- Flexible, schema-less design allows evolving data structures.
+- Horizontal scaling (adding more servers) is straightforward.
+- High performance for specific access patterns.
+- Suited to unstructured or semi-structured data.
+- Often eventually consistent rather than strictly ACID compliant.
+
+**Example document (MongoDB):**
+
+```json
+{
+  "_id": "507f1f77bcf86cd799439011",
+  "username": "john",
+  "email": "john@example.com",
+  "profile": {
+    "bio": "Software developer",
+    "avatar": "avatar.jpg"
+  },
+  "tags": ["developer", "python", "django"]
+}
+```
+
+_Listing 3.167: A MongoDB document illustrating the flexible, nested structure of a document database._
+
+### 3.14.4 Relational versus NoSQL — Comparison
+
+_Table 3.32: Comparison of relational and NoSQL databases._
+
+| Aspect             | Relational (SQL)               | NoSQL                              |
+| :----------------- | :----------------------------- | :--------------------------------- |
+| **Schema**         | Fixed, predefined              | Flexible, dynamic                  |
+| **Scaling**        | Vertical (larger server)       | Horizontal (more servers)          |
+| **Relationships**  | Strong (foreign keys, joins)   | Weak or embedded                   |
+| **Query Language** | SQL                            | Varies (e.g., MongoDB uses JSON)   |
+| **Transactions**   | ACID compliant                 | Often eventually consistent        |
+| **Best For**       | Structured data, relationships | Flexibility, large-scale workloads |
+| **Examples**       | Banking, ERP, CRM              | Social media, IoT, logging         |
+
+**Choose a relational database when:** data has clear relationships, data integrity is critical, complex queries and joins are required, transactions are important, and the schema is well-defined.
+
+**Choose a NoSQL database when:** the schema is evolving or unknown, horizontal scaling is required, handling large volumes of data, data is semi-structured or unstructured, and speed is more important than strict consistency.
+
+### 3.14.5 CRUD — The Four Fundamental Database Operations
+
+CRUD represents the four basic operations for persistent storage:
+
+_Table 3.33: CRUD operations mapped to SQL commands and HTTP methods._
+
+| Operation  | Description          | SQL Command | HTTP Method |
+| :--------- | :------------------- | :---------- | :---------- |
+| **C**reate | Add new data         | INSERT      | POST        |
+| **R**ead   | Retrieve data        | SELECT      | GET         |
+| **U**pdate | Modify existing data | UPDATE      | PUT/PATCH   |
+| **D**elete | Remove data          | DELETE      | DELETE      |
+
+**CRUD with raw SQL:**
+
+```sql
+-- CREATE: Insert a new record
+INSERT INTO users (username, email) VALUES ('john', 'john@example.com');
+
+-- READ: Select records
+SELECT * FROM users;                    -- All users
+SELECT * FROM users WHERE id = 1;       -- Specific user
+SELECT username, email FROM users;      -- Specific columns
+
+-- UPDATE: Modify a record
+UPDATE users SET email = 'newemail@example.com' WHERE id = 1;
+
+-- DELETE: Remove a record
+DELETE FROM users WHERE id = 1;
+```
+
+_Listing 3.168: CRUD operations using raw SQL._
+
+---
+
+## 3.15 Building a Complete CRUD Application
+
+This section presents a comprehensive, optimised CRUD (Create, Read, Update, Delete) application that integrates the concepts covered throughout this chapter: project setup, models, forms with validation, views, template inheritance, static files, the admin interface, and middleware. The application is a notes manager built from scratch.
+
+### 3.15.1 Project Setup
+
+**Installing Python and Django:**
+
+```bash
+# Verify Python installation
+python --version
+
+# Create a project folder and virtual environment
+mkdir crud
+cd crud
+python -m venv venv
+
+# Activate the virtual environment
+# Windows (Command Prompt):
+venv\Scripts\activate
+# macOS/Linux:
+source venv/bin/activate
+
+# Install Django
+pip install django
+django-admin --version
+```
+
+_Listing 3.169: Setting up Python, a virtual environment, and Django._
+
+**Creating the project and app:**
+
+```bash
+django-admin startproject crud .
+python manage.py startapp notes
+```
+
+_Listing 3.170: Creating the CRUD project and the notes app._
+
+**IDE configuration.** For an optimal development experience with Visual Studio Code, the following extensions are recommended:
+
+1. **Python** — Language support for Python.
+2. **Pylance** — Fast, feature-rich language server.
+3. **autopep8** — Automatic PEP 8 formatting.
+4. **Django** — Syntax highlighting for Django templates.
+5. **SQLite Viewer** — Inspect SQLite databases directly in the editor.
+6. **djlint** — Formatting and linting for Django HTML templates.
+
+Install `djlint` and configure it:
+
+```bash
+pip install djlint
+```
+
+_Listing 3.171: Installing djlint for template formatting._
+
+```json
+// .vscode/settings.json
+{
+  "emmet.includeLanguages": {
+    "django-html": "html"
+  },
+  "[html][django-html]": {
+    "editor.defaultFormatter": "monosans.djlint"
+  },
+  "djlint.showInstallError": false,
+  "python.languageServer": "Pylance"
+}
+```
+
+_Listing 3.172: VS Code workspace settings for Django development._
+
+### 3.15.2 Model Definition
+
+Register the app in `settings.py`:
+
+```python
+# crud/settings.py
+INSTALLED_APPS = [
+    # ... default apps ...
+    'notes',
+]
+```
+
+_Listing 3.173: Registering the notes app._
+
+Define the model:
+
+```python
+# notes/models.py
+from django.db import models
+
+
+class Note(models.Model):
+    title = models.CharField(max_length=100)
+    description = models.TextField()
+
+    def __str__(self):
+        return self.title
+```
+
+_Listing 3.174: Note model._
+
+The equivalent SQL for this model is:
+
+```sql
+CREATE TABLE notes_note (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title VARCHAR(100) NOT NULL,
+    description TEXT NOT NULL
+);
+```
+
+_Listing 3.175: SQL equivalent of the Note model._
+
+Run migrations and create sample data:
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+```
+
+_Listing 3.176: Running migrations._
+
+```bash
+python manage.py shell
+```
+
+```python
+from notes.models import Note
+
+Note.objects.create(title="First Note", description="This is my first note with enough characters")
+Note.objects.create(title="Django Tutorial", description="Learning Django CRUD operations with forms and validation")
+Note.objects.create(title="Shopping List", description="Buy groceries: milk, eggs, bread, and vegetables")
+
+Note.objects.all()
+exit()
+```
+
+_Listing 3.177: Creating sample notes via the Django shell._
+
+### 3.15.3 Form with Validation
+
+The form class encapsulates validation logic and provides helper methods for creating and updating model instances:
+
+```python
+# notes/forms.py
+from django import forms
+from .models import Note
+
+
+class NoteForm(forms.Form):
+    title = forms.CharField(
+        max_length=100,
+        widget=forms.TextInput(attrs={'id': 'title'}),
+        error_messages={'required': 'Title is required'}
+    )
+    description = forms.CharField(
+        widget=forms.Textarea(attrs={'id': 'description'}),
+        error_messages={'required': 'Description is required'}
+    )
+
+    def clean_description(self):
+        description = self.cleaned_data.get('description', '')
+        if len(description) < 10:
+            raise forms.ValidationError(
+                'Description must be at least 10 characters long.'
+            )
+        return description
+
+    def create(self, validated_data):
+        return Note.objects.create(**validated_data)
+
+    def update(self, instance, validated_data):
+        instance.title = validated_data.get('title', instance.title)
+        instance.description = validated_data.get('description', instance.description)
+        instance.save()
+        return instance
+```
+
+_Listing 3.178: NoteForm with custom validation and create/update helper methods._
+
+### 3.15.4 CRUD Views
+
+```python
+# notes/views.py
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from .models import Note
+from .forms import NoteForm
+
+
+# READ — Display all notes
+def index(request):
+    notes = Note.objects.all().order_by('-id')
+    return render(request, 'notes/index.html', {'notes': notes})
+
+
+# CREATE — Add a new note
+def add_note(request):
+    if request.method == 'POST':
+        form = NoteForm(request.POST)
+        if form.is_valid():
+            form.create(form.cleaned_data)
+            messages.success(request, 'Data added successfully!')
+            return redirect('notes:index')
+    else:
+        form = NoteForm()
+
+    return render(request, 'notes/add.html', {'form': form})
+
+
+# UPDATE — Edit an existing note
+def edit_note(request, note_id):
+    note = get_object_or_404(Note, id=note_id)
+
+    if request.method == 'POST':
+        form = NoteForm(request.POST)
+        if form.is_valid():
+            form.update(note, form.cleaned_data)
+            messages.success(request, 'Data updated successfully!')
+            return redirect('notes:index')
+    else:
+        form = NoteForm(initial={
+            'title': note.title,
+            'description': note.description
+        })
+
+    return render(request, 'notes/edit.html', {'form': form})
+
+
+# DELETE — Remove a note
+def delete_note(request, note_id):
+    note = get_object_or_404(Note, id=note_id)
+    note.delete()
+    messages.success(request, 'Note deleted successfully!')
+    return redirect('notes:index')
+```
+
+_Listing 3.179: Complete CRUD views using the NoteForm._
+
+### 3.15.5 Static Files
+
+Create a CSS stylesheet for the app:
+
+```css
+/* notes/static/notes/css/style.css */
+table {
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid black;
+  padding: 10px;
+}
+
+.success {
+  color: green;
+}
+
+.error {
+  color: red;
+}
+
+.errorlist {
+  color: red;
+  list-style: none;
+  padding: 0;
+}
+```
+
+_Listing 3.180: Application stylesheet._
+
+Configure static files in `settings.py`:
+
+```python
+STATIC_URL = 'static/'
+
+STATICFILES_DIRS = [
+    BASE_DIR / 'notes' / 'static',
+]
+```
+
+_Listing 3.181: Static file configuration._
+
+### 3.15.6 Templates with Inheritance
+
+**Navigation partial** (`notes/templates/notes/partials/navigation.html`):
+
+```html
+<pre>
+<nav>
+    <p>
+        <a href="{% url 'notes:index' %}">Home</a>
+        |
+        <a href="{% url 'notes:add' %}">Add New Data</a>
+    </p>
+</nav>
+</pre>
+```
+
+_Listing 3.182: Navigation partial template._
+
+**Base template** (`notes/templates/notes/base.html`):
+
+```html
+<pre>
+{% load static %}
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            {% block title %}
+                Notes App
+            {% endblock title %}
+        </title>
+        <link rel="stylesheet" href="{% static 'notes/css/style.css' %}" />
+    </head>
+    <body>
+        {% include 'notes/partials/navigation.html' %}
+        {% if messages %}
+            {% for message in messages %}<p class="{{ message.tags }}">{{ message }}</p>{% endfor %}
+        {% endif %}
+        {% block content %}
+        {% endblock content %}
+    </body>
+</html>
+</pre>
+```
+
+_Listing 3.183: Base template with static CSS, navigation include, messages, and content block._
+
+**Index template** (`notes/templates/notes/index.html`):
+
+```html
+<pre>
+{% extends 'notes/base.html' %}
+{% block title %}
+    Homepage
+{% endblock title %}
+{% block content %}
+    <h2>Homepage</h2>
+    <table width="80%">
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+        {% for note in notes %}
+            <tr>
+                <td>{{ note.title }}</td>
+                <td>{{ note.description }}</td>
+                <td>
+                    <a href="{% url 'notes:edit' note.id %}">Edit</a>
+                    |
+                    <a href="{% url 'notes:delete' note.id %}" onclick="return confirm('Are you sure you want to delete this note?');">Delete</a>
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3">No results found.</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% endblock content %}
+</pre>
+```
+
+_Listing 3.184: Index template listing all notes with edit and delete actions._
+
+**Add template** (`notes/templates/notes/add.html`):
+
+```html
+<pre>
+{% extends 'notes/base.html' %}
+{% block title %}
+    Add Note
+{% endblock title %}
+{% block content %}
+    <h2>Add Note</h2>
+    <form action="{% url 'notes:add' %}" method="post">
+        {% csrf_token %} {{ form.as_p }}
+        <input name="submit" type="submit" value="Submit" />
+    </form>
+{% endblock content %}
+</pre>
+```
+
+_Listing 3.185: Add note template using form rendering._
+
+**Edit template** (`notes/templates/notes/edit.html`):
+
+```html
+<pre>
+{% extends 'notes/base.html' %}
+{% block title %}
+    Edit Note
+{% endblock title %}
+{% block content %}
+    <h2>Edit Note</h2>
+    <form method="post">
+        {% csrf_token %} {{ form.as_p }}
+        <input name="submit" type="submit" value="Update" />
+    </form>
+{% endblock content %}
+</pre>
+```
+
+_Listing 3.186: Edit note template._
+
+### 3.15.7 URL Configuration
+
+```python
+# notes/urls.py
+from django.urls import path
+from . import views
+
+app_name = 'notes'
+
+urlpatterns = [
+    path('', views.index, name='index'),
+    path('add/', views.add_note, name='add'),
+    path('edit/<int:note_id>/', views.edit_note, name='edit'),
+    path('delete/<int:note_id>/', views.delete_note, name='delete'),
+]
+```
+
+```python
+# crud/urls.py
+from django.contrib import admin
+from django.urls import path, include
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('notes/', include('notes.urls')),
+]
+```
+
+_Listing 3.187: URL configurations for the notes app._
+
+Start the development server and navigate to `http://127.0.0.1:8000/notes/`:
+
+```bash
+python manage.py runserver
+```
+
+_Listing 3.188: Starting the development server._
+
+### 3.15.8 Admin Registration
+
+Create a superuser and register the model with the admin site:
+
+```bash
+python manage.py createsuperuser
+```
+
+_Listing 3.189: Creating a superuser._
+
+```python
+# notes/admin.py
+from django.contrib import admin
+from .models import Note
+
+admin.site.register(Note)
+```
+
+_Listing 3.190: Registering the Note model with the admin site._
+
+Navigate to `http://127.0.0.1:8000/admin` to access the admin panel.
+
+### 3.15.9 Adding Middleware
+
+Add a request timing middleware to the project:
+
+```python
+# crud/middleware.py
+import time
+
+
+def request_timing_middleware(get_response):
+    """Log the time taken to process each request."""
+
+    def middleware(request):
+        start_time = time.time()
+        response = get_response(request)
+        duration = time.time() - start_time
+        print(f"{request.path} took {duration:.2f} seconds. "
+              f"Completed with status {response.status_code}.")
+        return response
+
+    return middleware
+```
+
+_Listing 3.191: Request timing middleware._
+
+Register it in `settings.py`:
+
+```python
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+
+    # Custom middleware
+    'crud.middleware.request_timing_middleware',
+
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+]
+```
+
+_Listing 3.192: Registering the timing middleware._
+
+---
+
+## 3.16 Testing
+
+### 3.16.1 Automated Unit Testing
+
+Django includes a test framework built on Python's `unittest` module. Tests are defined as classes that inherit from `django.test.TestCase` and contain methods whose names begin with `test_`.
+
+**Testing a utility function.** Create a simple utility and its corresponding test:
+
+```python
+# notes/utils.py
+def add(a, b):
+    return a + b
+```
+
+_Listing 3.193: A simple utility function._
+
+```python
+# notes/tests.py
+from django.test import TestCase
+from .utils import add
+
+
+class AddFunctionTestCase(TestCase):
+    def test_add(self):
+        self.assertEqual(add(2, 3), 5)
+```
+
+_Listing 3.194: Unit test for the add function._
+
+Run the tests:
+
+```bash
+python manage.py test
+```
+
+```text
+Ran 1 test in 0.001s
+
+OK
+```
+
+_Listing 3.195: Running Django tests and expected output._
+
+### 3.16.2 Testing Views and Content
+
+Django's test client allows testing views without starting a web server. The following tests verify that the homepage renders correctly and that the note creation and validation logic work as expected:
+
+```python
+# notes/tests.py
+from django.test import TestCase
+from django.urls import reverse
+from .utils import add
+
+
+class AddFunctionTestCase(TestCase):
+    def test_add(self):
+        self.assertEqual(add(2, 3), 5)
+
+
+class HomePageTestCase(TestCase):
+    def test_home_page_contains_homepage_text(self):
+        response = self.client.get(reverse('notes:index'))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, 'Homepage')
+
+
+class NotesTestCase(TestCase):
+    def test_notes_can_be_created(self):
+        response = self.client.post(reverse('notes:add'), {
+            'title': 'Django Course1',
+            'description': 'Complete course with urls, templates, models, etc'
+        })
+        # Redirect after successful creation
+        self.assertEqual(response.status_code, 302)
+
+        # Follow redirect and verify the note appears
+        response = self.client.get(response.url)
+        self.assertContains(response, 'Django Course')
+
+    def test_error_occurs_if_description_is_less_than_10_chars_long(self):
+        response = self.client.post(reverse('notes:add'), {
+            'title': 'Django Course',
+            'description': 'dj'
+        })
+        # Form re-rendered with errors (no redirect)
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(
+            response, 'Description must be at least 10 characters long')
+```
+
+_Listing 3.196: View and integration tests for the notes app._
+
+```text
+Ran 4 tests in 0.062s
+
+OK
+```
+
+_Listing 3.197: Output after running all four tests._
+
+### 3.16.3 Continuous Integration with GitHub Actions
+
+GitHub Actions automates the testing process by running tests on every push to the repository. Create a workflow file:
+
+```text
+.github/workflows/django.yml
+```
+
+```yaml
+name: Django Tests
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run tests
+        run: |
+          python manage.py test
+```
+
+_Listing 3.198: GitHub Actions workflow for automated testing._
+
+Generate the `requirements.txt` file before pushing:
+
+```bash
+pip freeze > requirements.txt
+```
+
+_Listing 3.199: Generating requirements.txt._
+
+Once pushed, every commit to the `main` branch triggers the workflow. GitHub creates a virtual machine, installs Python and project dependencies, and runs the test suite. Results are visible under the **Actions** tab of the GitHub repository.
+
+---
+
+## 3.17 Deployment
+
+### 3.17.1 Deploying on Render
+
+Render is a cloud platform that supports automatic deployments from a Git repository. The following steps configure the CRUD application for production deployment.
+
+**Step 1: Update `settings.py` for production.**
+
+```python
+import os
+
+# ...
+
+DEBUG = 'RENDER' not in os.environ
+
+ALLOWED_HOSTS = []
+
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
+```
+
+_Listing 3.200: Production settings for Render deployment._
+
+**Step 2: Set up static file serving with WhiteNoise.** In production, Django's development server is not available to serve static files. WhiteNoise serves static files directly from the application:
+
+```bash
+pip install "whitenoise[brotli]"
+```
+
+_Listing 3.201: Installing WhiteNoise with Brotli compression support._
+
+Update `settings.py`:
+
+```python
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware',
+    # ... remaining middleware ...
+]
+
+# ...
+
+STATIC_URL = '/static/'
+
+if not DEBUG:
+    STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+```
+
+_Listing 3.202: WhiteNoise middleware and static file settings for production._
+
+**Step 3: Create a build script** (`build.sh`):
+
+```sh
+set -o errexit
+
+pip install -r requirements.txt
+
+python manage.py collectstatic --no-input
+
+python manage.py migrate
+```
+
+_Listing 3.203: Build script for Render._
+
+The `set -o errexit` flag causes the script to exit immediately if any command fails. The `--no-input` flag runs `collectstatic` without prompting for confirmation.
+
+**Step 4: Install Gunicorn and Uvicorn.** Gunicorn is a production-grade WSGI/ASGI HTTP server:
+
+```bash
+pip install gunicorn uvicorn
+pip freeze > requirements.txt
+```
+
+_Listing 3.204: Installing Gunicorn and Uvicorn._
+
+Test locally:
+
+```bash
+uvicorn crud.asgi:application
+```
+
+_Listing 3.205: Running the application with Uvicorn locally._
+
+**Step 5: Define the web service** (`render.yaml`):
+
+```yaml
+services:
+  - type: web
+    plan: free
+    name: crud
+    runtime: python
+    buildCommand: "./build.sh"
+    startCommand: "python -m gunicorn crud.asgi:application -k uvicorn.workers.UvicornWorker"
+```
+
+_Listing 3.206: Render blueprint configuration._
+
+**Step 6: Deploy from the Render dashboard.**
+
+1. In the Render Dashboard, navigate to the **Blueprints** page and click **New Blueprint Instance**.
+2. Select the repository containing the blueprint and click **Connect**.
+3. Assign a name to the project and click **Deploy**.
+4. The application will be live at its `.onrender.com` URL as soon as the build completes.
+
+---
+
+## 3.18 UI Testing with Selenium
+
+### 3.18.1 Introduction to Selenium
+
+Selenium is a browser automation framework that enables developers to write tests that interact with a web application through a real browser. Unlike Django's built-in test client (which simulates HTTP requests without rendering), Selenium tests execute JavaScript, render the DOM, and simulate user interactions such as clicking buttons and filling in forms.
+
+### 3.18.2 Writing Selenium Tests
+
+Install Selenium and pytest:
+
+```bash
+pip install selenium pytest
+```
+
+_Listing 3.207: Installing Selenium and pytest._
+
+Create a test file (`uitest.py`) at the project root:
+
+```python
+import time
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+
+def test_notes_can_be_created():
+    # Arrange
+    driver = webdriver.Chrome()
+    driver.get('http://127.0.0.1:8000/notes/add/')
+
+    # Act
+    driver.find_element(By.NAME, 'title').send_keys('Django Course')
+    driver.find_element(By.NAME, 'description').send_keys(
+        'Complete course with urls, templates, models, etc')
+    driver.find_element(By.NAME, 'submit').click()
+    time.sleep(2)
+
+    # Assert
+    title = driver.find_element(By.TAG_NAME, 'td').text
+    assert 'Django Course' in title
+
+    driver.quit()
+
+
+def test_error_occurs_if_description_is_less_than_10_chars_long():
+    # Arrange
+    driver = webdriver.Chrome()
+    driver.get('http://127.0.0.1:8000/notes/add/')
+
+    # Act
+    driver.find_element(By.NAME, 'title').send_keys('Django Course')
+    driver.find_element(By.NAME, 'description').send_keys('dj')
+    driver.find_element(By.NAME, 'submit').click()
+    time.sleep(2)
+
+    # Assert
+    error = driver.find_element(By.TAG_NAME, 'li').text
+    assert 'Description must be at least 10 characters long' in error
+
+    driver.quit()
+```
+
+_Listing 3.208: Selenium UI tests for the notes app._
+
+Run the tests (the development server must be running separately):
+
+```bash
+pytest uitest.py
+```
+
+_Listing 3.209: Running Selenium tests with pytest._
+
+> **Note:** The `time.sleep(2)` calls are a simple but crude approach to waiting for page loads. In production test suites, explicit waits using `WebDriverWait` and expected conditions are preferred, as they are both faster and more reliable.
+
+### 3.18.3 Selenium Test for a Static HTML Page
+
+Selenium can also test simple HTML pages served by any web server. Consider a static login form:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Login</title>
+  </head>
+  <body>
+    <form action="#" onsubmit="handleSubmit(event)">
+      Username: <input type="text" name="username" required /><br /><br />
+      Password: <input type="password" name="password" required /><br /><br />
+      <button type="submit" id="login-button">Submit</button>
+    </form>
+    <script>
+      function handleSubmit(event) {
+        event.preventDefault();
+        document.body.innerHTML += "<h3 id='welcome'>Welcome, testuser</h3>";
+      }
+    </script>
+  </body>
+</html>
+```
+
+_Listing 3.210: A static HTML login form for Selenium testing._
+
+```python
+from selenium import webdriver
+from selenium.webdriver.common.by import By
+
+
+def test_user_can_login():
+    driver = webdriver.Chrome()
+    driver.get('http://127.0.0.1:5500/login.html')
+
+    driver.find_element(By.NAME, 'username').send_keys('testuser')
+    driver.find_element(By.NAME, 'password').send_keys('testpass123')
+    driver.find_element(By.ID, 'login-button').click()
+
+    welcome_message = driver.find_element(By.ID, 'welcome').text
+    assert 'Welcome, testuser' in welcome_message
+
+    driver.quit()
+```
+
+_Listing 3.211: Selenium test for the static login form._
+
+---
+
+## 3.19 Common Web Security Vulnerabilities
+
+### 3.19.1 Cross-Site Scripting (XSS)
+
+Cross-Site Scripting (XSS) is a security vulnerability that allows attackers to inject malicious scripts into web pages viewed by other users. When a victim visits the compromised page, the injected script executes in their browser with the same privileges as legitimate scripts from the trusted website, potentially stealing cookies, session tokens, or other sensitive data.
+
+**Demonstration.** Django's template engine auto-escapes variables by default, which prevents XSS. However, using the `|safe` filter disables this protection:
+
+```html
+<!-- Vulnerable: auto-escaping disabled -->
+<td>{{ note.description|safe }}</td>
+```
+
+_Listing 3.212: Disabling auto-escaping with the safe filter (vulnerable)._
+
+If an attacker submits the following as a note description:
+
+```html
+<script>
+  alert(
+    `You are hacked. Stealing your cookies. Your cookie data is: ${document.cookie}`,
+  );
+</script>
+```
+
+_Listing 3.213: Example XSS payload._
+
+The script will execute in every user's browser when they view the note. Django's default auto-escaping prevents this by converting `<script>` tags into harmless `&lt;script&gt;` entities.
+
+> **Important:** Never use the `|safe` filter or `{% autoescape off %}` on user-supplied content. Django's auto-escaping is a critical defence against XSS attacks.
+
+### 3.19.2 SQL Injection
+
+SQL injection is a code injection technique that exploits applications which construct SQL queries using unsanitised user input. It allows attackers to read, modify, or delete data in the database.
+
+**Demonstration.** The following view constructs a SQL query using string interpolation—a dangerously insecure approach:
+
+```python
+# views.py (VULNERABLE — do not use in production)
+from django.db import connection
+
+def add_note_sql_injection(request):
+    if request.method == 'POST':
+        form = NoteForm(request.POST)
+        if form.is_valid():
+            title = form.cleaned_data['title']
+            desc = form.cleaned_data['description']
+
+            sql = f"""
+            INSERT INTO notes_note (title, description)
+            VALUES ('{title}', '{desc}');
+            """
+
+            with connection.cursor() as cursor:
+                cursor.executescript(sql)
+
+            messages.success(request, 'Data added successfully!')
+            return redirect('notes:index')
+    else:
+        form = NoteForm()
+
+    return render(request, 'notes/add.html', {'form': form})
+```
+
+_Listing 3.214: A view vulnerable to SQL injection (string interpolation in SQL queries)._
+
+An attacker who enters the following as a description can delete all data from the table:
+
+```text
+'); DELETE FROM notes_note; --
+```
+
+This input causes the server to execute:
+
+```sql
+INSERT INTO notes_note (title, description)
+VALUES ('My Test Note', ''); DELETE FROM notes_note; -- ');
+```
+
+_Listing 3.215: SQL injection payload that deletes all records._
+
+An even more destructive payload can drop the entire table:
+
+```text
+'); DROP TABLE notes_note; --
+```
+
+> **Important:** Never construct SQL queries using string formatting or interpolation with user input. Always use Django's ORM (`Note.objects.create(...)`) or parameterised queries (`cursor.execute("INSERT INTO ... VALUES (%s, %s)", [title, desc])`) to prevent SQL injection.
+
+### 3.19.3 Cross-Site Request Forgery (CSRF)
+
+Cross-Site Request Forgery (CSRF) is an attack that forces authenticated users to submit unwanted requests to a web application. It exploits the trust that a website has in the user's browser—specifically, the fact that the browser automatically includes cookies (including session cookies) with every request to a domain.
+
+**Demonstration.** An attacker creates a malicious page that auto-submits a form to the target application:
+
+```html
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Win iPhone</title>
+  </head>
+  <body>
+    <h1>Win iPhone</h1>
+    <form
+      id="evilForm"
+      action="http://127.0.0.1:8000/notes/add/"
+      method="POST"
+      style="display:none"
+    >
+      <input type="text" name="title" value="I was hacked!" />
+      <input
+        type="text"
+        name="description"
+        value="Attacker added this note using CSRF!"
+      />
+    </form>
+    <script>
+      window.onload = function () {
+        document.getElementById("evilForm").submit();
+      };
+    </script>
+  </body>
+</html>
+```
+
+_Listing 3.216: A malicious page that performs a CSRF attack._
+
+When a victim visits this page, the hidden form is automatically submitted to the Django application. Because the browser includes the victim's session cookie, the server processes the request as if it were legitimate.
+
+Django's CSRF middleware (`CsrfViewMiddleware`) blocks this attack by default. The server rejects the request with a `403 Forbidden` error because the form does not include a valid CSRF token.
+
+**What makes the application vulnerable.** If CSRF protection is disabled—either by removing `{% csrf_token %}` from the template or by decorating the view with `@csrf_exempt`—the attack succeeds:
+
+```python
+from django.views.decorators.csrf import csrf_exempt
+
+@csrf_exempt
+def add_note(request):
+    # ... view code ...
+```
+
+_Listing 3.217: Disabling CSRF protection (vulnerable)._
+
+> **Important:** Never disable CSRF protection on views that process state-changing requests (POST, PUT, DELETE). Always include `{% csrf_token %}` in Django forms and allow `CsrfViewMiddleware` to validate tokens.
+
+---
