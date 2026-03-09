@@ -1588,6 +1588,8 @@ The Document Object Model (DOM) is a programming interface for web documents. It
 
 ### 2.18.2 Structure of the DOM
 
+![Structure of the DOM](/images/unit-2/dom1.gif "Structure of the DOM")
+
 The DOM tree is organised according to the following structural concepts:
 
 - **Root node:** The `<html>` element is the root of the DOM tree. It contains all other elements.
@@ -3322,6 +3324,8 @@ Before the introduction of `let`, `const`, and modules in ES6, IIFEs were the pr
 
 ### 2.29.1 Basic Arithmetic Calculator
 
+![Calculator](/images/unit-2/calculator1.webp "Basic Arithmetic Calculator")
+
 The following example implements a calculator that performs arithmetic operations (addition, subtraction, multiplication, division, modulus) based on user input:
 
 ```html
@@ -3399,6 +3403,8 @@ The following example implements a calculator that performs arithmetic operation
 _Listing 2.128: Basic arithmetic calculator using DOM manipulation and switch statement._
 
 ### 2.29.2 Grid-Based Calculator
+
+![Calculator](/images/unit-2/calculator.webp "Grid-Based Calculator")
 
 The following example implements a grid-based calculator with number and operator buttons:
 
@@ -3835,5 +3841,39 @@ The following example highlights all words longer than 8 characters with a red b
 ```
 
 _Listing 2.136: Highlighting long words using string manipulation and innerHTML._
+
+---
+
+## 2.30 Questions
+
+1. What is JavaScript? What are the potential platforms where JavaScript can be used?
+2. Explain the key features of JavaScript.
+3. Differentiate between client-side and server-side scripting. What is the need for client-side scripting?
+4. What are the different ways to include JavaScript in an HTML document? Explain with examples.
+5. What is the `<noscript>` element? Explain with an example.
+6. What is `NaN` in JavaScript? When does it occur? Give examples and explain how to detect it.
+7. Explain the concept, structure, and importance of the Document Object Model (DOM).
+8. Explain different methods available to access DOM elements using ID, class name, tag name, and CSS selectors with suitable examples.
+9. Write JavaScript code to print the smallest and largest numbers among 10 elements of an array.
+10. Write a program that includes a variadic function `sum()` which adds an arbitrary list of parameters. For example, `sum(1, 2)` should return `3`, and `sum(1, 3, 4)` should return `8`.
+11. What is an arrow function? Write JavaScript code to calculate the factorial of a given number using an arrow function.
+12. Write a program that displays continuous time on a web page in the format HH:MM:SS.
+13. What is a dialog box? Explain the different dialog boxes (`alert`, `confirm`, `prompt`) with suitable examples in JavaScript.
+14. What is a JavaScript event? Explain with an example.
+15. What is an event object? Explain its properties and methods with examples.
+16. Illustrate how an event handler responds to a particular event on a web page.
+17. Create a form to input Name, Gender, Hobbies, Appointment Date & Time, Country, Resume, Email, Password, and Confirm Password. Validate all fields using JavaScript: all fields are required; appointment date cannot be in the past; resume must be PDF, Word, or image with size less than 2 MB; email must include `@`; password must be at least 6 characters; password and confirm password must match.
+18. Create a form to input Name, Email, Phone, and Password. Validate using regular expressions: all fields are required; email must be valid; phone must match `9*********` or `01*******`; password must be at least 8 characters with at least one uppercase, one lowercase, one digit, and one symbol.
+19. Create an HTML signup form with fields Name, Email, Password, and Age. Validate using JavaScript: all fields must not be empty; email must be valid; password must be at least 6 characters, start with an alphabet, and end with a digit; age must be between 8 and 60. **Hint**: passwordRegex = `/^[a-zA-Z][a-zA-Z\d]{4,}\d$/`
+20. What are the major differences between sessions and cookies? Compare `sessionStorage` and `localStorage`.
+21. What is an Immediately Invoked Function Expression (IIFE)? Explain with a suitable example.
+22. Design a form in HTML that performs basic arithmetic operations (addition, subtraction, multiplication, division, modulus) and displays the result using JavaScript.
+23. Write JavaScript code to change the background colour of a web page every second.
+24. Create an HTML page containing a division with an image and its description in a paragraph. Write JavaScript functions to change the description on `onmouseover` and `onmouseout` events.
+25. How can you create a dynamic dropdown menu using HTML, CSS, and JavaScript that toggles a submenu when a menu item is clicked?
+26. How can you create a simple modal popup using HTML, CSS, and JavaScript that opens and closes on button clicks?
+27. Write HTML and JavaScript code to design a form with radio buttons for colours (green, red, blue, black). Write JavaScript to change the page background colour when the user selects a radio button.
+28. Write JavaScript that accepts a user's first and last name and prints them in reverse order with a space between them.
+29. Write a JavaScript program that highlights all words over 8 characters long with a red background.
 
 ---
