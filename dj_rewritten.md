@@ -268,6 +268,7 @@ The following Visual Studio Code extensions are recommended for Django developme
 3. **autopep8** — Automatic Python code formatting according to PEP 8 style guidelines.
 4. **Django** — Syntax highlighting for Django template files.
 5. **SQLite Viewer** — Visual browser for SQLite database files (Django's default database).
+6. **djlint** — Formatting and linting for Django HTML templates.
 
 After installing the extensions, configure the Python interpreter to use the project's virtual environment:
 
