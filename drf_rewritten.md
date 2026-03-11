@@ -1618,71 +1618,19 @@ The following steps describe how to test the JWT authentication API using Postma
 
 ---
 
-## 4.12 Questions
-
-1. Define API (Application Programming Interface). Differentiate between Open APIs and Internal APIs. Explain why APIs are important in modern software development with at least four purposes. [2+2+4]
-
-2. What is REST? Explain the six architectural constraints of REST with their benefits. [2+6]
-
-3. What is statelessness in REST architecture? What is the purpose of the `Cache-Control` header in REST APIs? Explain the Client-Server and Cacheability constraints of REST architecture with their benefits and examples. [2+2+4]
-
-4. Explain the Uniform Interface constraint in REST in detail including its definition and importance, Resource Identification using URIs, Manipulation of Resources through Representations, Self-Descriptive Messages, HATEOAS (Hypermedia as the Engine of Application State), and examples for each sub-constraint. [8]
-
-5. List the five main HTTP verbs used in RESTful APIs. Explain the purpose, use cases, and characteristics of GET, POST, PUT, PATCH, and DELETE HTTP methods with examples including which methods are idempotent. [2+6]
-
-6. What is the difference between PUT and PATCH HTTP methods? What status code is returned when a resource is successfully created using POST? Explain any six HTTP status codes with their meanings including at least two from 2xx, two from 4xx, and two from 5xx categories. [2+2+4]
-
-7. What is the principle of "Use Nouns, Not Verbs" in RESTful URL design? Explain the practices for Endpoints and URL design in RESTful APIs with good and bad examples for each. [2+6]
-
-8. Explain the concept of resource modelling in RESTful APIs including how to identify resources, resource relationships (One-to-Many, Many-to-Many) with URL examples, nested vs flat approach with pros and cons, HTTP status codes grouped by categories (2xx, 3xx, 4xx, 5xx), and examples for each type of status code. [8]
-
-9. What is API versioning and why is it needed? List the three common approaches for API versioning. Explain API structure best practices including consistent response format with JSON examples for success and error responses, and pagination implementation. [2+2+4]
-
-10. Define JSON (JavaScript Object Notation). List the syntax rules of JSON. Explain JSON data types with examples and provide a complete JSON example showing simple values, nested objects, arrays, and null values. [2+2+4]
-
-11. Define XML (eXtensible Markup Language) and write any two syntax rules. Explain XML structure components (Declaration, Element, Attribute, Comment, CDATA) with examples and provide a complete XML example showing nested elements, attributes, and arrays representation. [2+6]
-
-12. Compare JSON and XML data exchange formats comprehensively including syntax and structure of each with examples, data types support comparison, array handling in both formats, comments and namespace support, parsing and performance comparison, a comparison table with at least six features, and use cases for JSON and XML. [8]
-
-13. How do you parse JSON data in Python using the `json` module? How do you convert Python dictionary back to JSON string? Write a Python program to parse a JSON string containing book information (id, title, author, year, genres array), access and print each field, modify the data (add rating, append to genres), and convert back to JSON. [2+2+4]
-
-14. How do you parse XML data in Python using `xml.etree.ElementTree`? Write a Python program to parse an XML string containing book information with nested elements, access attributes and element text, extract array-like elements (genres), modify the XML (add new elements), and convert back to XML string. [2+6]
-
-15. Define serialization in the context of Django REST Framework. Define deserialization and explain why it is important. Explain the complete serialization and deserialization flow in Django REST Framework for both incoming requests and outgoing responses with step-by-step process. [2+2+4]
-
-16. What is data validation in web APIs? Explain the importance of data validation and the different levels of validation including client-side validation, request-level validation, field-level validation, object-level validation, and database-level validation with examples for each level. [2+6]
-
-17. Define microservices architecture. Define monolithic architecture. Compare monolithic and microservices architecture including key differences (deployment, scaling, database, technology), when to use each approach, and diagram representation of each. [2+2+4]
-
-18. Explain the key characteristics of microservices architecture in detail including Single Responsibility principle with examples, Independence (Development, Technology, Deployment, Scaling), Decentralised Data Management, Resilience and Fault Isolation, and provide real-world examples for each characteristic. [8]
-
-19. What is loose coupling in microservices and why is it important? Explain how to achieve loose coupling in microservices through API Contracts, avoiding shared databases, asynchronous communication, event-driven architecture, versioned APIs, and benefits of loose coupling. [2+6]
-
-20. What is synchronous communication in microservices with an example? What is asynchronous communication in microservices with an example? Compare synchronous (REST APIs, gRPC) and asynchronous (Message Queues, Event-Driven) communication patterns with their pros and cons. [2+2+4]
-
-21. What is an API Gateway? Explain the role and functions of an API Gateway in microservices including single entry point, request routing, authentication and authorisation, rate limiting, load balancing, caching, SSL termination, and include an architecture diagram description. [2+6]
-
-22. Explain service communication patterns in microservices architecture comprehensively including synchronous communication (REST APIs, gRPC) with pros and cons, asynchronous communication (Message Queues, Event-Driven) with pros and cons, API Gateway purpose, architecture and functions, and when to use each communication pattern. [8]
-
-23. List any four advantages of microservices architecture. List any four disadvantages of microservices architecture. Explain when to use microservices vs monolithic architecture discussing factors like application size, team size, scaling needs, and operational expertise. [2+2+4]
-
-24. What is gRPC and how does it differ from REST APIs? Explain Event-Driven Architecture in microservices including how services publish and subscribe to events, message brokers (RabbitMQ, Redis, Amazon SQS), benefits for loose coupling, eventual consistency challenges, and use cases for event-driven architecture. [2+6]
-
-25. Explain microservices architecture in detail including definition and comparison with monolithic architecture, key characteristics (at least four), advantages (at least five), disadvantages (at least four), service communication patterns, and when to use microservices vs monolithic architecture. [8]
-
 ---
 
-## 4.13 Worked Example: Patient Data Validation API
+## 4.12 Worked Example: Patient Data Validation API
 
 This section presents a complete REST API for creating and validating patient records. The API stores data in a `patients` table with the following fields: name, patient ID, mobile number, gender, address, date of birth, and doctor name.
 
-### 4.13.1 Validation Requirements
+### 4.12.1 Validation Requirements
 
 - Name, mobile number, doctor name, gender, and date of birth are required fields.
 - The mobile number must be exactly 10 digits and must start with 98, 97, or 96.
 - The date of birth must be in `YYYY-MM-DD` format and cannot be in the future.
 
-### 4.13.2 The Patient Model
+### 4.12.2 The Patient Model
 
 ```python
 # models.py
@@ -1720,7 +1668,7 @@ python manage.py migrate
 
 _Listing 4.30: Creating and applying migrations for the Patient model._
 
-### 4.13.3 The Serializer with Validation
+### 4.12.3 The Serializer with Validation
 
 ```python
 # serializers.py
@@ -1807,7 +1755,7 @@ _Listing 4.31: The PatientSerializer with mobile number and date-of-birth valida
 
 The `patient_id` field is marked `required=False` because the `create()` method auto-generates a unique ID (prefixed with `PAT-`) if none is supplied by the client.
 
-### 4.13.4 API Views
+### 4.12.4 API Views
 
 ```python
 # views.py
@@ -1888,7 +1836,7 @@ class PatientDetailAPIView(APIView):
 
 _Listing 4.32: Class-based views for the Patient API._
 
-### 4.13.5 URL Configuration
+### 4.12.5 URL Configuration
 
 ```python
 # patient/urls.py (app-level)
@@ -1926,11 +1874,11 @@ _Table 4.14: Patient API endpoints._
 
 ---
 
-## 4.14 Worked Example: User Data Validation API
+## 4.13 Worked Example: User Data Validation API
 
 This section presents a REST API for storing user data with the following validation rules: the full name must not exceed 40 characters, the email address must be valid and unique, the username must begin with letters followed by numbers, and the password must be longer than eight characters.
 
-### 4.14.1 The User Model
+### 4.13.1 The User Model
 
 ```python
 # models.py
@@ -1957,7 +1905,7 @@ python manage.py migrate
 
 _Listing 4.35: Creating and applying migrations for the User model._
 
-### 4.14.2 The Serializer with Validation
+### 4.13.2 The Serializer with Validation
 
 ```python
 # serializers.py
@@ -2050,7 +1998,7 @@ _Listing 4.36: The UserSerializer with username pattern validation and uniquenes
 
 The `validate_username` method uses the regular expression `^[a-zA-Z]+\d+$` to ensure the username starts with one or more alphabetic characters and ends with one or more digits. In addition, it checks the database for existing usernames to enforce uniqueness at the serializer level.
 
-### 4.14.3 API Views
+### 4.13.3 API Views
 
 ```python
 # views.py
@@ -2131,7 +2079,7 @@ class UserDetailAPIView(APIView):
 
 _Listing 4.37: Class-based views for the User API._
 
-### 4.14.4 URL Configuration
+### 4.13.4 URL Configuration
 
 ```python
 # user/urls.py (app-level)
@@ -2169,11 +2117,11 @@ _Table 4.15: User API endpoints._
 
 ---
 
-## 4.15 Worked Example: File Upload Validation API
+## 4.14 Worked Example: File Upload Validation API
 
 This section presents a REST API for uploading files with validation rules that restrict the file extension to image formats (jpg, jpeg, png, gif) and enforce a maximum file size of 2 MB.
 
-### 4.15.1 The UploadedFile Model
+### 4.14.1 The UploadedFile Model
 
 ```python
 # models.py
@@ -2190,7 +2138,7 @@ class UploadedFile(models.Model):
 
 _Listing 4.39: The UploadedFile model._
 
-### 4.15.2 The Serializer with File Validation
+### 4.14.2 The Serializer with File Validation
 
 ```python
 # serializers.py
@@ -2231,7 +2179,7 @@ class FileUploadSerializer(serializers.Serializer):
 
 _Listing 4.40: The FileUploadSerializer with extension and size validation._
 
-### 4.15.3 API Views
+### 4.14.3 API Views
 
 ```python
 # views.py
@@ -2301,7 +2249,7 @@ _Listing 4.41: Class-based views for the file upload API._
 
 Note the `delete` method in `FileDetailAPIView`: it first removes the physical file from storage using `file_obj.file.delete()` before deleting the database record. This prevents orphaned files from accumulating in the media directory.
 
-### 4.15.4 URL and Media Configuration
+### 4.14.4 URL and Media Configuration
 
 ```python
 # fileupload/urls.py (app-level)
@@ -2353,11 +2301,11 @@ _Table 4.16: File upload API endpoints._
 
 ---
 
-## 4.16 Worked Example: Project Submission API
+## 4.15 Worked Example: Project Submission API
 
 This section presents a REST API for accepting project submissions from students. Each submission includes a TU Registration Number, an email address, and an uploaded project file. The validation rules are: all three fields are mandatory, the email address must be in proper email format, the upload file must be in PDF, DOC, DOCX, PPT, PPTX, or JPEG format, and the file size must be less than 5 MB.
 
-### 4.16.1 The ProjectSubmission Model
+### 4.15.1 The ProjectSubmission Model
 
 ```python
 # models.py
@@ -2376,7 +2324,7 @@ class ProjectSubmission(models.Model):
 
 _Listing 4.44: The ProjectSubmission model._
 
-### 4.16.2 The Serializer with Validation
+### 4.15.2 The Serializer with Validation
 
 ```python
 # serializers.py
@@ -2435,7 +2383,7 @@ class ProjectSubmissionSerializer(serializers.Serializer):
 
 _Listing 4.45: The ProjectSubmissionSerializer with file type and size validation._
 
-### 4.16.3 API Views
+### 4.15.3 API Views
 
 ```python
 # views.py
@@ -2503,7 +2451,7 @@ class ProjectSubmissionDetailAPIView(APIView):
 
 _Listing 4.46: Class-based views for the project submission API._
 
-### 4.16.4 URL Configuration
+### 4.15.4 URL Configuration
 
 ```python
 # projectsubmission/urls.py (app-level)
@@ -2545,11 +2493,11 @@ _Table 4.17: Project submission API endpoints._
 
 ---
 
-## 4.17 Lab Exercise: Notes CRUD API
+## 4.16 Lab Exercise: Notes CRUD API
 
 This lab exercise guides the construction of a complete CRUD (Create, Read, Update, Delete) API for a simple notes application using Django REST Framework. Unlike the previous worked examples, the Note model has no file uploads or complex validation rules—it demonstrates the minimal structure required for a fully functional REST API.
 
-### 4.17.1 The Note Model
+### 4.16.1 The Note Model
 
 ```python
 # models.py
@@ -2577,7 +2525,7 @@ python manage.py migrate
 
 _Listing 4.49: Creating and applying migrations for the Note model._
 
-### 4.17.2 The NoteSerializer
+### 4.16.2 The NoteSerializer
 
 ```python
 # serializers.py
@@ -2618,7 +2566,7 @@ _Listing 4.50: The NoteSerializer with basic required-field validation._
 
 The `update()` method uses `validated_data.get('field', instance.field)` to fall back to the existing value if a field is not provided, supporting partial updates.
 
-### 4.17.3 API Views
+### 4.16.3 API Views
 
 ```python
 # views.py
@@ -2699,7 +2647,7 @@ class NoteDetailAPIView(APIView):
 
 _Listing 4.51: Class-based views for the Notes CRUD API._
 
-### 4.17.4 URL Configuration
+### 4.16.4 URL Configuration
 
 ```python
 # notes/urls.py (app-level)
@@ -2736,3 +2684,57 @@ _Table 4.18: Notes API endpoints._
 | `GET`    | `/api/notes/<id>/`    | Retrieve a single note |
 | `PUT`    | `/api/notes/<id>/`    | Update a note         |
 | `DELETE` | `/api/notes/<id>/`    | Delete a note         |
+
+---
+
+## 4.17 Questions
+
+1. Define API (Application Programming Interface). Differentiate between Open APIs and Internal APIs. Explain why APIs are important in modern software development with at least four purposes. [2+2+4]
+
+2. What is REST? Explain the six architectural constraints of REST with their benefits. [2+6]
+
+3. What is statelessness in REST architecture? What is the purpose of the `Cache-Control` header in REST APIs? Explain the Client-Server and Cacheability constraints of REST architecture with their benefits and examples. [2+2+4]
+
+4. Explain the Uniform Interface constraint in REST in detail including its definition and importance, Resource Identification using URIs, Manipulation of Resources through Representations, Self-Descriptive Messages, HATEOAS (Hypermedia as the Engine of Application State), and examples for each sub-constraint. [8]
+
+5. List the five main HTTP verbs used in RESTful APIs. Explain the purpose, use cases, and characteristics of GET, POST, PUT, PATCH, and DELETE HTTP methods with examples including which methods are idempotent. [2+6]
+
+6. What is the difference between PUT and PATCH HTTP methods? What status code is returned when a resource is successfully created using POST? Explain any six HTTP status codes with their meanings including at least two from 2xx, two from 4xx, and two from 5xx categories. [2+2+4]
+
+7. What is the principle of "Use Nouns, Not Verbs" in RESTful URL design? Explain the practices for Endpoints and URL design in RESTful APIs with good and bad examples for each. [2+6]
+
+8. Explain the concept of resource modelling in RESTful APIs including how to identify resources, resource relationships (One-to-Many, Many-to-Many) with URL examples, nested vs flat approach with pros and cons, HTTP status codes grouped by categories (2xx, 3xx, 4xx, 5xx), and examples for each type of status code. [8]
+
+9. What is API versioning and why is it needed? List the three common approaches for API versioning. Explain API structure best practices including consistent response format with JSON examples for success and error responses, and pagination implementation. [2+2+4]
+
+10. Define JSON (JavaScript Object Notation). List the syntax rules of JSON. Explain JSON data types with examples and provide a complete JSON example showing simple values, nested objects, arrays, and null values. [2+2+4]
+
+11. Define XML (eXtensible Markup Language) and write any two syntax rules. Explain XML structure components (Declaration, Element, Attribute, Comment, CDATA) with examples and provide a complete XML example showing nested elements, attributes, and arrays representation. [2+6]
+
+12. Compare JSON and XML data exchange formats comprehensively including syntax and structure of each with examples, data types support comparison, array handling in both formats, comments and namespace support, parsing and performance comparison, a comparison table with at least six features, and use cases for JSON and XML. [8]
+
+13. How do you parse JSON data in Python using the `json` module? How do you convert Python dictionary back to JSON string? Write a Python program to parse a JSON string containing book information (id, title, author, year, genres array), access and print each field, modify the data (add rating, append to genres), and convert back to JSON. [2+2+4]
+
+14. How do you parse XML data in Python using `xml.etree.ElementTree`? Write a Python program to parse an XML string containing book information with nested elements, access attributes and element text, extract array-like elements (genres), modify the XML (add new elements), and convert back to XML string. [2+6]
+
+15. Define serialization in the context of Django REST Framework. Define deserialization and explain why it is important. Explain the complete serialization and deserialization flow in Django REST Framework for both incoming requests and outgoing responses with step-by-step process. [2+2+4]
+
+16. What is data validation in web APIs? Explain the importance of data validation and the different levels of validation including client-side validation, request-level validation, field-level validation, object-level validation, and database-level validation with examples for each level. [2+6]
+
+17. Define microservices architecture. Define monolithic architecture. Compare monolithic and microservices architecture including key differences (deployment, scaling, database, technology), when to use each approach, and diagram representation of each. [2+2+4]
+
+18. Explain the key characteristics of microservices architecture in detail including Single Responsibility principle with examples, Independence (Development, Technology, Deployment, Scaling), Decentralised Data Management, Resilience and Fault Isolation, and provide real-world examples for each characteristic. [8]
+
+19. What is loose coupling in microservices and why is it important? Explain how to achieve loose coupling in microservices through API Contracts, avoiding shared databases, asynchronous communication, event-driven architecture, versioned APIs, and benefits of loose coupling. [2+6]
+
+20. What is synchronous communication in microservices with an example? What is asynchronous communication in microservices with an example? Compare synchronous (REST APIs, gRPC) and asynchronous (Message Queues, Event-Driven) communication patterns with their pros and cons. [2+2+4]
+
+21. What is an API Gateway? Explain the role and functions of an API Gateway in microservices including single entry point, request routing, authentication and authorisation, rate limiting, load balancing, caching, SSL termination, and include an architecture diagram description. [2+6]
+
+22. Explain service communication patterns in microservices architecture comprehensively including synchronous communication (REST APIs, gRPC) with pros and cons, asynchronous communication (Message Queues, Event-Driven) with pros and cons, API Gateway purpose, architecture and functions, and when to use each communication pattern. [8]
+
+23. List any four advantages of microservices architecture. List any four disadvantages of microservices architecture. Explain when to use microservices vs monolithic architecture discussing factors like application size, team size, scaling needs, and operational expertise. [2+2+4]
+
+24. What is gRPC and how does it differ from REST APIs? Explain Event-Driven Architecture in microservices including how services publish and subscribe to events, message brokers (RabbitMQ, Redis, Amazon SQS), benefits for loose coupling, eventual consistency challenges, and use cases for event-driven architecture. [2+6]
+
+25. Explain microservices architecture in detail including definition and comparison with monolithic architecture, key characteristics (at least four), advantages (at least five), disadvantages (at least four), service communication patterns, and when to use microservices vs monolithic architecture. [8]
