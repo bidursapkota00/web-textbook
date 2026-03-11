@@ -1238,7 +1238,7 @@ CSS can be applied to an HTML document in three ways:
 </body>
 ```
 
-_Listing 1.13: Internal CSS (green text) is overridden by inline CSS (blue text) on the second heading._
+_Listing 1.20: Internal CSS (green text) is overridden by inline CSS (blue text) on the second heading._
 
 ### 1.4.2 Selectors
 
@@ -1275,7 +1275,7 @@ input[type="text"] {
 }
 ```
 
-_Listing 1.14: Selector examples. The ID selector overrides the class selector, which in turn overrides the element selector._
+_Listing 1.21: Selector examples. The ID selector overrides the class selector, which in turn overrides the element selector._
 
 ### 1.4.3 Colours
 
@@ -1331,7 +1331,7 @@ _Figure 1.12: The CSS box model showing content, padding, border, and margin lay
 }
 ```
 
-_Listing 1.15: Comparison of `content-box` and `border-box` sizing. With `border-box`, the declared width is the final rendered width._
+_Listing 1.22: Comparison of `content-box` and `border-box` sizing. With `border-box`, the declared width is the final rendered width._
 
 ### 1.4.5 Display and Element Types
 
@@ -1378,7 +1378,7 @@ p {
 }
 ```
 
-_Listing 1.16: Loading and applying a Google Font with fallback families._
+_Listing 1.23: Loading and applying a Google Font with fallback families._
 
 ### 1.4.7 Borders and Border Radius
 
@@ -1424,7 +1424,7 @@ div {
 }
 ```
 
-_Listing 1.17: Dual box-shadow — an inset shadow for inner depth and an outer shadow for elevation._
+_Listing 1.24: Dual box-shadow — an inset shadow for inner depth and an outer shadow for elevation._
 
 ### 1.4.10 Combinators
 
@@ -1449,7 +1449,7 @@ h2 ~ p {
 } /* All paragraphs after h2 */
 ```
 
-_Listing 1.18: Adjacent sibling (`+`) versus general sibling (`~`) combinators._
+_Listing 1.25: Adjacent sibling (`+`) versus general sibling (`~`) combinators._
 
 ### 1.4.11 Attribute Selectors
 
@@ -1478,7 +1478,7 @@ input[type="submit"] {
 }
 ```
 
-_Listing 1.19: Attribute selectors styling form inputs differently by type._
+_Listing 1.26: Attribute selectors styling form inputs differently by type._
 
 ### 1.4.12 Pseudo-Classes
 
@@ -1529,7 +1529,7 @@ h1:hover::after {
 }
 ```
 
-_Listing 1.20: Using `::before` and `::after` to add decorative quotation marks, and combining a pseudo-element with a pseudo-class to create an animated underline on hover._
+_Listing 1.27: Using `::before` and `::after` to add decorative quotation marks, and combining a pseudo-element with a pseudo-class to create an animated underline on hover._
 
 ### 1.4.14 Transitions
 
@@ -1557,7 +1557,7 @@ div:hover {
 }
 ```
 
-_Listing 1.21: A transition that smoothly animates width and height changes on hover._
+_Listing 1.28: A transition that smoothly animates width and height changes on hover._
 
 ### 1.4.15 Positioning
 
@@ -1596,7 +1596,7 @@ An element is "positioned" if its `position` value is anything other than `stati
 }
 ```
 
-_Listing 1.22: Positioning examples. The container establishes a positioning context for its absolutely positioned child. The fixed element stays in place during scrolling. The sticky element sticks to the top when the user scrolls past it._
+_Listing 1.29: Positioning examples. The container establishes a positioning context for its absolutely positioned child. The fixed element stays in place during scrolling. The sticky element sticks to the top when the user scrolls past it._
 
 ### 1.4.16 Centering Techniques
 
@@ -1645,7 +1645,7 @@ body {
 }
 ```
 
-_Listing 1.23: Flexbox layout centring card containers with wrapping and gap spacing._
+_Listing 1.30: Flexbox layout centring card containers with wrapping and gap spacing._
 
 ### 1.4.18 CSS Grid
 
@@ -1705,7 +1705,7 @@ footer {
 }
 ```
 
-_Listing 1.24: Grid layout with named areas defining a sidebar, header, body, and footer._
+_Listing 1.31: Grid layout with named areas defining a sidebar, header, body, and footer._
 
 **The `fr` unit** represents one fraction of the available space. `repeat(3, 1fr)` creates three equal columns. `repeat(auto-fit, minmax(300px, 1fr))` creates a responsive grid that automatically adjusts the number of columns, with each column at least 300px wide.
 
@@ -1751,7 +1751,7 @@ _Table 1.18: Common breakpoints._
 }
 ```
 
-_Listing 1.25: Desktop-first media queries. Smaller screens inherit desktop styles and override specific properties._
+_Listing 1.32: Desktop-first media queries. Smaller screens inherit desktop styles and override specific properties._
 
 The `@media print { ... }` query applies styles when the page is printed, commonly used to hide navigation, advertisements, and other screen-only elements.
 
@@ -1775,7 +1775,7 @@ body {
 }
 ```
 
-_Listing 1.26: CSS custom properties defined on `:root` and consumed via `var()`. Changing a variable value updates all properties that reference it._
+_Listing 1.33: CSS custom properties defined on `:root` and consumed via `var()`. Changing a variable value updates all properties that reference it._
 
 Variables can be redefined inside media queries, enabling themes or responsive adjustments from a single source of truth.
 
@@ -1802,7 +1802,7 @@ The JavaScript bundle (required for interactive components such as modals and dr
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 ```
 
-_Listing 1.27: Including Bootstrap via CDN._
+_Listing 1.34: Including Bootstrap via CDN._
 
 ### 1.5.2 Responsive Breakpoints
 
@@ -1841,7 +1841,7 @@ Bootstrap uses a 12-column grid system (not to be confused with CSS Grid). A `ro
 </div>
 ```
 
-_Listing 1.28: Bootstrap grid examples. `col-12 col-md-4` means the element takes full width on small screens and 4/12 on medium and larger screens._
+_Listing 1.35: Bootstrap grid examples. `col-12 col-md-4` means the element takes full width on small screens and 4/12 on medium and larger screens._
 
 Using `col` without a number distributes space equally among columns.
 
@@ -1997,7 +1997,7 @@ Create `index.html` with the basic HTML5 structure, linking Google Fonts (Playfa
 </html>
 ```
 
-_Listing 1.29: Initial HTML setup with Google Fonts, Font Awesome, and global stylesheet._
+_Listing 1.36: Initial HTML setup with Google Fonts, Font Awesome, and global stylesheet._
 
 `globals.css` resets default browser styles and establishes baseline typography:
 
@@ -2028,7 +2028,7 @@ li {
 }
 ```
 
-_Listing 1.30: Global CSS reset removing default margins, list styles, and heading formatting._
+_Listing 1.37: Global CSS reset removing default margins, list styles, and heading formatting._
 
 ### Step 2: Hero Section
 
@@ -2090,7 +2090,7 @@ The hero section uses a full-viewport background image, Flexbox for centring, an
 }
 ```
 
-_Listing 1.31: Hero section HTML and CSS. Flexbox vertically and horizontally positions the content over a background image._
+_Listing 1.38: Hero section HTML and CSS. Flexbox vertically and horizontally positions the content over a background image._
 
 ### Step 3: Reusable Section Styles
 
@@ -2126,7 +2126,7 @@ A `common.css` stylesheet defines shared classes for section titles and subtitle
 }
 ```
 
-_Listing 1.32: Reusable section heading styles applied across about, skills, and contact sections._
+_Listing 1.39: Reusable section heading styles applied across about, skills, and contact sections._
 
 ### Step 4: About Section
 
@@ -2253,7 +2253,7 @@ The about section uses a card-based layout with colour-differentiated service bo
 }
 ```
 
-_Listing 1.33: Service cards with colour variations achieved through pseudo-class selectors._
+_Listing 1.40: Service cards with colour variations achieved through pseudo-class selectors._
 
 ### Step 5: Work Statistics Section
 
@@ -2322,7 +2322,7 @@ The work statistics section uses a parallax background image with a semi-transpa
 }
 ```
 
-_Listing 1.34: Parallax background with `::after` overlay and `:nth-child` alternating styles for statistics._
+_Listing 1.41: Parallax background with `::after` overlay and `:nth-child` alternating styles for statistics._
 
 ### Step 6: Skills Section
 
@@ -2468,7 +2468,7 @@ The skills section displays progress bars using `position: relative` on the bar 
 }
 ```
 
-_Listing 1.35: Skill progress bar with pseudo-element indicator and absolutely positioned label._
+_Listing 1.42: Skill progress bar with pseudo-element indicator and absolutely positioned label._
 
 ### Step 7: Contact Form
 
@@ -2543,7 +2543,7 @@ The contact form uses styled inputs with no default border outline and a coloure
 }
 ```
 
-_Listing 1.36: Contact form styling with consistent input appearance and a styled submit button._
+_Listing 1.43: Contact form styling with consistent input appearance and a styled submit button._
 
 ### Step 8: Sidebar Navigation
 
@@ -2685,7 +2685,7 @@ The sidebar features a fixed-position panel with a hamburger toggle, profile ima
 }
 ```
 
-_Listing 1.37: Sidebar with slide-in transition and animated underline on navigation links._
+_Listing 1.44: Sidebar with slide-in transition and animated underline on navigation links._
 
 The hamburger toggle uses a small JavaScript snippet to toggle a CSS class:
 
@@ -2698,7 +2698,7 @@ The hamburger toggle uses a small JavaScript snippet to toggle a CSS class:
 </script>
 ```
 
-_Listing 1.38: JavaScript sidebar toggle using `classList.toggle()`._
+_Listing 1.45: JavaScript sidebar toggle using `classList.toggle()`._
 
 ### Step 9: Responsive Design
 
@@ -2741,4 +2741,4 @@ Media queries at `min-width: 768px` adapt the layout for tablet and desktop scre
 }
 ```
 
-_Listing 1.39: Mobile-first responsive enhancements. The about section switches to Flexbox, skills to a two-column Grid, and the sidebar becomes permanently visible on larger screens._
+_Listing 1.46: Mobile-first responsive enhancements. The about section switches to Flexbox, skills to a two-column Grid, and the sidebar becomes permanently visible on larger screens._
