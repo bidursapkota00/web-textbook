@@ -3992,308 +3992,6 @@ if settings.DEBUG:
 
 _Listing 3.147: URL and media configurations for the project submission app._
 
-### 3.11.5 Exercise: CRUD Operations
-
-**Problem statement.** Implement complete CRUD (Create, Read, Update, Delete) operations in Django for a notes application.
-
-**Step 1: Create the project and app.**
-
-```bash
-django-admin startproject crud .
-python manage.py startapp notes
-```
-
-_Listing 3.148: Creating the CRUD project._
-
-Register the app in `settings.py`:
-
-```python
-# crud/settings.py
-INSTALLED_APPS = [
-    # ... default apps ...
-    'notes',
-]
-```
-
-_Listing 3.149: Registering the notes app._
-
-**Step 2: Define the model.**
-
-```python
-# notes/models.py
-from django.db import models
-
-
-class Note(models.Model):
-    title = models.CharField(max_length=100)
-    description = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    def __str__(self):
-        return self.title
-
-    class Meta:
-        ordering = ['-id']    # Latest first
-```
-
-_Listing 3.150: Note model with default ordering._
-
-The equivalent SQL for this model is:
-
-```sql
-CREATE TABLE notes_note (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    title VARCHAR(100) NOT NULL,
-    description TEXT NOT NULL,
-    created_at DATETIME NOT NULL
-);
-```
-
-_Listing 3.151: SQL equivalent of the Note model._
-
-Run migrations:
-
-```bash
-python manage.py makemigrations
-python manage.py migrate
-```
-
-_Listing 3.152: Running migrations for the Note model._
-
-**Step 3: Create the CRUD views.** The four operations are implemented as separate view functions:
-
-```python
-# notes/views.py
-from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib import messages
-from .models import Note
-
-
-# READ — Display all notes
-def index(request):
-    notes = Note.objects.all()
-    return render(request, 'notes/index.html', {'notes': notes})
-
-
-# CREATE — Add a new note
-def add_note(request):
-    if request.method == 'POST':
-        title = request.POST.get('title', '').strip()
-        description = request.POST.get('description', '').strip()
-
-        errors = []
-        if not title:
-            errors.append('Title field is empty.')
-        if not description:
-            errors.append('Description field is empty.')
-
-        if errors:
-            return render(request, 'notes/add.html', {'errors': errors})
-
-        Note.objects.create(title=title, description=description)
-        messages.success(request, 'Data added successfully!')
-        return redirect('notes:index')
-
-    return render(request, 'notes/add.html')
-
-
-# UPDATE — Edit an existing note
-def edit_note(request, note_id):
-    note = get_object_or_404(Note, id=note_id)
-
-    if request.method == 'POST':
-        title = request.POST.get('title', '').strip()
-        description = request.POST.get('description', '').strip()
-
-        errors = []
-        if not title:
-            errors.append('Title field is empty.')
-        if not description:
-            errors.append('Description field is empty.')
-
-        if errors:
-            return render(request, 'notes/edit.html', {
-                'note': note,
-                'errors': errors
-            })
-
-        note.title = title
-        note.description = description
-        note.save()
-        messages.success(request, 'Data updated successfully!')
-        return redirect('notes:index')
-
-    return render(request, 'notes/edit.html', {'note': note})
-
-
-# DELETE — Remove a note
-def delete_note(request, note_id):
-    note = get_object_or_404(Note, id=note_id)
-    note.delete()
-    messages.success(request, 'Note deleted successfully!')
-    return redirect('notes:index')
-```
-
-_Listing 3.153: Complete CRUD views for the notes app._
-
-**Step 4: Create templates.**
-
-**Index template** (`notes/templates/notes/index.html`):
-
-```html
-<pre>
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Homepage</title>
-        <style>
-            table, th, td { border: 1px solid black; border-collapse: collapse; }
-            th, td { padding: 10px; }
-            .success { color: green; }
-        </style>
-    </head>
-    <body>
-        <h2>Homepage</h2>
-        <p>
-            <a href="{% url 'notes:add' %}">Add New Data</a>
-        </p>
-        {% if messages %}
-            {% for message in messages %}<p class="success">{{ message }}</p>{% endfor %}
-        {% endif %}
-        <table width="80%">
-            <tr>
-                <th>Title</th>
-                <th>Description</th>
-                <th>Action</th>
-            </tr>
-            {% for note in notes %}
-                <tr>
-                    <td>{{ note.title }}</td>
-                    <td>{{ note.description }}</td>
-                    <td>
-                        <a href="{% url 'notes:edit' note.id %}">Edit</a>
-                        |
-                        <a href="{% url 'notes:delete' note.id %}"
-                           onclick="return confirm('Are you sure you want to delete this note?');">Delete</a>
-                    </td>
-                </tr>
-            {% empty %}
-                <tr>
-                    <td colspan="3">No results found.</td>
-                </tr>
-            {% endfor %}
-        </table>
-    </body>
-</html>
-</pre>
-```
-
-_Listing 3.154: Index template displaying all notes with edit and delete actions._
-
-**Add template** (`notes/templates/notes/add.html`):
-
-```html
-<pre>
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Add Note</title>
-        <style>
-            .error { color: red; }
-        </style>
-    </head>
-    <body>
-        <h2>Add Note</h2>
-        <p>
-            <a href="{% url 'notes:index' %}">Home</a>
-        </p>
-        {% if errors %}
-            {% for error in errors %}<p class="error">{{ error }}</p>{% endfor %}
-        {% endif %}
-        <form action="{% url 'notes:add' %}" method="post">
-            {% csrf_token %}
-            <label for="title">Title:</label>
-            <input type="text" name="title" id="title" />
-            <br /><br />
-            <label for="description">Description:</label>
-            <textarea name="description" id="description"></textarea>
-            <br /><br />
-            <input type="submit" value="Submit" />
-        </form>
-    </body>
-</html>
-</pre>
-```
-
-_Listing 3.155: Add note template._
-
-**Edit template** (`notes/templates/notes/edit.html`):
-
-```html
-<pre>
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Edit Note</title>
-        <style>
-            .error { color: red; }
-        </style>
-    </head>
-    <body>
-        <h2>Edit Note</h2>
-        <p>
-            <a href="{% url 'notes:index' %}">Home</a>
-        </p>
-        {% if errors %}
-            {% for error in errors %}<p class="error">{{ error }}</p>{% endfor %}
-        {% endif %}
-        <form method="post">
-            {% csrf_token %}
-            <label>Title:</label>
-            <input type="text" name="title" value="{{ note.title }}" />
-            <br /><br />
-            <label>Description:</label>
-            <textarea name="description">{{ note.description }}</textarea>
-            <br /><br />
-            <input type="submit" value="Update" />
-        </form>
-    </body>
-</html>
-</pre>
-```
-
-_Listing 3.156: Edit note template with pre-populated values._
-
-**Step 5: Configure URLs.**
-
-```python
-# notes/urls.py
-from django.urls import path
-from . import views
-
-app_name = 'notes'
-
-urlpatterns = [
-    path('', views.index, name='index'),
-    path('add/', views.add_note, name='add'),
-    path('edit/<int:note_id>/', views.edit_note, name='edit'),
-    path('delete/<int:note_id>/', views.delete_note, name='delete'),
-]
-```
-
-```python
-# crud/urls.py
-from django.contrib import admin
-from django.urls import path, include
-
-urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('notes/', include('notes.urls')),
-]
-```
-
-_Listing 3.157: URL configurations for the notes CRUD app._
-
 ---
 
 ## 3.12 Middleware
@@ -4839,39 +4537,6 @@ python manage.py startapp notes
 
 _Listing 3.170: Creating the CRUD project and the notes app._
 
-**IDE configuration.** For an optimal development experience with Visual Studio Code, the following extensions are recommended:
-
-1. **Python** — Language support for Python.
-2. **Pylance** — Fast, feature-rich language server.
-3. **autopep8** — Automatic PEP 8 formatting.
-4. **Django** — Syntax highlighting for Django templates.
-5. **SQLite Viewer** — Inspect SQLite databases directly in the editor.
-6. **djlint** — Formatting and linting for Django HTML templates.
-
-Install `djlint` and configure it:
-
-```bash
-pip install djlint
-```
-
-_Listing 3.171: Installing djlint for template formatting._
-
-```json
-// .vscode/settings.json
-{
-  "emmet.includeLanguages": {
-    "django-html": "html"
-  },
-  "[html][django-html]": {
-    "editor.defaultFormatter": "monosans.djlint"
-  },
-  "djlint.showInstallError": false,
-  "python.languageServer": "Pylance"
-}
-```
-
-_Listing 3.172: VS Code workspace settings for Django development._
-
 ### 3.15.2 Model Definition
 
 Register the app in `settings.py`:
@@ -5271,57 +4936,13 @@ _Listing 3.190: Registering the Note model with the admin site._
 
 Navigate to `http://127.0.0.1:8000/admin` to access the admin panel.
 
-### 3.15.9 Adding Middleware
-
-Add a request timing middleware to the project:
-
-```python
-# crud/middleware.py
-import time
-
-
-def request_timing_middleware(get_response):
-    """Log the time taken to process each request."""
-
-    def middleware(request):
-        start_time = time.time()
-        response = get_response(request)
-        duration = time.time() - start_time
-        print(f"{request.path} took {duration:.2f} seconds. "
-              f"Completed with status {response.status_code}.")
-        return response
-
-    return middleware
-```
-
-_Listing 3.191: Request timing middleware._
-
-Register it in `settings.py`:
-
-```python
-MIDDLEWARE = [
-    'django.middleware.security.SecurityMiddleware',
-    'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
-
-    # Custom middleware
-    'crud.middleware.request_timing_middleware',
-
-    'django.middleware.csrf.CsrfViewMiddleware',
-    'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'django.contrib.messages.middleware.MessageMiddleware',
-]
-```
-
-_Listing 3.192: Registering the timing middleware._
-
 ---
 
 ## 3.16 Testing
 
 ### 3.16.1 Automated Unit Testing
 
-Django includes a test framework built on Python's `unittest` module. Tests are defined as classes that inherit from `django.test.TestCase` and contain methods whose names begin with `test_`.
+Unit testing verifies that individual functions or methods work correctly in isolation, independent of other components. Django includes a test framework built on Python's `unittest` module. Tests are defined as classes that inherit from `django.test.TestCase` and contain methods whose names begin with `test_`.
 
 **Testing a utility function.** Create a simple utility and its corresponding test:
 
@@ -5360,9 +4981,9 @@ OK
 
 _Listing 3.195: Running Django tests and expected output._
 
-### 3.16.2 Testing Views and Content
+### 3.16.2 Integration Testing
 
-Django's test client allows testing views without starting a web server. The following tests verify that the homepage renders correctly and that the note creation and validation logic work as expected:
+Integration testing verifies that multiple components—such as URLs, views, models, and templates—work together correctly as a whole. Django's test client allows testing views without starting a web server. The following tests verify that the homepage renders correctly and that the note creation and validation logic work as expected:
 
 ```python
 # notes/tests.py
@@ -5846,5 +5467,37 @@ def add_note(request):
 _Listing 3.217: Disabling CSRF protection (vulnerable)._
 
 > **Important:** Never disable CSRF protection on views that process state-changing requests (POST, PUT, DELETE). Always include `{% csrf_token %}` in Django forms and allow `CsrfViewMiddleware` to validate tokens.
+
+**Running the CSRF demo with authentication.** To demonstrate the attack with an authenticated user—which reflects a real-world scenario—follow these steps:
+
+1. Create a superuser:
+
+```bash
+python manage.py createsuperuser
+```
+
+2. Start the Django development server and navigate to `http://127.0.0.1:8000/admin`. Log in with the superuser credentials. This stores a session cookie in the browser.
+
+3. Close the admin tab (but do not log out—the session cookie remains in the browser).
+
+4. Update `notes/views.py` to disable CSRF protection and require authentication:
+
+```python
+from django.contrib.auth.decorators import login_required
+from django.views.decorators.csrf import csrf_exempt
+
+@login_required
+@csrf_exempt
+def add_note_sql_injection(request):
+    # ... view code ...
+```
+
+_Listing 3.218: Combining login_required with csrf_exempt (vulnerable)._
+
+5. Save the malicious HTML page (Listing 3.216) as `csrf.html` and open it via a Live Server at `http://127.0.0.1:5500/csrf.html`.
+
+When the user is not authenticated, the `@login_required` decorator redirects to the login page. Since the malicious page submits to a Django URL, the redirect results in a `404` error on the attacker's origin—the attack fails.
+
+However, when the user is authenticated (i.e., has already logged in via the admin panel), the browser automatically includes the session cookie with the forged request. Because `@csrf_exempt` disables token validation, Django accepts the request as legitimate and the attacker's data is inserted into the database. This demonstrates why CSRF is dangerous: the attack exploits the browser's automatic cookie-sending behaviour, not any flaw in the user's credentials.
 
 ---
