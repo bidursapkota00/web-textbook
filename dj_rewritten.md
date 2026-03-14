@@ -4049,7 +4049,7 @@ MIDDLEWARE = [
 ]
 ```
 
-_Listing 3.158: Django's default middleware stack with annotations._
+_Listing 3.148: Django's default middleware stack with annotations._
 
 > **Important:** The order of middleware in the `MIDDLEWARE` list matters. Middleware is processed top-to-bottom for requests and bottom-to-top for responses. For example, `SecurityMiddleware` should be near the top to ensure security headers are added to all responses, while `AuthenticationMiddleware` must come after `SessionMiddleware` because it depends on session data.
 
@@ -4083,7 +4083,7 @@ def request_timing_middleware(get_response):
     return middleware
 ```
 
-_Listing 3.159: Custom function-based middleware for request timing._
+_Listing 3.149: Custom function-based middleware for request timing._
 
 **Register the middleware** in `settings.py`:
 
@@ -4102,7 +4102,7 @@ MIDDLEWARE = [
 ]
 ```
 
-_Listing 3.160: Registering custom middleware in settings.py._
+_Listing 3.150: Registering custom middleware in settings.py._
 
 When a request is processed, the terminal displays output such as:
 
@@ -4111,7 +4111,7 @@ When a request is processed, the terminal displays output such as:
 /dashboard/ took 0.34 seconds. Completed with status 200.
 ```
 
-_Listing 3.161: Terminal output from the request timing middleware._
+_Listing 3.151: Terminal output from the request timing middleware._
 
 ### 3.12.4 Error Handling Middleware
 
@@ -4151,7 +4151,7 @@ def error_handling_middleware(get_response):
     return middleware
 ```
 
-_Listing 3.162: Error handling middleware that returns JSON responses for different exception types._
+_Listing 3.152: Error handling middleware that returns JSON responses for different exception types._
 
 To test this middleware, create views that raise different exceptions:
 
@@ -4172,7 +4172,7 @@ def safe_view(request):
     return HttpResponse("Everything is fine")
 ```
 
-_Listing 3.163: Test views that raise various exceptions._
+_Listing 3.153: Test views that raise various exceptions._
 
 ```python
 # app-level urls.py
@@ -4187,7 +4187,7 @@ urlpatterns = [
 ]
 ```
 
-_Listing 3.164: URL patterns for testing error handling middleware._
+_Listing 3.154: URL patterns for testing error handling middleware._
 
 Register the error handling middleware above `SessionMiddleware` so that it can catch exceptions from all subsequent middleware and views:
 
@@ -4205,7 +4205,7 @@ MIDDLEWARE = [
 ]
 ```
 
-_Listing 3.165: Middleware stack with both custom middleware components._
+_Listing 3.155: Middleware stack with both custom middleware components._
 
 ---
 
@@ -4405,7 +4405,7 @@ _Table 3.30: Popular relational databases._
 └─────┴──────────┴─────────────────────┴──────────────┘
 ```
 
-_Listing 3.166: Visual representation of a relational database table._
+_Listing 3.156: Visual representation of a relational database table._
 
 ### 3.14.3 NoSQL Databases
 
@@ -4443,7 +4443,7 @@ Key characteristics:
 }
 ```
 
-_Listing 3.167: A MongoDB document illustrating the flexible, nested structure of a document database._
+_Listing 3.157: A MongoDB document illustrating the flexible, nested structure of a document database._
 
 ### 3.14.4 Relational versus NoSQL — Comparison
 
@@ -4494,7 +4494,7 @@ UPDATE users SET email = 'newemail@example.com' WHERE id = 1;
 DELETE FROM users WHERE id = 1;
 ```
 
-_Listing 3.168: CRUD operations using raw SQL._
+_Listing 3.158: CRUD operations using raw SQL._
 
 ---
 
@@ -4526,7 +4526,7 @@ pip install django
 django-admin --version
 ```
 
-_Listing 3.169: Setting up Python, a virtual environment, and Django._
+_Listing 3.159: Setting up Python, a virtual environment, and Django._
 
 **Creating the project and app:**
 
@@ -4535,7 +4535,7 @@ django-admin startproject crud .
 python manage.py startapp notes
 ```
 
-_Listing 3.170: Creating the CRUD project and the notes app._
+_Listing 3.160: Creating the CRUD project and the notes app._
 
 ### 3.15.2 Model Definition
 
@@ -4549,7 +4549,7 @@ INSTALLED_APPS = [
 ]
 ```
 
-_Listing 3.173: Registering the notes app._
+_Listing 3.161: Registering the notes app._
 
 Define the model:
 
@@ -4566,7 +4566,7 @@ class Note(models.Model):
         return self.title
 ```
 
-_Listing 3.174: Note model._
+_Listing 3.162: Note model._
 
 The equivalent SQL for this model is:
 
@@ -4578,7 +4578,7 @@ CREATE TABLE notes_note (
 );
 ```
 
-_Listing 3.175: SQL equivalent of the Note model._
+_Listing 3.163: SQL equivalent of the Note model._
 
 Run migrations and create sample data:
 
@@ -4587,7 +4587,7 @@ python manage.py makemigrations
 python manage.py migrate
 ```
 
-_Listing 3.176: Running migrations._
+_Listing 3.164: Running migrations._
 
 ```bash
 python manage.py shell
@@ -4604,7 +4604,7 @@ Note.objects.all()
 exit()
 ```
 
-_Listing 3.177: Creating sample notes via the Django shell._
+_Listing 3.165: Creating sample notes via the Django shell._
 
 ### 3.15.3 Form with Validation
 
@@ -4645,7 +4645,7 @@ class NoteForm(forms.Form):
         return instance
 ```
 
-_Listing 3.178: NoteForm with custom validation and create/update helper methods._
+_Listing 3.166: NoteForm with custom validation and create/update helper methods._
 
 ### 3.15.4 CRUD Views
 
@@ -4704,7 +4704,7 @@ def delete_note(request, note_id):
     return redirect('notes:index')
 ```
 
-_Listing 3.179: Complete CRUD views using the NoteForm._
+_Listing 3.167: Complete CRUD views using the NoteForm._
 
 ### 3.15.5 Static Files
 
@@ -4737,7 +4737,7 @@ td {
 }
 ```
 
-_Listing 3.180: Application stylesheet._
+_Listing 3.168: Application stylesheet._
 
 Configure static files in `settings.py`:
 
@@ -4749,7 +4749,7 @@ STATICFILES_DIRS = [
 ]
 ```
 
-_Listing 3.181: Static file configuration._
+_Listing 3.169: Static file configuration._
 
 ### 3.15.6 Templates with Inheritance
 
@@ -4767,7 +4767,7 @@ _Listing 3.181: Static file configuration._
 </pre>
 ```
 
-_Listing 3.182: Navigation partial template._
+_Listing 3.170: Navigation partial template._
 
 **Base template** (`notes/templates/notes/base.html`):
 
@@ -4796,7 +4796,7 @@ _Listing 3.182: Navigation partial template._
 </pre>
 ```
 
-_Listing 3.183: Base template with static CSS, navigation include, messages, and content block._
+_Listing 3.171: Base template with static CSS, navigation include, messages, and content block._
 
 **Index template** (`notes/templates/notes/index.html`):
 
@@ -4834,7 +4834,7 @@ _Listing 3.183: Base template with static CSS, navigation include, messages, and
 </pre>
 ```
 
-_Listing 3.184: Index template listing all notes with edit and delete actions._
+_Listing 3.172: Index template listing all notes with edit and delete actions._
 
 **Add template** (`notes/templates/notes/add.html`):
 
@@ -4854,7 +4854,7 @@ _Listing 3.184: Index template listing all notes with edit and delete actions._
 </pre>
 ```
 
-_Listing 3.185: Add note template using form rendering._
+_Listing 3.173: Add note template using form rendering._
 
 **Edit template** (`notes/templates/notes/edit.html`):
 
@@ -4874,7 +4874,7 @@ _Listing 3.185: Add note template using form rendering._
 </pre>
 ```
 
-_Listing 3.186: Edit note template._
+_Listing 3.174: Edit note template._
 
 ### 3.15.7 URL Configuration
 
@@ -4904,7 +4904,7 @@ urlpatterns = [
 ]
 ```
 
-_Listing 3.187: URL configurations for the notes app._
+_Listing 3.175: URL configurations for the notes app._
 
 Start the development server and navigate to `http://127.0.0.1:8000/notes/`:
 
@@ -4912,7 +4912,7 @@ Start the development server and navigate to `http://127.0.0.1:8000/notes/`:
 python manage.py runserver
 ```
 
-_Listing 3.188: Starting the development server._
+_Listing 3.176: Starting the development server._
 
 ### 3.15.8 Admin Registration
 
@@ -4922,7 +4922,7 @@ Create a superuser and register the model with the admin site:
 python manage.py createsuperuser
 ```
 
-_Listing 3.189: Creating a superuser._
+_Listing 3.177: Creating a superuser._
 
 ```python
 # notes/admin.py
@@ -4932,7 +4932,7 @@ from .models import Note
 admin.site.register(Note)
 ```
 
-_Listing 3.190: Registering the Note model with the admin site._
+_Listing 3.178: Registering the Note model with the admin site._
 
 Navigate to `http://127.0.0.1:8000/admin` to access the admin panel.
 
@@ -4952,7 +4952,7 @@ def add(a, b):
     return a + b
 ```
 
-_Listing 3.193: A simple utility function._
+_Listing 3.179: A simple utility function._
 
 ```python
 # notes/tests.py
@@ -4965,7 +4965,7 @@ class AddFunctionTestCase(TestCase):
         self.assertEqual(add(2, 3), 5)
 ```
 
-_Listing 3.194: Unit test for the add function._
+_Listing 3.180: Unit test for the add function._
 
 Run the tests:
 
@@ -4979,7 +4979,7 @@ Ran 1 test in 0.001s
 OK
 ```
 
-_Listing 3.195: Running Django tests and expected output._
+_Listing 3.181: Running Django tests and expected output._
 
 ### 3.16.2 Integration Testing
 
@@ -5028,7 +5028,7 @@ class NotesTestCase(TestCase):
             response, 'Description must be at least 10 characters long')
 ```
 
-_Listing 3.196: View and integration tests for the notes app._
+_Listing 3.182: View and integration tests for the notes app._
 
 ```text
 Ran 4 tests in 0.062s
@@ -5036,7 +5036,7 @@ Ran 4 tests in 0.062s
 OK
 ```
 
-_Listing 3.197: Output after running all four tests._
+_Listing 3.183: Output after running all four tests._
 
 ### 3.16.3 Continuous Integration with GitHub Actions
 
@@ -5076,7 +5076,7 @@ jobs:
           python manage.py test
 ```
 
-_Listing 3.198: GitHub Actions workflow for automated testing._
+_Listing 3.184: GitHub Actions workflow for automated testing._
 
 Generate the `requirements.txt` file before pushing:
 
@@ -5084,7 +5084,7 @@ Generate the `requirements.txt` file before pushing:
 pip freeze > requirements.txt
 ```
 
-_Listing 3.199: Generating requirements.txt._
+_Listing 3.185: Generating requirements.txt._
 
 Once pushed, every commit to the `main` branch triggers the workflow. GitHub creates a virtual machine, installs Python and project dependencies, and runs the test suite. Results are visible under the **Actions** tab of the GitHub repository.
 
@@ -5112,7 +5112,7 @@ if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 ```
 
-_Listing 3.200: Production settings for Render deployment._
+_Listing 3.186: Production settings for Render deployment._
 
 **Step 2: Set up static file serving with WhiteNoise.** In production, Django's development server is not available to serve static files. WhiteNoise serves static files directly from the application:
 
@@ -5120,7 +5120,7 @@ _Listing 3.200: Production settings for Render deployment._
 pip install "whitenoise[brotli]"
 ```
 
-_Listing 3.201: Installing WhiteNoise with Brotli compression support._
+_Listing 3.187: Installing WhiteNoise with Brotli compression support._
 
 Update `settings.py`:
 
@@ -5140,7 +5140,7 @@ if not DEBUG:
     STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 ```
 
-_Listing 3.202: WhiteNoise middleware and static file settings for production._
+_Listing 3.188: WhiteNoise middleware and static file settings for production._
 
 **Step 3: Create a build script** (`build.sh`):
 
@@ -5154,7 +5154,7 @@ python manage.py collectstatic --no-input
 python manage.py migrate
 ```
 
-_Listing 3.203: Build script for Render._
+_Listing 3.189: Build script for Render._
 
 The `set -o errexit` flag causes the script to exit immediately if any command fails. The `--no-input` flag runs `collectstatic` without prompting for confirmation.
 
@@ -5165,7 +5165,7 @@ pip install gunicorn uvicorn
 pip freeze > requirements.txt
 ```
 
-_Listing 3.204: Installing Gunicorn and Uvicorn._
+_Listing 3.190: Installing Gunicorn and Uvicorn._
 
 Test locally:
 
@@ -5173,7 +5173,7 @@ Test locally:
 uvicorn crud.asgi:application
 ```
 
-_Listing 3.205: Running the application with Uvicorn locally._
+_Listing 3.191: Running the application with Uvicorn locally._
 
 **Step 5: Define the web service** (`render.yaml`):
 
@@ -5187,7 +5187,7 @@ services:
     startCommand: "python -m gunicorn crud.asgi:application -k uvicorn.workers.UvicornWorker"
 ```
 
-_Listing 3.206: Render blueprint configuration._
+_Listing 3.192: Render blueprint configuration._
 
 **Step 6: Deploy from the Render dashboard.**
 
@@ -5212,7 +5212,7 @@ Install Selenium and pytest:
 pip install selenium pytest
 ```
 
-_Listing 3.207: Installing Selenium and pytest._
+_Listing 3.193: Installing Selenium and pytest._
 
 Create a test file (`uitest.py`) at the project root:
 
@@ -5259,7 +5259,7 @@ def test_error_occurs_if_description_is_less_than_10_chars_long():
     driver.quit()
 ```
 
-_Listing 3.208: Selenium UI tests for the notes app._
+_Listing 3.194: Selenium UI tests for the notes app._
 
 Run the tests (the development server must be running separately):
 
@@ -5267,7 +5267,7 @@ Run the tests (the development server must be running separately):
 pytest uitest.py
 ```
 
-_Listing 3.209: Running Selenium tests with pytest._
+_Listing 3.195: Running Selenium tests with pytest._
 
 > **Note:** The `time.sleep(2)` calls are a simple but crude approach to waiting for page loads. In production test suites, explicit waits using `WebDriverWait` and expected conditions are preferred, as they are both faster and more reliable.
 
@@ -5298,7 +5298,7 @@ Selenium can also test simple HTML pages served by any web server. Consider a st
 </html>
 ```
 
-_Listing 3.210: A static HTML login form for Selenium testing._
+_Listing 3.196: A static HTML login form for Selenium testing._
 
 ```python
 from selenium import webdriver
@@ -5319,7 +5319,7 @@ def test_user_can_login():
     driver.quit()
 ```
 
-_Listing 3.211: Selenium test for the static login form._
+_Listing 3.197: Selenium test for the static login form._
 
 ---
 
@@ -5336,7 +5336,7 @@ Cross-Site Scripting (XSS) is a security vulnerability that allows attackers to 
 <td>{{ note.description|safe }}</td>
 ```
 
-_Listing 3.212: Disabling auto-escaping with the safe filter (vulnerable)._
+_Listing 3.198: Disabling auto-escaping with the safe filter (vulnerable)._
 
 If an attacker submits the following as a note description:
 
@@ -5348,7 +5348,7 @@ If an attacker submits the following as a note description:
 </script>
 ```
 
-_Listing 3.213: Example XSS payload._
+_Listing 3.199: Example XSS payload._
 
 The script will execute in every user's browser when they view the note. Django's default auto-escaping prevents this by converting `<script>` tags into harmless `&lt;script&gt;` entities.
 
@@ -5387,7 +5387,7 @@ def add_note_sql_injection(request):
     return render(request, 'notes/add.html', {'form': form})
 ```
 
-_Listing 3.214: A view vulnerable to SQL injection (string interpolation in SQL queries)._
+_Listing 3.200: A view vulnerable to SQL injection (string interpolation in SQL queries)._
 
 An attacker who enters the following as a description can delete all data from the table:
 
@@ -5402,7 +5402,7 @@ INSERT INTO notes_note (title, description)
 VALUES ('My Test Note', ''); DELETE FROM notes_note; -- ');
 ```
 
-_Listing 3.215: SQL injection payload that deletes all records._
+_Listing 3.201: SQL injection payload that deletes all records._
 
 An even more destructive payload can drop the entire table:
 
@@ -5448,7 +5448,7 @@ Cross-Site Request Forgery (CSRF) is an attack that forces authenticated users t
 </html>
 ```
 
-_Listing 3.216: A malicious page that performs a CSRF attack._
+_Listing 3.202: A malicious page that performs a CSRF attack._
 
 When a victim visits this page, the hidden form is automatically submitted to the Django application. Because the browser includes the victim's session cookie, the server processes the request as if it were legitimate.
 
@@ -5464,7 +5464,7 @@ def add_note(request):
     # ... view code ...
 ```
 
-_Listing 3.217: Disabling CSRF protection (vulnerable)._
+_Listing 3.203: Disabling CSRF protection (vulnerable)._
 
 > **Important:** Never disable CSRF protection on views that process state-changing requests (POST, PUT, DELETE). Always include `{% csrf_token %}` in Django forms and allow `CsrfViewMiddleware` to validate tokens.
 
@@ -5492,9 +5492,9 @@ def add_note_sql_injection(request):
     # ... view code ...
 ```
 
-_Listing 3.218: Combining login_required with csrf_exempt (vulnerable)._
+_Listing 3.204: Combining login_required with csrf_exempt (vulnerable)._
 
-5. Save the malicious HTML page (Listing 3.216) as `csrf.html` and open it via a Live Server at `http://127.0.0.1:5500/csrf.html`.
+5. Save the malicious HTML page (Listing 3.202) as `csrf.html` and open it via a Live Server at `http://127.0.0.1:5500/csrf.html`.
 
 When the user is not authenticated, the `@login_required` decorator redirects to the login page. Since the malicious page submits to a Django URL, the redirect results in a `404` error on the attacker's origin—the attack fails.
 
