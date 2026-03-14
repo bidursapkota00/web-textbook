@@ -238,27 +238,23 @@ _Listing 4.9: Embedding JavaScript expressions within JSX using curly braces._
 
 ## 4.4 React Application Architecture
 
-### 4.4.1 The Component Tree
+A React application is organised as a hierarchical tree of components connected by a unidirectional data flow. The following diagram illustrates the complete architecture—from the initial mount through routing, component rendering, state management, and the Virtual DOM reconciliation cycle.
 
-A React application is organised as a hierarchical tree of components. At the top of the tree is a **root component** (conventionally named `App`), which serves as the entry point of the application. The root component renders child components (such as `Header`, `MainContent`, and `Footer`), each of which may in turn render their own child components. This tree structure enables a deeply nested and modular architecture.
+![React App Architecture](/images/unit-2/React-App-Architecture.png)
 
-![React App Architecture](/images/unit-2/React-App-Architecture.webp)
+_Figure 4.2: Complete architecture of a React application showing the component tree, routing, state management, and the Virtual DOM reconciliation pipeline._
 
-_Figure 4.2: The component tree structure of a React application, showing the hierarchical relationship between the root component and its children._
+**Mounting and Root Component.** `ReactDOM.createRoot()` attaches the React component tree to a DOM element (typically `<div id="root">`). The `App` component sits at the top of the tree and renders persistent layout elements—`Header` and `Footer`—that remain mounted regardless of the current route.
 
-### 4.4.2 The React Rendering Workflow
+**Routing.** `BrowserRouter` provides a routing context that synchronises the URL with the rendered component. The `Routes` component acts as a URL-driven switch: it evaluates the current path and renders the matching page component (`HomePage` for `/`, `AboutPage` for `/about`, or `NotFoundPage` for any unmatched path).
 
-The process by which React translates component code into what the user sees on the screen follows a well-defined workflow:
+**Component Types.** Page components compose two categories of child components. Presentational components are concerned solely with how things look—they receive data via props and render UI. Container components handle logic, side effects, and data fetching, often delegating reusable logic to custom hooks.
 
-1. **Component Authoring (JSX):** The developer writes components using JSX—a syntax extension that looks like HTML but resides within JavaScript files.
-2. **Compilation:** A compiler (such as Babel, or Vite's built-in transform) converts JSX into `React.createElement()` calls that the browser can execute.
-3. **Mounting:** The `ReactDOM.createRoot()` function takes the root component and the target HTML element (typically `<div id="root"></div>`) and renders the component tree into the DOM.
-4. **Virtual DOM and Diffing:** Rather than updating the browser's DOM directly, React creates a Virtual DOM—a lightweight in-memory representation of the real DOM. When state or props change, React constructs a new Virtual DOM tree and compares it with the previous version through a process called _diffing_.
-5. **Reconciliation:** React identifies the minimal set of changes required and updates only those specific parts of the real DOM. This selective update mechanism is what makes React applications highly efficient.
+**State Management.** State (managed via `useState`, Context API, or an external store) can be read and written by the `App` component, presentational components, and container components. When state changes, React triggers a re-render of the affected components.
 
-![React Workflow](/images/unit-2/workflow_jsx.webp)
+**Data Fetching.** Container components call custom hooks that encapsulate data-fetching logic. These hooks make HTTP requests to REST or GraphQL APIs and return the response data, which the component then renders.
 
-_Figure 4.3: The React rendering workflow, from JSX authoring through compilation, Virtual DOM diffing, and DOM reconciliation._
+**Virtual DOM and Reconciliation.** Components produce JSX, which React converts into Virtual DOM nodes—a lightweight, in-memory representation of the UI. When state changes trigger a re-render, React builds a new Virtual DOM tree. The reconciler diffs the new tree against the previous one and computes the minimal set of changes required. Only those changes are committed to the real browser DOM, making updates efficient.
 
 ---
 
@@ -644,7 +640,7 @@ _Table 4.4: Comparison of image source approaches in React._
 
 ![Laptop Product Output](/images/unit-2/laptop-product.webp)
 
-_Figure 4.4: Rendered output of the ProductCard component displaying product images, names, and prices._
+_Figure 4.3: Rendered output of the ProductCard component displaying product images, names, and prices._
 
 ---
 
@@ -1076,7 +1072,7 @@ Every React component passes through three primary phases during its existence: 
 
 ![React Component Life Cycle](/images/unit-2/comp-life-cycle.webp)
 
-_Figure 4.5: The three phases of a React component lifecycle: Mounting, Updating, and Unmounting._
+_Figure 4.4: The three phases of a React component lifecycle: Mounting, Updating, and Unmounting._
 
 **Mounting** is the phase in which a component is first created and inserted into the DOM. During this phase, the initial state is established, the component renders for the first time, and any side effects associated with mounting are executed.
 
