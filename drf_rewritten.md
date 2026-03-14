@@ -659,19 +659,19 @@ In Django REST Framework, **serializers** handle both directions of this convers
 2. **Validation** — verifying that incoming data meets defined constraints before it is saved to the database.
 3. **Parsing** — reading incoming JSON data and converting it into Python objects.
 
-### 4.8.2 Why Serialization Matters
+### 4.8.2 Importance of Serialization in Web APIs
 
 Serialization is essential for web APIs for several reasons:
 
 _Table 4.6: Reasons serialization is important in web APIs._
 
-| Reason                     | Explanation                                                                                                  |
-| :------------------------- | :----------------------------------------------------------------------------------------------------------- |
-| **Data Transfer**          | HTTP is a text-based protocol. Complex objects such as Python classes or database records must be converted to a text format (JSON) before transmission. |
-| **Language Independence**  | JSON can be consumed by any programming language. A Python backend can serve data to JavaScript, Java, Swift, or any other client. |
-| **Security**               | Serialization allows precise control over which fields are exposed. Sensitive fields such as passwords or internal IDs can be excluded. |
-| **Data Transformation**    | The serialization process can transform data—formatting dates, computing derived fields, or restructuring nested data. |
-| **Consistency**            | Serializers enforce a uniform API response format across all endpoints, simplifying client-side parsing. |
+| Reason                    | Explanation                                                                                                                                              |
+| :------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Data Transfer**         | HTTP is a text-based protocol. Complex objects such as Python classes or database records must be converted to a text format (JSON) before transmission. |
+| **Language Independence** | JSON can be consumed by any programming language. A Python backend can serve data to JavaScript, Java, Swift, or any other client.                       |
+| **Security**              | Serialization allows precise control over which fields are exposed. Sensitive fields such as passwords or internal IDs can be excluded.                  |
+| **Data Transformation**   | The serialization process can transform data—formatting dates, computing derived fields, or restructuring nested data.                                   |
+| **Consistency**           | Serializers enforce a uniform API response format across all endpoints, simplifying client-side parsing.                                                 |
 
 ### 4.8.3 Data Validation
 
@@ -681,13 +681,13 @@ Validation can occur at multiple levels:
 
 _Table 4.7: Levels of data validation._
 
-| Level              | Description                                    | Example                          |
-| :----------------- | :--------------------------------------------- | :------------------------------- |
-| **Client-side**    | Validation in the browser before the request is sent | HTML5 form validation            |
-| **Request-level**  | Validating the HTTP request format             | Checking the `Content-Type` header |
-| **Field-level**    | Validating individual fields                   | Email format, string length      |
-| **Object-level**   | Validating relationships between fields        | Password confirmation match      |
-| **Database-level** | Constraints enforced by the database engine    | Unique constraints, foreign keys |
+| Level              | Description                                          | Example                            |
+| :----------------- | :--------------------------------------------------- | :--------------------------------- |
+| **Client-side**    | Validation in the browser before the request is sent | HTML5 form validation              |
+| **Request-level**  | Validating the HTTP request format                   | Checking the `Content-Type` header |
+| **Field-level**    | Validating individual fields                         | Email format, string length        |
+| **Object-level**   | Validating relationships between fields              | Password confirmation match        |
+| **Database-level** | Constraints enforced by the database engine          | Unique constraints, foreign keys   |
 
 Django REST Framework provides comprehensive tools for field-level and object-level validation through its serializer classes.
 
@@ -705,21 +705,21 @@ DRF provides many field types, each corresponding to a specific Python data type
 
 _Table 4.8: Common serializer field types in DRF._
 
-| Field Type        | Python Type | Description                   |
-| :---------------- | :---------- | :---------------------------- |
-| `CharField`       | `str`       | Text field                    |
-| `IntegerField`    | `int`       | Integer numbers               |
-| `FloatField`      | `float`     | Floating-point numbers        |
-| `DecimalField`    | `Decimal`   | Fixed-precision decimals      |
-| `BooleanField`    | `bool`      | True/False values             |
-| `DateField`       | `date`      | Date values                   |
-| `DateTimeField`   | `datetime`  | Date and time values          |
-| `EmailField`      | `str`       | Validated email addresses     |
-| `URLField`        | `str`       | Validated URLs                |
-| `ChoiceField`     | `str`       | One of a set of predefined choices |
-| `ListField`       | `list`      | List of values                |
-| `DictField`       | `dict`      | Dictionary of key-value pairs |
-| `FileField`       | `File`      | Uploaded file                 |
+| Field Type      | Python Type | Description                        |
+| :-------------- | :---------- | :--------------------------------- |
+| `CharField`     | `str`       | Text field                         |
+| `IntegerField`  | `int`       | Integer numbers                    |
+| `FloatField`    | `float`     | Floating-point numbers             |
+| `DecimalField`  | `Decimal`   | Fixed-precision decimals           |
+| `BooleanField`  | `bool`      | True/False values                  |
+| `DateField`     | `date`      | Date values                        |
+| `DateTimeField` | `datetime`  | Date and time values               |
+| `EmailField`    | `str`       | Validated email addresses          |
+| `URLField`      | `str`       | Validated URLs                     |
+| `ChoiceField`   | `str`       | One of a set of predefined choices |
+| `ListField`     | `list`      | List of values                     |
+| `DictField`     | `dict`      | Dictionary of key-value pairs      |
+| `FileField`     | `File`      | Uploaded file                      |
 
 ### 4.8.6 Field Validation Options
 
@@ -727,18 +727,18 @@ Each serializer field accepts validation options that constrain acceptable value
 
 _Table 4.9: Common field validation options._
 
-| Option        | Description                      | Example            |
-| :------------ | :------------------------------- | :----------------- |
-| `required`    | Field must be present in input   | `required=True`    |
-| `allow_null`  | Allow `None` values              | `allow_null=True`  |
-| `allow_blank` | Allow empty strings              | `allow_blank=True` |
-| `default`     | Default value if not provided    | `default=0`        |
-| `max_length`  | Maximum string length            | `max_length=100`   |
-| `min_length`  | Minimum string length            | `min_length=3`     |
-| `max_value`   | Maximum numeric value            | `max_value=100`    |
-| `min_value`   | Minimum numeric value            | `min_value=0`      |
-| `read_only`   | Included only in output (serialization) | `read_only=True` |
-| `write_only`  | Included only in input (deserialization) | `write_only=True` |
+| Option        | Description                              | Example            |
+| :------------ | :--------------------------------------- | :----------------- |
+| `required`    | Field must be present in input           | `required=True`    |
+| `allow_null`  | Allow `None` values                      | `allow_null=True`  |
+| `allow_blank` | Allow empty strings                      | `allow_blank=True` |
+| `default`     | Default value if not provided            | `default=0`        |
+| `max_length`  | Maximum string length                    | `max_length=100`   |
+| `min_length`  | Minimum string length                    | `min_length=3`     |
+| `max_value`   | Maximum numeric value                    | `max_value=100`    |
+| `min_value`   | Minimum numeric value                    | `min_value=0`      |
+| `read_only`   | Included only in output (serialization)  | `read_only=True`   |
+| `write_only`  | Included only in input (deserialization) | `write_only=True`  |
 
 ### 4.8.7 Types of Validation in DRF
 
@@ -785,7 +785,7 @@ Understanding the complete data flow assists in designing and debugging APIs.
 
 Microservices (or microservices architecture) is an architectural approach in which an application is built as a collection of small, independent services. Each service runs in its own process, can be deployed independently, and communicates with other services through well-defined APIs.
 
-This approach contrasts with the traditional **monolithic architecture**, in which the entire application is built as a single, unified codebase. In a monolith, all features—user management, payments, notifications, reporting—are tightly integrated into one large application.
+This approach contrasts with the traditional monolithic architecture, in which the entire application is built as a single, unified codebase. In a monolith, all features—user management, payments, notifications, reporting—are tightly integrated into one large application.
 
 ### 4.9.2 Monolithic versus Microservices Architecture
 
@@ -813,10 +813,10 @@ _Figure 4.2: A microservices e-commerce application with independently deployabl
 
 **2. Independence.** Microservices are independent along several dimensions:
 
-- *Development independence* — different teams can work on different services concurrently without coordination overhead.
-- *Technology independence* — each service can use the technology best suited to its needs. A User Service might use Django, while a Payment Service uses Node.js.
-- *Deployment independence* — services are deployed separately. Updating the Product Service does not require redeploying the Order Service.
-- *Scaling independence* — services experiencing high load can be scaled independently. If the Product Service receives ten times more traffic, only that service needs additional instances.
+- _Development independence_ — different teams can work on different services concurrently without coordination overhead.
+- _Technology independence_ — each service can use the technology best suited to its needs. A User Service might use Django, while a Payment Service uses Node.js.
+- _Deployment independence_ — services are deployed separately. Updating the Product Service does not require redeploying the Order Service.
+- _Scaling independence_ — services experiencing high load can be scaled independently. If the Product Service receives ten times more traffic, only that service needs additional instances.
 
 **3. Decentralised data management.** Each microservice typically owns and manages its own data store. No service accesses another service's database directly; all data is accessed through service APIs. This ensures loose coupling between services.
 
@@ -828,13 +828,13 @@ Loose coupling means that services have minimal dependencies on one another. Cha
 
 _Table 4.10: Benefits of loose coupling._
 
-| Benefit                     | Explanation                                              |
-| :-------------------------- | :------------------------------------------------------- |
-| **Independent development** | Teams can work without waiting for other teams           |
-| **Independent deployment**  | Deploy one service without affecting others              |
-| **Fault isolation**         | Failures in one service do not cascade to others         |
+| Benefit                     | Explanation                                                    |
+| :-------------------------- | :------------------------------------------------------------- |
+| **Independent development** | Teams can work without waiting for other teams                 |
+| **Independent deployment**  | Deploy one service without affecting others                    |
+| **Fault isolation**         | Failures in one service do not cascade to others               |
 | **Technology flexibility**  | Internal implementation can change without affecting consumers |
-| **Easier testing**          | Services can be tested in isolation                      |
+| **Easier testing**          | Services can be tested in isolation                            |
 
 Loose coupling is achieved through several practices:
 
@@ -870,31 +870,31 @@ The API Gateway provides the following functions:
 
 _Table 4.11: Functions of an API Gateway._
 
-| Function                          | Description                                                                          |
-| :-------------------------------- | :----------------------------------------------------------------------------------- |
-| **Single entry point**            | Clients need to know only one URL (the gateway), not dozens of service URLs          |
-| **Request routing**               | Routes requests to the appropriate backend service based on URL, headers, or other criteria |
-| **Authentication and authorisation** | Handles security checks centrally before requests reach backend services          |
-| **Rate limiting**                 | Protects services from abuse by limiting requests per client                         |
-| **Load balancing**                | Distributes requests across multiple instances of a service                          |
-| **Caching**                       | Caches frequently requested data to reduce backend load                              |
-| **SSL termination**               | Handles HTTPS at the gateway, allowing internal communication over plain HTTP        |
-| **Monitoring and logging**        | Provides centralised logging and monitoring of all API traffic                       |
-| **Request/response transformation** | Aggregates data from multiple services into a single response                     |
+| Function                             | Description                                                                                 |
+| :----------------------------------- | :------------------------------------------------------------------------------------------ |
+| **Single entry point**               | Clients need to know only one URL (the gateway), not dozens of service URLs                 |
+| **Request routing**                  | Routes requests to the appropriate backend service based on URL, headers, or other criteria |
+| **Authentication and authorisation** | Handles security checks centrally before requests reach backend services                    |
+| **Rate limiting**                    | Protects services from abuse by limiting requests per client                                |
+| **Load balancing**                   | Distributes requests across multiple instances of a service                                 |
+| **Caching**                          | Caches frequently requested data to reduce backend load                                     |
+| **SSL termination**                  | Handles HTTPS at the gateway, allowing internal communication over plain HTTP               |
+| **Monitoring and logging**           | Provides centralised logging and monitoring of all API traffic                              |
+| **Request/response transformation**  | Aggregates data from multiple services into a single response                               |
 
 ### 4.9.7 Advantages and Disadvantages of Microservices
 
 _Table 4.12: Advantages and disadvantages of microservices architecture._
 
-| Advantages                                                  | Disadvantages                                                      |
-| :---------------------------------------------------------- | :----------------------------------------------------------------- |
-| Individual services can be scaled independently             | Distributed systems are inherently more complex                    |
-| Each service can use the best technology for its task        | Service-to-service calls add network latency                       |
-| Smaller codebases are easier to understand and modify       | Maintaining data consistency across services is challenging        |
-| Services can be deployed without affecting others           | Tracing issues across multiple services is harder                  |
-| Failures are contained within individual services           | More services mean more infrastructure to deploy and monitor       |
-| Teams own their services end-to-end                         | Integration testing across services is complex                     |
-| Smaller, focused codebases are easier to maintain           | Higher upfront investment in infrastructure and tooling            |
+| Advantages                                            | Disadvantages                                                |
+| :---------------------------------------------------- | :----------------------------------------------------------- |
+| Individual services can be scaled independently       | Distributed systems are inherently more complex              |
+| Each service can use the best technology for its task | Service-to-service calls add network latency                 |
+| Smaller codebases are easier to understand and modify | Maintaining data consistency across services is challenging  |
+| Services can be deployed without affecting others     | Tracing issues across multiple services is harder            |
+| Failures are contained within individual services     | More services mean more infrastructure to deploy and monitor |
+| Teams own their services end-to-end                   | Integration testing across services is complex               |
+| Smaller, focused codebases are easier to maintain     | Higher upfront investment in infrastructure and tooling      |
 
 **When to use microservices:** when the application is large and complex, when multiple development teams need to work independently, when different parts of the application have different scaling requirements, when technology diversity is needed, and when independent deployment of components is required.
 
@@ -1336,13 +1336,13 @@ The following endpoints are available after starting the development server with
 
 _Table 4.13: Registration API endpoints._
 
-| Method   | URL                          | Description              |
-| :------- | :--------------------------- | :----------------------- |
-| `GET`    | `/api/registration/`         | List all registrations   |
-| `POST`   | `/api/registration/`         | Create a new registration |
-| `GET`    | `/api/registration/<id>/`    | Retrieve a single registration |
-| `PUT`    | `/api/registration/<id>/`    | Update a registration    |
-| `DELETE` | `/api/registration/<id>/`    | Delete a registration    |
+| Method   | URL                       | Description                    |
+| :------- | :------------------------ | :----------------------------- |
+| `GET`    | `/api/registration/`      | List all registrations         |
+| `POST`   | `/api/registration/`      | Create a new registration      |
+| `GET`    | `/api/registration/<id>/` | Retrieve a single registration |
+| `PUT`    | `/api/registration/<id>/` | Update a registration          |
+| `DELETE` | `/api/registration/<id>/` | Delete a registration          |
 
 ---
 
@@ -1352,7 +1352,7 @@ _Table 4.13: Registration API endpoints._
 
 JSON Web Tokens (JWT) provide a stateless authentication mechanism for REST APIs. Instead of maintaining server-side sessions, the server issues a signed token after successful authentication. The client includes this token in subsequent requests, and the server verifies the token's signature to authenticate the user.
 
-A JWT consists of three parts separated by dots: a **header** (specifying the algorithm), a **payload** (containing user claims such as user ID, username, and expiration time), and a **signature** (ensuring the token has not been tampered with). DRF's `djangorestframework-simplejwt` library provides a complete JWT implementation.
+A JWT consists of three parts separated by dots: a header (specifying the algorithm), a payload (containing user claims such as user ID, username, and expiration time), and a signature (ensuring the token has not been tampered with). DRF's `djangorestframework-simplejwt` library provides a complete JWT implementation.
 
 ### 4.11.2 Project Setup
 
@@ -1515,6 +1515,8 @@ The following examples demonstrate the complete authentication flow:
 
 **1. Login — obtaining a JWT token pair.**
 
+Send a POST request to `/api/token/` with the user's credentials:
+
 Request: `POST /api/token/`
 
 ```json
@@ -1542,6 +1544,8 @@ Failed response (401 Unauthorized):
 ```
 
 **2. Accessing a protected endpoint.**
+
+Send a GET request to `/api/dashboard/` with the access token in the `Authorization` header:
 
 Request: `GET /api/dashboard/`  
 Header: `Authorization: Bearer <access_token>`
@@ -1571,6 +1575,8 @@ Response without a token:
 
 **3. Refreshing the access token.**
 
+When the access token expires, send a POST request to `/api/token/refresh/` with the refresh token:
+
 Request: `POST /api/token/refresh/`
 
 ```json
@@ -1588,6 +1594,8 @@ Response:
 ```
 
 **4. Logout — blacklisting the refresh token.**
+
+Send a POST request to `/api/logout/` with the access token in the header and the refresh token in the body:
 
 Request: `POST /api/logout/`  
 Header: `Authorization: Bearer <access_token>`
@@ -1864,13 +1872,13 @@ _Listing 4.33: URL configuration for the Patient API._
 
 _Table 4.14: Patient API endpoints._
 
-| Method   | URL                       | Description             |
-| :------- | :------------------------ | :---------------------- |
-| `GET`    | `/api/patients/`          | List all patients       |
-| `POST`   | `/api/patients/`          | Register a new patient  |
-| `GET`    | `/api/patients/<id>/`     | Retrieve a single patient |
-| `PUT`    | `/api/patients/<id>/`     | Update a patient        |
-| `DELETE` | `/api/patients/<id>/`     | Delete a patient        |
+| Method   | URL                   | Description               |
+| :------- | :-------------------- | :------------------------ |
+| `GET`    | `/api/patients/`      | List all patients         |
+| `POST`   | `/api/patients/`      | Register a new patient    |
+| `GET`    | `/api/patients/<id>/` | Retrieve a single patient |
+| `PUT`    | `/api/patients/<id>/` | Update a patient          |
+| `DELETE` | `/api/patients/<id>/` | Delete a patient          |
 
 ---
 
@@ -2107,13 +2115,13 @@ _Listing 4.38: URL configuration for the User API._
 
 _Table 4.15: User API endpoints._
 
-| Method   | URL                    | Description           |
-| :------- | :--------------------- | :-------------------- |
-| `GET`    | `/api/users/`          | List all users        |
-| `POST`   | `/api/users/`          | Register a new user   |
-| `GET`    | `/api/users/<id>/`     | Retrieve a single user |
-| `PUT`    | `/api/users/<id>/`     | Update a user         |
-| `DELETE` | `/api/users/<id>/`     | Delete a user         |
+| Method   | URL                | Description            |
+| :------- | :----------------- | :--------------------- |
+| `GET`    | `/api/users/`      | List all users         |
+| `POST`   | `/api/users/`      | Register a new user    |
+| `GET`    | `/api/users/<id>/` | Retrieve a single user |
+| `PUT`    | `/api/users/<id>/` | Update a user          |
+| `DELETE` | `/api/users/<id>/` | Delete a user          |
 
 ---
 
@@ -2292,12 +2300,12 @@ _Listing 4.43: Media settings for file upload support._
 
 _Table 4.16: File upload API endpoints._
 
-| Method   | URL                  | Description          |
-| :------- | :------------------- | :------------------- |
-| `GET`    | `/api/files/`        | List all files       |
-| `POST`   | `/api/files/`        | Upload a new file    |
-| `GET`    | `/api/files/<id>/`   | Retrieve file details |
-| `DELETE` | `/api/files/<id>/`   | Delete a file        |
+| Method   | URL                | Description           |
+| :------- | :----------------- | :-------------------- |
+| `GET`    | `/api/files/`      | List all files        |
+| `POST`   | `/api/files/`      | Upload a new file     |
+| `GET`    | `/api/files/<id>/` | Retrieve file details |
+| `DELETE` | `/api/files/<id>/` | Delete a file         |
 
 ---
 
@@ -2484,18 +2492,18 @@ _Listing 4.47: URL configuration for the project submission API._
 
 _Table 4.17: Project submission API endpoints._
 
-| Method   | URL                         | Description                |
-| :------- | :-------------------------- | :------------------------- |
-| `GET`    | `/api/submissions/`         | List all submissions       |
-| `POST`   | `/api/submissions/`         | Submit a new project       |
-| `GET`    | `/api/submissions/<id>/`    | Retrieve a single submission |
-| `DELETE` | `/api/submissions/<id>/`    | Delete a submission        |
+| Method   | URL                      | Description                  |
+| :------- | :----------------------- | :--------------------------- |
+| `GET`    | `/api/submissions/`      | List all submissions         |
+| `POST`   | `/api/submissions/`      | Submit a new project         |
+| `GET`    | `/api/submissions/<id>/` | Retrieve a single submission |
+| `DELETE` | `/api/submissions/<id>/` | Delete a submission          |
 
 ---
 
-## 4.16 Lab Exercise: Notes CRUD API
+## 4.16 Worked Example: Notes CRUD API
 
-This lab exercise guides the construction of a complete CRUD (Create, Read, Update, Delete) API for a simple notes application using Django REST Framework. Unlike the previous worked examples, the Note model has no file uploads or complex validation rules—it demonstrates the minimal structure required for a fully functional REST API.
+This example demonstrates the construction of a complete CRUD (Create, Read, Update, Delete) API for a simple notes application using Django REST Framework. It demonstrates the minimal structure required for a fully functional REST API.
 
 ### 4.16.1 The Note Model
 
@@ -2677,13 +2685,13 @@ _Listing 4.52: URL configuration for the Notes API._
 
 _Table 4.18: Notes API endpoints._
 
-| Method   | URL                   | Description           |
-| :------- | :-------------------- | :-------------------- |
-| `GET`    | `/api/notes/`         | List all notes        |
-| `POST`   | `/api/notes/`         | Create a new note     |
-| `GET`    | `/api/notes/<id>/`    | Retrieve a single note |
-| `PUT`    | `/api/notes/<id>/`    | Update a note         |
-| `DELETE` | `/api/notes/<id>/`    | Delete a note         |
+| Method   | URL                | Description            |
+| :------- | :----------------- | :--------------------- |
+| `GET`    | `/api/notes/`      | List all notes         |
+| `POST`   | `/api/notes/`      | Create a new note      |
+| `GET`    | `/api/notes/<id>/` | Retrieve a single note |
+| `PUT`    | `/api/notes/<id>/` | Update a note          |
+| `DELETE` | `/api/notes/<id>/` | Delete a note          |
 
 ---
 
