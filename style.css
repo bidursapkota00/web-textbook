@@ -6,6 +6,7 @@
 
 @page {
   size: 176mm 250mm;
+  /* size: 210mm 297mm; */
 }
 
 /* RIGHT-HAND (odd) pages — binding on the LEFT */
@@ -215,6 +216,8 @@ a {
 /* ---------- IMAGES ---------- */
 img {
   max-width: 100%;
+  max-height: 250mm;
+  padding: 5mm;
   height: auto;
   display: block;
   margin: 14px auto;
