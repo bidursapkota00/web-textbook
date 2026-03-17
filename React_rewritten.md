@@ -238,23 +238,23 @@ _Listing 4.9: Embedding JavaScript expressions within JSX using curly braces._
 
 ## 4.4 React Application Architecture
 
-A React application is organised as a hierarchical tree of components connected by a unidirectional data flow. The following diagram illustrates the complete architecture—from the initial mount through routing, component rendering, state management, and the Virtual DOM reconciliation cycle.
+A React application is organised as a hierarchical tree of components connected by a unidirectional data flow. Figure 4.2 illustrates the complete architecture—from the initial mount through routing, component composition, state management, data fetching, and the Virtual DOM reconciliation cycle. Each box represents a logical unit and each arrow indicates the direction of control or data flow.
 
 ![React App Architecture](/images/unit-2/React-App-Architecture.webp)
 
 _Figure 4.2: Complete architecture of a React application showing the component tree, routing, state management, and the Virtual DOM reconciliation pipeline._
 
-**Mounting and Root Component.** `ReactDOM.createRoot()` attaches the React component tree to a DOM element (typically `<div id="root">`). The `App` component sits at the top of the tree and renders persistent layout elements—`Header` and `Footer`—that remain mounted regardless of the current route.
+**Mounting and Root Component.** The entry point is `ReactDOM.createRoot()`, which mounts the entire application by attaching the React component tree to a DOM element (typically `<div id="root">`). It renders the `App` root component, which in turn always mounts two persistent layout elements—`Header` and `Footer`—that remain visible regardless of the current route.
 
-**Routing.** `BrowserRouter` provides a routing context that synchronises the URL with the rendered component. The `Routes` component acts as a URL-driven switch: it evaluates the current path and renders the matching page component (`HomePage` for `/`, `AboutPage` for `/about`, or `NotFoundPage` for any unmatched path).
+**Routing.** `App` wraps its page content inside a `BrowserRouter`, a context provider that synchronises the browser URL with the component tree. Inside the router, the `Routes` component acts as a URL-driven switch: it evaluates the current path and renders the matching page component—`HomePage` for the path `/`, `AboutPage` for `/about`, or `NotFoundPage` for any unmatched path (the wildcard `*` route).
 
-**Component Types.** Page components compose two categories of child components. Presentational components are concerned solely with how things look—they receive data via props and render UI. Container components handle logic, side effects, and data fetching, often delegating reusable logic to custom hooks.
+**Component Composition.** Each page component (such as `HomePage` or `AboutPage`) renders further child components that fall into two categories. _Presentational components_ are concerned solely with how things look—they receive data via props and render UI markup. _Container components_ also receive props but additionally handle business logic, side effects, and data fetching, often delegating reusable logic to custom hooks.
 
-**State Management.** State (managed via `useState`, Context API, or an external store) can be read and written by the `App` component, presentational components, and container components. When state changes, React triggers a re-render of the affected components.
+**Data Fetching.** Container components call custom hooks that encapsulate data-fetching logic. These hooks issue HTTP requests to a REST or GraphQL API. The API sends a response back to the hook, which in turn supplies the retrieved data to the component for rendering.
 
-**Data Fetching.** Container components call custom hooks that encapsulate data-fetching logic. These hooks make HTTP requests to REST or GraphQL APIs and return the response data, which the component then renders.
+**State Management.** State—managed through `useState`, the Context API, or an external store—can be read and written by the `App` component and container components. Presentational components do not interact with state directly; they receive data solely through props. Any state change triggers a re-render of the affected parts of the component tree, which feeds into the Virtual DOM pipeline described below.
 
-**Virtual DOM and Reconciliation.** Components produce JSX, which React converts into Virtual DOM nodes—a lightweight, in-memory representation of the UI. When state changes trigger a re-render, React builds a new Virtual DOM tree. The reconciler diffs the new tree against the previous one and computes the minimal set of changes required. Only those changes are committed to the real browser DOM, making updates efficient.
+**Virtual DOM and Reconciliation.** Presentational and container components produce JSX, which React converts into VDOM nodes—a lightweight, in-memory representation of the UI. When a state change triggers a re-render, React builds a new Virtual DOM tree. The Reconciler performs a diff of the new tree against the previous one and computes the minimal set of changes required. Only those minimal updates are committed to the real browser DOM, keeping the rendering process efficient and performant.
 
 ---
 
