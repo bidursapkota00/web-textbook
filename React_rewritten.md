@@ -240,7 +240,7 @@ _Listing 4.9: Embedding JavaScript expressions within JSX using curly braces._
 
 A React application is organised as a hierarchical tree of components connected by a unidirectional data flow. The following diagram illustrates the complete architecture—from the initial mount through routing, component rendering, state management, and the Virtual DOM reconciliation cycle.
 
-![React App Architecture](/images/unit-2/React-App-Architecture.png)
+![React App Architecture](/images/unit-2/React-App-Architecture.webp)
 
 _Figure 4.2: Complete architecture of a React application showing the component tree, routing, state management, and the Virtual DOM reconciliation pipeline._
 
