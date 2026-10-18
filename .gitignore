@@ -2,3 +2,4 @@ venv/
 preview.html
 *.pdf
 test*.html
+.DS_Store
