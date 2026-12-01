@@ -42,7 +42,7 @@ Modern web development trends include Single Page Applications (SPAs), Progressi
 
 ![Event-Driven Architecture](/images/unit-1/event-driven.svg)
 
-**Serverless Architecture (Functions as a Service)** allows developers to write individual functions (e.g., AWS Lambda) triggered by events, while the cloud provider manages all server infrastructure. Drawbacks include cold start latency and vendor lock-in.
+**Serverless Architecture (Functions as a Service)** allows developers to write individual functions (e.g., AWS Lambda) triggered by events, while the cloud provider manages all server infrastructure and employs a pay-per-execution billing model. Drawbacks include cold start latency and vendor lock-in.
 
 ![Serverless Architecture](/images/unit-1/serverless.svg)
 
@@ -219,12 +219,6 @@ HTML (HyperText Markup Language) is the standard markup language for defining th
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Webpage</title>
-    <link rel="icon" href="images/favicon.ico" />
-    <style>
-      h1 {
-        font-size: 100px;
-      }
-    </style>
   </head>
   <body>
     <h1>Welcome to my webpage</h1>
@@ -234,7 +228,7 @@ HTML (HyperText Markup Language) is the standard markup language for defining th
 
 - `<!DOCTYPE html>` declares the document as HTML5.
 - `<html lang="en">` is the root element. The `lang` attribute assists screen readers and search engines.
-- `<head>` contains metadata: `<meta charset="UTF-8">` for character encoding, `<meta name="viewport" ...>` for responsive design, `<title>` for the page title, `<link>` for external resources, and `<style>` for embedded CSS.
+- `<head>` contains metadata: `<meta charset="UTF-8">` for character encoding, `<meta name="viewport" ...>` for responsive design and `<title>` for the page title.
 - `<body>` contains all visible content.
 
 ### Tags and Attributes
@@ -289,8 +283,6 @@ Semantic elements describe the purpose and meaning of their content, unlike gene
 | `<article>` | Self-contained content that could be independently distributed             |
 | `<aside>`   | Content tangentially related to the surrounding content (e.g., sidebar)    |
 | `<footer>`  | Footer content such as copyright, contact information, or related links    |
-| `<strong>`  | Indicates strong importance of text (rendered bold)                        |
-| `<em>`      | Indicates emphasis of text (rendered italic)                               |
 
 ```html
 <header>
@@ -485,23 +477,22 @@ HTML tables organise data into rows and columns. They should be used for tabular
 
 **Cell Spanning:** `colspan` makes a cell extend across multiple columns. `rowspan` makes a cell extend across multiple rows. When a cell spans rows, subsequent rows must omit the cell in the occupied column.
 
-![Table with rowspan and colspan](/images/unit-1/table-with-rowspan-colspan.webp)
+Add following styles to the table:
 
-Lists can be embedded within table cells to present structured data.
-
-![Table with list](/images/unit-1/table-with-list.webp)
-
-### Inline Frames (iframe)
-
-The `<iframe>` element embeds another HTML document within the current page. Key attributes are `src` (URL to embed), `title` (accessibility description), and `width`/`height` (dimensions).
-
-```html
-<iframe src="https://www.example.com" title="Example" width="600" height="400">
-  Your browser does not support inline frames.
-</iframe>
+```css
+<style>
+  table {
+    border-collapse: collapse;
+    width: 600px;
+    text-align: center;
+  }
+  th,
+  td {
+    border: 1px solid black;
+    padding: 10px;
+  }
+</style>
 ```
-
-The text between `<iframe>` tags is fallback content for unsupported browsers. Embedding third-party content introduces security risks like clickjacking.
 
 ### Multimedia Elements
 
@@ -529,24 +520,6 @@ The text between `<iframe>` tags is fallback content for unsupported browsers. E
   Your browser does not support the video tag.
 </video>
 ```
-
-External videos from YouTube are embedded using `<iframe>` with the embed URL.
-
-### Tooltips
-
-The `title` attribute on any element provides a tooltip (a small text box on mouse hover).
-
-### Metadata
-
-Metadata resides in the `<head>` and provides information about the document to browsers and search engines. It is not displayed.
-
-| Attribute            | Purpose                                                      |
-| :------------------- | :----------------------------------------------------------- |
-| `charset`            | Character encoding (typically `UTF-8`)                       |
-| `name="description"` | Page summary for search result snippets                      |
-| `name="keywords"`    | Keywords for indexing (largely deprecated)                   |
-| `name="author"`      | Document author                                              |
-| `name="viewport"`    | Controls viewport on mobile; essential for responsive design |
 
 ---
 
@@ -633,85 +606,6 @@ Google Fonts can be included via a `<link>` element and referenced in `font-fami
 ### Borders and Border Radius
 
 Border properties (`border-width`, `border-style`, `border-color`) can be set per side. Shorthand: `border: 10px solid black`. `border-radius` creates rounded corners. A value of `50%` on a square element creates a circle.
-
-### Backgrounds
-
-`background-color` sets a solid colour. `background-image: url("image.webp")` sets an image. `background-repeat` controls repetition. `background-size: cover` scales to cover the container; `contain` fits within it. `background-attachment: fixed` creates a parallax effect.
-
-`rgba()` applies transparency only to the specific property, while `opacity` applies to the entire element and its children.
-
-Gradients: `linear-gradient(direction, colour-stops)` produces linear transitions. `radial-gradient(shape, colour-stops)` produces radial transitions.
-
-### Shadows
-
-`box-shadow: h-offset v-offset blur spread colour [inset]` adds depth. Multiple shadows can be comma-separated.
-
-```css
-div {
-  box-shadow:
-    5px 5px 5px 0px lightseagreen inset,
-    5px 5px 3px lightblue;
-}
-```
-
-### Combinators
-
-| Combinator       | Syntax  | Description                                  |
-| :--------------- | :------ | :------------------------------------------- |
-| Descendant       | `A B`   | All `B` nested inside `A` (any depth)        |
-| Child            | `A > B` | `B` elements that are direct children of `A` |
-| Adjacent sibling | `A + B` | First `B` immediately following `A`          |
-| General sibling  | `A ~ B` | All `B` siblings following `A`               |
-
-### Attribute Selectors
-
-- `[attr]` has the attribute.
-- `[attr="value"]` exact match.
-- `[attr^="value"]` starts with.
-- `[attr$="value"]` ends with.
-- `[attr*="value"]` contains.
-
-### Pseudo-Classes
-
-Pseudo-classes target elements in specific states, appended with `:`.
-
-| Pseudo-class                   | Description                           |
-| :----------------------------- | :------------------------------------ |
-| `:hover`                       | Mouse pointer is over the element     |
-| `:active`                      | Element is being clicked              |
-| `:focus`                       | Element has input focus               |
-| `:visited`                     | Link has been visited                 |
-| `:first-child` / `:last-child` | First or last child of parent         |
-| `:nth-child(n)`                | The n-th child (supports `2n`, `odd`) |
-| `:valid` / `:invalid`          | Form input passes or fails validation |
-| `:checked`                     | Checkbox or radio is selected         |
-
-### Pseudo-Elements
-
-Pseudo-elements target parts of an element, using `::`.
-
-- `::before` / `::after` insert generated content (require `content` property).
-- `::first-line` styles the first line of a block.
-- `::first-letter` styles the first letter.
-- `::selection` styles user-selected text.
-- `::placeholder` styles placeholder text.
-
-### Transitions
-
-CSS transitions animate property changes smoothly. Properties: `transition-property`, `transition-duration`, `transition-timing-function` (ease, linear, ease-in-out), `transition-delay`. Shorthand: `transition: all 800ms ease-in-out;`.
-
-```css
-div {
-  height: 300px;
-  width: 300px;
-  background-color: brown;
-  transition: 800ms ease-in-out;
-}
-div:hover {
-  width: 460px;
-  height: 460px;
-}
-```
 
 ### Positioning
 
