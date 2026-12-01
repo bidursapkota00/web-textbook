@@ -26,30 +26,29 @@ Characteristics of web applications include platform independence (accessible fr
 
 **Web 3.0 (2010s to Present)** aims to make web content machine-readable through semantic web technologies. AI, machine learning, and personalisation algorithms are central to this generation. Emerging technologies include decentralised applications (dApps) on blockchain and intelligent assistants.
 
-| Factor            | Web 1.0 (Read)      | Web 2.0 (Social)        | Web 3.0 (Decentralised, AI)    |
-| :---------------- | :------------------ | :---------------------- | :----------------------------- |
-| **Content model** | Read-only, static   | User-generated, dynamic | Machine-readable, personalised |
-| **Interactivity** | Minimal             | Two-way communication   | Intelligent, adaptive          |
-| **Examples**      | Corporate brochures | Social networks, wikis  | Voice assistants, dApps        |
-
 Modern web development trends include Single Page Applications (SPAs), Progressive Web Apps (PWAs), Microservices architecture, Cloud-native applications, and API-first design.
 
 ### Evolution of Web Architecture
 
-**Monolithic Architecture** builds the entire application (UI, business logic, data access) as a single unit. It is straightforward for small projects but becomes difficult to scale. A single defect can crash the entire system. WordPress is a well-known example.
+**Monolithic Architecture** builds the entire application (UI, business logic, data access) as a single unit. It is straightforward for small projects but becomes difficult to scale, entire application must be scaled even when only one component experiences high load. A single defect can crash the entire system. WordPress is a well-known example.
+
+![Monolithic Architecture](/images/unit-4/monolithic.webp)
 
 **Microservices Architecture** decomposes an application into small, independent services communicating via APIs. Each service manages its own data store and can use a different technology stack. This enables high scalability and fault tolerance but introduces operational complexity. Netflix and Amazon use this architecture.
 
+![Microservices Architecture](/images/unit-4/microservices.webp)
+
 **Event-Driven Architecture (EDA)** has services communicating indirectly by emitting and consuming events through a message broker (e.g., Apache Kafka, RabbitMQ). This provides extreme decoupling and real-time responsiveness but makes tracing logic flow more difficult.
+
+![Event-Driven Architecture](/images/unit-1/event-driven.svg)
 
 **Serverless Architecture (Functions as a Service)** allows developers to write individual functions (e.g., AWS Lambda) triggered by events, while the cloud provider manages all server infrastructure. Drawbacks include cold start latency and vendor lock-in.
 
-| Architecture  | Strengths                                   | Weaknesses                                | Example         |
-| :------------ | :------------------------------------------ | :---------------------------------------- | :-------------- |
-| Monolithic    | Simple development, easy deployment         | Poor scalability, single point of failure | WordPress       |
-| Microservices | Scalable, fault-tolerant, independent teams | Operational complexity                    | Netflix, Amazon |
-| Event-Driven  | Decoupled, real-time, high throughput       | Hard to trace, complex infrastructure     | LinkedIn        |
-| Serverless    | No server management, cost-efficient        | Cold starts, vendor lock-in               | AWS Lambda apps |
+![Serverless Architecture](/images/unit-1/serverless.svg)
+
+---
+
+## 1.2 Client-Server Architecture, HTTP, HTTPS, URLs, DNS, and Web Browsers
 
 ### The Request/Response Model
 
@@ -61,15 +60,11 @@ Modern web development trends include Single Page Applications (SPAs), Progressi
 
 ![Dynamic Request/Response Procedure](/images/unit-1/dynamic-req-res.webp)
 
----
-
-## 1.2 Client-Server Architecture, HTTP, HTTPS, URLs, DNS, and Web Browsers
-
 ### Client-Server Architecture
 
-Client-server architecture is a distributed computing model where tasks are divided between clients (service requesters) and servers (service providers). The client handles the user interface and sends requests. The server processes requests, executes business logic, manages data, and returns responses.
+Client-server architecture is a distributed computing model where tasks are divided between clients (service requesters) and servers (service providers). The client handles the user interface and sends requests (web browsers, mobile applications). The server processes requests, executes business logic, manages data, and returns responses (web servers, database servers).
 
-**Single-Tier (Monolithic) Architecture** has the UI, application logic, and data storage all in a single unit on one machine.
+**Single-Tier Architecture** has the UI, application logic, and data storage all in a single unit on one machine.
 
 ![Monolithic Client-Server Architecture](/images/unit-1/monolithic-client-server.webp)
 
@@ -168,7 +163,7 @@ https://www.example.com:443/path/to/resource.html?key1=val1&key2=val2#section
 
 DNS translates human-readable domain names (e.g., `www.example.com`) into IP addresses (e.g., `192.0.2.1`). It is often called "the phonebook of the Internet."
 
-**DNS Resolution Process:** Browser cache check, OS cache check, recursive resolver query (typically ISP), root nameserver query, TLD nameserver query, authoritative nameserver returns the IP, browser establishes connection.
+**DNS Resolution Process:** Browser cache check, OS cache check, recursive DNS resolver query (typically operated by ISP), root nameserver query, TLD nameserver query, authoritative nameserver returns the IP, browser establishes connection.
 
 **DNS Record Types:**
 
@@ -194,22 +189,9 @@ Root (.)
 
 DNS responses are cached at browser, OS, and ISP resolver levels. Each record has a TTL (Time to Live) specifying how long it should be cached.
 
-### Search Engines
-
-A search engine discovers, indexes, and retrieves web content. It operates in three stages: crawling (bots follow hyperlinks to discover content), indexing (pages are analysed and stored in a searchable database), and ranking (results are ranked by relevance, authority, and other factors). Optimising content for higher rankings is called Search Engine Optimisation (SEO).
-
 ### Web Browsers
 
 A web browser retrieves, renders, and enables navigation of web resources. It interprets HTML, CSS, and JavaScript.
-
-**Browser Architecture:**
-
-1. **User Interface** includes the address bar, navigation buttons, bookmarks, and tabs.
-2. **Browser Engine** bridges the UI and the rendering engine.
-3. **Rendering Engine** parses HTML and CSS and displays the output. Engines include Blink (Chrome, Edge, Opera), Gecko (Firefox), and WebKit (Safari).
-4. **Networking Component** handles HTTP/HTTPS requests, cookies, and caching.
-5. **JavaScript Engine** parses and executes JavaScript. Engines include V8 (Chrome) and SpiderMonkey (Firefox).
-6. **Data Storage** manages cookies, LocalStorage, SessionStorage, IndexedDB, and Cache API.
 
 **Browser Rendering Pipeline:**
 
@@ -219,8 +201,6 @@ A web browser retrieves, renders, and enables navigation of web resources. It in
 4. Layout (Reflow) to calculate position and dimensions.
 5. Painting to convert elements into pixels.
 6. Compositing to merge layers for the final image.
-
-Browsers include developer tools for debugging, security features like same-origin policy and HTTPS enforcement, and modern APIs including PWA support, WebRTC, WebAssembly, Geolocation, and Notifications.
 
 ---
 
@@ -268,23 +248,11 @@ Most elements have an opening tag, content, and a closing tag (e.g., `<p>...</p>
 | `<br />`         | Line break (self-closing)          |
 | `<hr />`         | Horizontal rule (self-closing)     |
 
-### Text Formatting Tags
-
-Semantic tags convey meaning: `<strong>` indicates strong importance (rendered bold), `<em>` indicates emphasis (rendered italic). Visual-only tags: `<b>` renders bold, `<i>` renders italic. Other tags: `<mark>` highlights text, `<del>` shows strikethrough, `<ins>` shows underline for inserted text.
+Example:
 
 ```html
-<strong>This text carries strong importance</strong>
-<em>This text is emphasised</em>
-<mark>This text is highlighted</mark>
-<del>This text has been deleted</del>
-<ins>This text has been inserted</ins>
+<input type="number" placeholder="Enter your age" />
 ```
-
-Semantic tags (`<strong>`, `<em>`) are preferred over visual tags (`<b>`, `<i>`) for better accessibility and SEO.
-
-### Comments
-
-HTML comments use `<!-- comment text -->` syntax. They are not rendered by the browser but are visible in the page source.
 
 ### Hyperlinks
 
@@ -321,6 +289,8 @@ Semantic elements describe the purpose and meaning of their content, unlike gene
 | `<article>` | Self-contained content that could be independently distributed             |
 | `<aside>`   | Content tangentially related to the surrounding content (e.g., sidebar)    |
 | `<footer>`  | Footer content such as copyright, contact information, or related links    |
+| `<strong>`  | Indicates strong importance of text (rendered bold)                        |
+| `<em>`      | Indicates emphasis of text (rendered italic)                               |
 
 ```html
 <header>
