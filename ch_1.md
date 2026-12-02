@@ -542,10 +542,10 @@ Inline CSS overrides internal and external CSS. When internal and external confl
 | Selector  | Syntax               | Specificity | Description                                       |
 | :-------- | :------------------- | :---------- | :------------------------------------------------ |
 | Universal | `*`                  | Lowest      | Selects all elements                              |
-| Element   | `p`, `h1`            | Low         | Selects all instances of a tag                    |
-| Class     | `.classname`         | Medium      | Selects elements with a given class (reusable)    |
-| ID        | `#idname`            | High        | Selects a single element with a given ID (unique) |
+| Element   | `p`, `h1`            | Lower       | Selects all instances of a tag                    |
+| Class     | `.classname`         | Low         | Selects elements with a given class (reusable)    |
 | Attribute | `input[type="text"]` | Medium      | Selects elements matching an attribute condition  |
+| ID        | `#idname`            | High        | Selects a single element with a given ID (unique) |
 
 Specificity order (ascending): element selectors, class/attribute selectors, ID selectors, inline styles. The `!important` declaration overrides all specificity.
 
@@ -589,7 +589,7 @@ Margin shorthand accepts one to four values (all sides, vertical/horizontal, or 
 
 Text properties: `text-align` (left, center, right, justify), `text-decoration` (underline, overline, line-through, none), `text-transform` (uppercase, lowercase, capitalize).
 
-Font properties: `font-family` specifies a prioritised font list with a generic fallback. `font-size` sets type size (`rem` is preferred). `font-weight` controls thickness (100 to 900 or keywords). `line-height` sets line spacing (unitless ratio preferred).
+Font properties: `font-family` specifies a prioritised font list with a generic fallback. `font-size` sets type size. `font-weight` controls thickness (100 to 900 or keywords). `line-height` sets line spacing.
 
 Google Fonts can be included via a `<link>` element and referenced in `font-family`.
 
@@ -609,7 +609,7 @@ Bootstrap is included via CDN:
 
 ```html
 <link
-  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
   rel="stylesheet"
 />
 ```
@@ -617,7 +617,7 @@ Bootstrap is included via CDN:
 The JavaScript bundle for interactive components is included before the closing `</body>`:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"></script>
 ```
 
 ### Responsive Breakpoints
