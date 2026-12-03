@@ -16,9 +16,9 @@ Characteristics of web applications include platform independence (accessible fr
 
 ### Evolution of the Web
 
-> Explain the evolution of web architecture. [3] (2082 Chaitra, Regular - BEI)
+_Explain the evolution of web architecture. [3] (2082 Chaitra, Regular - BEI)_
 
-> Explain evolution of web architecture. [2] (2082 Chaitra, Regular - BCT)
+_Explain evolution of web architecture. [2] (2082 Chaitra, Regular - BCT)_
 
 **Web 1.0 (1990s to Early 2000s)** consisted of read-only static HTML pages. Interactivity was minimal and information flow was unidirectional from server to client. Typical examples include early corporate websites and online brochures.
 
@@ -248,6 +248,28 @@ Example:
 <input type="number" placeholder="Enter your age" />
 ```
 
+### Lists
+
+**Unordered Lists (`<ul>`)** display items with bullet markers. Marker styles include `disc` (default), `square`, and `circle`.
+
+**Ordered Lists (`<ol>`)** display items with sequential markers. Numbering types include `1` (Arabic, default), `A` (uppercase letters), `a` (lowercase), `I` (uppercase Roman), and `i` (lowercase Roman).
+
+**List Items (`<li>`)** define individual entries within either list type.
+
+```html
+<ul type="square">
+  <li>First item</li>
+  <li>Second item</li>
+</ul>
+
+<ol type="A">
+  <li>First item</li>
+  <li>Second item</li>
+</ol>
+```
+
+Lists within `<nav>` elements are commonly used for site navigation menus.
+
 ### Hyperlinks
 
 The `<a>` element creates hyperlinks. External link: `<a href="https://www.youtube.com">Visit YouTube</a>`. Internal link: `<a href="about_us.html">About Us</a>`.
@@ -331,28 +353,6 @@ For example, on the traditional web, planning a trip requires manually searching
 
 **OWL (Web Ontology Language)** is built on top of RDF and adds reasoning capabilities. It allows defining classes, properties, and rules. OWL supports equivalence (e.g., `Zip_Code` in System A means the same as `PostalCode` in System B), hierarchy (a `Dog` is a subclass of `Mammal`, so if Fido is a Dog, OWL deduces Fido is a Mammal), and characteristics (if `is_married_to` is symmetric, then John married to Jane implies Jane married to John).
 
-### Lists
-
-**Unordered Lists (`<ul>`)** display items with bullet markers. Marker styles include `disc` (default), `square`, and `circle`.
-
-**Ordered Lists (`<ol>`)** display items with sequential markers. Numbering types include `1` (Arabic, default), `A` (uppercase letters), `a` (lowercase), `I` (uppercase Roman), and `i` (lowercase Roman).
-
-**List Items (`<li>`)** define individual entries within either list type.
-
-```html
-<ul type="square">
-  <li>First item</li>
-  <li>Second item</li>
-</ul>
-
-<ol type="A">
-  <li>First item</li>
-  <li>Second item</li>
-</ol>
-```
-
-Lists within `<nav>` elements are commonly used for site navigation menus.
-
 ## 1.4 Forms, Inputs, Tables, and Multimedia
 
 ### Forms and Input Elements
@@ -382,7 +382,7 @@ HTML forms collect user input and submit it to a server. The `<form>` element is
 
 Additional form elements: `<label>` associates text with a control (its `for` matches the input's `id`), `<select>` creates a dropdown with `<option>` elements, and `<textarea>` creates a multi-line input with `rows` and `cols` attributes.
 
-**Student Registration Form (BCT 2082 Q1):**
+_Create an HTML form that includes Student Roll Number (Number), Student Name (Text), Student Faculty (Select field with options Computer, Electronics and Electrical Engineering) and a submit button. [4] (2082 Chaitra, Regular - BCT)_
 
 ```html
 <form action="#" method="post">
@@ -404,7 +404,7 @@ Additional form elements: `<label>` associates text with a control (its `for` ma
 </form>
 ```
 
-**Student Registration Form (Model Question):**
+_Design an HTML form for student registration with the following: name, email, phone, program selection (dropdown), and a submit button. [4] (Model Question)_
 
 ```html
 <form action="#" method="post">
