@@ -26,8 +26,6 @@ _Explain evolution of web architecture. [2] (2082 Chaitra, Regular - BCT)_
 
 **Web 3.0 (2010s to Present)** aims to make web content machine-readable through semantic web technologies. AI, machine learning, and personalisation algorithms are central to this generation. Emerging technologies include decentralised applications (dApps) on blockchain and intelligent assistants.
 
-Modern web development trends include Single Page Applications (SPAs), Progressive Web Apps (PWAs), Microservices architecture, Cloud-native applications, and API-first design.
-
 ### Evolution of Web Architecture
 
 **Monolithic Architecture** builds the entire application (UI, business logic, data access) as a single unit. It is straightforward for small projects but becomes difficult to scale, entire application must be scaled even when only one component experiences high load. A single defect can crash the entire system. WordPress is a well-known example.
