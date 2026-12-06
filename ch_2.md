@@ -37,21 +37,17 @@ JavaScript code can be integrated into an HTML document through three methods.
 
 External scripts are the preferred approach for production applications because they promote modularity, enable browser caching, and reduce HTML file size.
 
-The `<noscript>` element provides fallback content displayed only when JavaScript is disabled in the user's browser:
-
-```html
-<noscript>
-  <p>JavaScript is disabled. Please enable it for full functionality.</p>
-</noscript>
-```
-
 ### JavaScript Execution Model
 
 JavaScript executes on a single thread, meaning only one piece of code runs at any given time. Despite being single-threaded, JavaScript handles asynchronous operations efficiently through its event-driven architecture consisting of the call stack, Web APIs, the callback queue, and the event loop.
 
-The **call stack** is a LIFO data structure that tracks function execution. When a function is called, it is pushed onto the stack, and when it returns, it is popped off.
+**Call Stack:**
 
-The **event loop** continuously monitors the call stack and callback queue. When the call stack is empty, the event loop moves the first callback from the queue onto the stack for execution.
+The call stack is a LIFO data structure that tracks function execution. When a function is called, it is pushed onto the stack, and when it returns, it is popped off.
+
+**Event Loop:**
+
+The event loop continuously monitors the call stack and callback queue. When the call stack is empty, the event loop moves the first callback from the queue onto the stack for execution.
 
 ```javascript
 console.log("Start");
@@ -64,19 +60,18 @@ console.log("End");
 
 Even with a delay of 0 milliseconds, the timeout callback does not execute until the call stack is empty.
 
-![JavaScript Execution Model](/images/unit-2/js-model.webp)
+**Execution Context:**
 
-**Microtasks vs Macrotasks:** JavaScript maintains two task queues with different priorities. Microtasks include Promise callbacks (`.then()`, `.catch()`, `.finally()`) and `MutationObserver` callbacks. Macrotasks include `setTimeout`, `setInterval`, I/O operations, and UI rendering events. All microtasks must complete before the event loop processes the next macrotask.
+Every time JavaScript code runs, the engine creates an execution context, an internal data structure containing:
 
-```javascript
-console.log("1");
-setTimeout(() => console.log("2"), 0);
-Promise.resolve().then(() => console.log("3"));
-console.log("4");
-// Output: 1, 4, 3, 2
-```
+1. **Variable environment:** The variables and function declarations accessible in the current scope.
+2. **Scope chain:** Access to variables declared in outer (enclosing) scopes.
+3. **`this` binding:** The reference to the current `this` value.
 
-Promise callbacks always execute before `setTimeout` callbacks even if both are ready simultaneously.
+There are two types of execution context:
+
+1. **Global Execution Context:** Created when the script starts executing. There is one global execution context per script execution environment.
+2. **Function Execution Context:** Created each time a function is called. Destroyed when the function returns.
 
 ### Data Types
 
@@ -87,36 +82,29 @@ JavaScript data types are classified into primitive types and composite (referen
 **Composite types** are objects stored as references: Object (key-value pairs), Array (ordered indexed collection), and Function (callable block of code).
 
 ```javascript
-let num = 42;                        // Number
-let greeting = "Hello, World!";      // String
-let isActive = true;                 // Boolean
-let unassigned;                      // Undefined
-let emptyValue = null;               // Null
-let uniqueKey = Symbol("key");       // Symbol
+let num = 42; // Number
+let greeting = "Hello, World!"; // String
+let isActive = true; // Boolean
+let unassigned; // Undefined
+let emptyValue = null; // Null
+let uniqueKey = Symbol("key"); // Symbol
 let person = { name: "John", age: 30 }; // Object
-let arr = [1, 2, 3, 4, 5];          // Array
-function add(a, b) { return a + b; } // Function
+let arr = [1, 2, 3, 4, 5]; // Array
+function add(a, b) {
+  return a + b;
+} // Function
 ```
 
 ### Variables: var, let, and const
 
-| Feature       | `var`                            | `let`                    | `const`                  |
-| :------------ | :------------------------------- | :----------------------- | :----------------------- |
-| Scope         | Function / global                | Block                    | Block                    |
-| Redeclaration | Allowed                          | Not allowed              | Not allowed              |
-| Reassignment  | Allowed                          | Allowed                  | Not allowed              |
-| Hoisting      | Yes (initialised as `undefined`) | Yes (temporal dead zone) | Yes (temporal dead zone) |
-| Introduced in | ES1                              | ES6                      | ES6                      |
+| Feature       | `var`    | `let`       | `const`     |
+| :------------ | :------- | :---------- | :---------- |
+| Scope         | Function | Block       | Block       |
+| Redeclaration | Allowed  | Not allowed | Not allowed |
+| Reassignment  | Allowed  | Allowed     | Not allowed |
+| Introduced in | ES1      | ES6         | ES6         |
 
 `var` declares function-scoped variables that can be redeclared and are not confined to block scope. `let` (ES6) declares block-scoped variables that cannot be redeclared within the same scope. `const` (ES6) declares block-scoped, read-only references that must be initialised at declaration. However, if the value is an object or array, its contents can still be mutated.
-
-```javascript
-const fruits = ["apple", "banana"];
-fruits.push("cherry"); // Allowed, mutating the array
-// fruits = ["grape"];  // TypeError, reassigning the binding
-```
-
-Use `const` by default, `let` when the value must change, and avoid `var` in modern JavaScript.
 
 ### Control Structures
 
@@ -138,14 +126,44 @@ if (age >= 18) {
 ```javascript
 let day = 3;
 switch (day) {
-  case 1: dayName = "Monday"; break;
-  case 2: dayName = "Tuesday"; break;
-  case 3: dayName = "Wednesday"; break;
-  default: dayName = "Unknown day";
+  case 1:
+    dayName = "Monday";
+    break;
+  case 2:
+    dayName = "Tuesday";
+    break;
+  case 3:
+    dayName = "Wednesday";
+    break;
+  default:
+    dayName = "Unknown day";
 }
 ```
 
 **Loops** include `for`, `while`, and `do...while`. The `for` loop executes a block a predetermined number of times. The `while` loop evaluates the condition before each iteration. The `do...while` loop evaluates the condition after each iteration, guaranteeing at least one execution.
+
+```js
+for (let i = 1; i <= 5; i++) {
+  console.log("Count: " + i);
+}
+
+let colors = ["red", "green", "blue"];
+for (let i = 0; i < colors.length; i++) {
+  console.log(colors[i]);
+}
+
+let count = 1;
+while (count <= 3) {
+  console.log("While loop count: " + count);
+  count++;
+}
+
+let num = 1;
+do {
+  console.log("Do-while count: " + num);
+  num++;
+} while (num <= 3);
+```
 
 ### Functions
 
@@ -162,7 +180,7 @@ function greet(name) {
 **Function expressions** assign a function to a variable and are not hoisted:
 
 ```javascript
-let multiply = function(a, b) {
+let multiply = function (a, b) {
   return a * b;
 };
 ```
@@ -180,19 +198,19 @@ let square = (x) => x * x;
 
 _Table: Comparison of regular functions and arrow functions._
 
-| Feature            | Regular Function                                   | Arrow Function                               |
-| :----------------- | :------------------------------------------------- | :------------------------------------------- |
-| Syntax             | `function name() {}`                               | `const name = () => {}`                      |
-| `this` binding     | Dynamic, determined by how the function is called  | Lexical, inherited from the enclosing scope  |
-| `arguments` object | Available                                          | Not available (use rest parameters)          |
-| Constructor usage  | Can be used with `new`                             | Cannot be used with `new`                    |
-| Hoisting           | Declarations are hoisted                           | Not hoisted (variable binding rules apply)   |
+| Feature            | Regular Function                                  | Arrow Function                              |
+| :----------------- | :------------------------------------------------ | :------------------------------------------ |
+| Syntax             | `function name() {}`                              | `const name = () => {}`                     |
+| `this` binding     | Dynamic, determined by how the function is called | Lexical, inherited from the enclosing scope |
+| `arguments` object | Available                                         | Not available (use rest parameters)         |
+| Constructor usage  | Can be used with `new`                            | Cannot be used with `new`                   |
+| Hoisting           | Declarations are hoisted                          | Not hoisted (variable binding rules apply)  |
 
 ```javascript
 // Regular function: `this` refers to the calling object
 const obj1 = {
   value: 10,
-  getValue: function() {
+  getValue: function () {
     console.log(this.value); // 10
   },
 };
@@ -309,7 +327,7 @@ Events are actions or occurrences detected by the browser that JavaScript can re
 let btn = document.getElementById("btn");
 let text = document.getElementById("text");
 
-btn.addEventListener("click", function() {
+btn.addEventListener("click", function () {
   text.textContent = "Hello, Web Elective";
   text.style.color = "red";
 });
@@ -356,7 +374,8 @@ function handleSubmit(event) {
 
   if (!name) return alert("Name is required");
   if (!email.includes("@")) return alert("Please enter a valid email");
-  if (password.length < 6) return alert("Password must be at least 6 characters");
+  if (password.length < 6)
+    return alert("Password must be at least 6 characters");
   if (password !== confirmPassword) return alert("Passwords did not match");
   alert("Form submitted successfully!");
 }
@@ -491,11 +510,11 @@ jQuery can be loaded via CDN or hosted locally:
 jQuery code that manipulates the DOM must execute after the DOM is fully constructed:
 
 ```javascript
-$(document).ready(function() {
+$(document).ready(function () {
   // jQuery code here
 });
 // Shorthand:
-$(function() {
+$(function () {
   // Equivalent
 });
 ```
@@ -505,12 +524,12 @@ $(function() {
 jQuery selectors use CSS selector syntax within the `$()` function:
 
 ```javascript
-$("#myId");          // Select by ID
-$(".myClass");       // Select by class
-$("p");              // Select by tag
-$("[data-toggle]");  // Attribute selector
-$("div > p");        // Direct child selector
-$("li:first");       // Pseudo-class selector
+$("#myId"); // Select by ID
+$(".myClass"); // Select by class
+$("p"); // Select by tag
+$("[data-toggle]"); // Attribute selector
+$("div > p"); // Direct child selector
+$("li:first"); // Pseudo-class selector
 ```
 
 ### DOM Manipulation
@@ -548,17 +567,19 @@ $(".container").empty();
 ### Event Handling
 
 ```javascript
-$("#button").click(function() {
+$("#button").click(function () {
   alert("Button clicked!");
 });
 
-$("h1").mouseenter(function() {
-  $(this).css("background", "red");
-}).mouseleave(function() {
-  $(this).css("background", "blue");
-});
+$("h1")
+  .mouseenter(function () {
+    $(this).css("background", "red");
+  })
+  .mouseleave(function () {
+    $(this).css("background", "blue");
+  });
 
-$("input").keyup(function() {
+$("input").keyup(function () {
   $("p").text($(this).val());
 });
 ```
@@ -603,12 +624,12 @@ AJAX enables web pages to communicate with a server asynchronously without full 
 $.ajax({
   url: "https://jsonplaceholder.typicode.com/posts",
   method: "GET",
-  success: function(data) {
-    data.forEach(function(post) {
+  success: function (data) {
+    data.forEach(function (post) {
       $("#content").append(`<p><strong>${post.id}:</strong> ${post.title}</p>`);
     });
   },
-  error: function(error) {
+  error: function (error) {
     console.error("Error fetching posts:", error);
   },
 });
@@ -909,9 +930,9 @@ function App() {
 **Rendering lists with map():** Each rendered element requires a unique `key` prop:
 
 ```jsx
-{laptops.map((laptop, index) => (
-  <ProductCard key={index} {...laptop} />
-))}
+{
+  laptops.map((laptop, index) => <ProductCard key={index} {...laptop} />);
+}
 ```
 
 **The children prop** contains JSX elements placed between a component's opening and closing tags:
@@ -963,11 +984,11 @@ React enforces one-way data flow. Data flows from parent to child via props. Whe
 
 The **useEffect** hook performs side effects like data fetching, event listeners, and timers. It accepts a callback and an optional dependency array:
 
-| Dependency Array     | When the Effect Runs                                    |
-| :------------------- | :------------------------------------------------------ |
-| Omitted (no array)   | After every render                                      |
-| Empty array `[]`     | Only once, after initial render (mounting)              |
-| With values `[a, b]` | After initial render, and whenever `a` or `b` change    |
+| Dependency Array     | When the Effect Runs                                 |
+| :------------------- | :--------------------------------------------------- |
+| Omitted (no array)   | After every render                                   |
+| Empty array `[]`     | Only once, after initial render (mounting)           |
+| With values `[a, b]` | After initial render, and whenever `a` or `b` change |
 
 Cleanup functions returned from `useEffect` execute on unmount:
 
@@ -991,10 +1012,20 @@ npm install react-router-dom
 Core components include `<BrowserRouter>` (wraps the app, provides routing context), `<Routes>` (renders the first matching route), `<Route>` (maps a URL path to a component), `<Link>` (navigates without page reload), and `useParams()` (extracts dynamic URL parameters).
 
 ```jsx
-import { BrowserRouter, Routes, Route, Link, useParams } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Link,
+  useParams,
+} from "react-router-dom";
 
-function Home() { return <h2>Home Page</h2>; }
-function About() { return <h2>About Page</h2>; }
+function Home() {
+  return <h2>Home Page</h2>;
+}
+function About() {
+  return <h2>About Page</h2>;
+}
 function UserProfile() {
   const { userId } = useParams();
   return <h2>User Profile: {userId}</h2>;
@@ -1032,7 +1063,9 @@ function FetchUsers() {
   useEffect(() => {
     const fetchUsers = async () => {
       try {
-        const response = await fetch("https://jsonplaceholder.typicode.com/users");
+        const response = await fetch(
+          "https://jsonplaceholder.typicode.com/users",
+        );
         if (!response.ok) throw new Error("Failed to fetch users");
         const data = await response.json();
         setUsers(data);
