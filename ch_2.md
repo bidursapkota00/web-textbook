@@ -210,61 +210,20 @@ function greet(name) {
 }
 ```
 
+**Default parameters** (ES6) allow functions to use fallback values when arguments are not provided:
+
+```javascript
+function greet(name = "Guest", age = 0) {
+  return `Hi, I'm ${name} and I'm ${age} years old.`;
+}
+```
+
 **Function expressions** assign a function to a variable and are not hoisted:
 
 ```javascript
 let multiply = function (a, b) {
   return a * b;
 };
-```
-
-**Arrow functions** (ES6) provide concise syntax. When the body contains a single expression, curly braces and `return` can be omitted:
-
-```javascript
-let add = (a, b) => a + b;
-let square = (x) => x * x;
-```
-
-_Differentiate arrow function with regular functions. Why do we need local and session storage? Explain. [2+3] (2082 Chaitra, Regular - BEI)_
-
-_Differentiate between arrow functions and normal functions in JavaScript with example. Explain JavaScript events with suitable example. [3+3] (2082 Chaitra, Regular - BCT)_
-
-_Table: Comparison of regular functions and arrow functions._
-
-| Regular Function                                       | Arrow Function                                                 |
-| :----------------------------------------------------- | :------------------------------------------------------------- |
-| Uses `function name() {}` syntax                       | Uses `const name = () => {}` syntax                            |
-| Dynamic `this` binding, determined by how it is called | Lexical `this` binding, inherited from the enclosing scope     |
-| Has its own `arguments` object                         | Does not have its own `arguments` object (use rest parameters) |
-| Can be used as a constructor with `new`                | Cannot be used as a constructor with `new`                     |
-| Function declarations are hoisted                      | Not hoisted (variable binding rules apply)                     |
-
-```javascript
-// Regular function: `this` refers to the calling object
-const obj1 = {
-  value: 10,
-  getValue: function () {
-    console.log(this.value); // 10
-  },
-};
-obj1.getValue();
-
-// Arrow function: `this` is inherited from the enclosing scope
-const obj2 = {
-  value: 10,
-  getValue: () => {
-    console.log(this.value); // undefined (outer scope's `this`)
-  },
-};
-obj2.getValue();
-```
-
-**Default parameters** (ES6) allow functions to use fallback values when arguments are not provided:
-
-```javascript
-function introduce(name = "Guest", age = 0) {
-  return `Hi, I'm ${name} and I'm ${age} years old.`;
-}
 ```
 
 ---
@@ -674,11 +633,9 @@ $.ajax({
 
 ES6 (ECMAScript 2015) introduced significant improvements to JavaScript including `let`/`const`, arrow functions, template literals, destructuring, the spread/rest operator, classes, modules, promises, and `async`/`await`.
 
-> List and explain any three features of Modern JavaScript with code snippets (ES6+). [6] (Model Question)
+_List and explain any three features of Modern JavaScript with code snippets (ES6+). [6] (Model Question)_
 
-**let and const** provide block-scoped variable declarations, replacing the function-scoped `var`.
-
-**Arrow functions** offer concise syntax and lexical `this` binding (as discussed in section 2.1).
+**`let` and `const`** provide block-scoped variable declarations, replacing the function-scoped `var`.
 
 **Template literals** use backticks and `${}` for string interpolation:
 
@@ -687,14 +644,46 @@ const name = "Alice";
 console.log(`Hello, ${name}! You are ${25} years old.`);
 ```
 
-**Destructuring** extracts values from arrays and properties from objects:
+### 2.2.1 Arrow Functions, Destructuring, Spread/Rest Operators
+
+#### Arrow Functions
+
+Arrow functions (ES6) provide concise syntax. When the body contains a single expression, curly braces and `return` can be omitted:
 
 ```javascript
+let add = (a, b) => a + b;
+const greet = (name) => `Hello, ${name}!`;
+```
+
+_Differentiate arrow function with regular functions. Why do we need local and session storage? Explain. [2+3] (2082 Chaitra, Regular - BEI)_
+
+_Differentiate between arrow functions and normal functions in JavaScript with example. Explain JavaScript events with suitable example. [3+3] (2082 Chaitra, Regular - BCT)_
+
+_Table: Comparison of regular functions and arrow functions._
+
+| Regular Function                                       | Arrow Function                                                 |
+| :----------------------------------------------------- | :------------------------------------------------------------- |
+| Uses `function name() {}` syntax                       | Uses `const name = () => {}` syntax                            |
+| Dynamic `this` binding, determined by how it is called | Lexical `this` binding, inherited from the enclosing scope     |
+| Has its own `arguments` object                         | Does not have its own `arguments` object (use rest parameters) |
+| Can be used as a constructor with `new`                | Cannot be used as a constructor with `new`                     |
+| Function declarations are hoisted                      | Not hoisted (variable binding rules apply)                     |
+
+#### Destructuring
+
+**Destructuring** extracts values from arrays and properties from objects into distinct variables:
+
+```javascript
+// Array destructuring
 let [first, second] = [1, 2, 3]; // first = 1, second = 2
+
+// Object destructuring
 let { firstName, age } = { firstName: "John", age: 30 };
 ```
 
-**The spread operator** (`...`) expands iterables into individual elements:
+#### Spread and Rest Operators
+
+**The spread operator** (`...`) expands iterables or object properties into individual elements:
 
 ```javascript
 const original = [1, 2, 3];
@@ -705,7 +694,7 @@ const person = { name: "Ram", age: 24 };
 const extended = { ...person, address: "Lalitpur" };
 ```
 
-**Rest parameters** collect an indefinite number of arguments into an array:
+**Rest parameters** (`...`) collect an indefinite number of arguments into a single array:
 
 ```javascript
 function sum(...numbers) {
@@ -716,64 +705,11 @@ function sum(...numbers) {
 console.log(sum(1, 2, 3)); // 6
 ```
 
-**Classes** provide a clearer syntax for object-oriented programming:
-
-```javascript
-class Person {
-  constructor(name, age) {
-    this.name = name;
-    this.age = age;
-  }
-  greet() {
-    return `Hello, my name is ${this.name}`;
-  }
-}
-```
-
-### Modules and Imports
-
-JavaScript modules (ES6) allow splitting code into separate files, promoting reusability and clean organization. A module has its own scope, can export variables, functions, or classes, and can import from other modules.
-
-```html
-<script type="module" src="script.js"></script>
-```
-
-**Named exports** allow exporting multiple members by name:
-
-```javascript
-// math.js
-export const add = (a, b) => a + b;
-export const sub = (a, b) => a - b;
-
-// main.js
-import { add, sub } from "./math.js";
-```
-
-**Default exports** allow one default export per module:
-
-```javascript
-// greet.js
-export default function greet(name) {
-  return `Hello ${name}`;
-}
-
-import greet from "./greet.js";
-```
-
-Imports can be renamed with `as`, and all exports can be imported as a namespace:
-
-```javascript
-import { add as sum } from "./math.js";
-import * as math from "./math.js";
-```
-
----
-
-## 2.2.1 Callbacks, Promises, Async/Await
+### 2.2.2 Callbacks, Promises, Async/Await
 
 > Short Notes on: Callbacks. [2.5] (2082 Chaitra, Regular - BCT)
 
-### Callbacks
+#### Callbacks
 
 A callback is a function passed as an argument to another function, to be executed at a later time, typically after an asynchronous operation completes. JavaScript is single-threaded but handles asynchronous tasks through callbacks, allowing continued execution while waiting for operations like API calls, timers, and event handling.
 
@@ -807,7 +743,7 @@ fetchData("user", (err, data) => {
 });
 ```
 
-### Promises
+#### Promises
 
 A Promise is an object representing the eventual completion or failure of an asynchronous operation. A Promise exists in one of three states: Pending (operation not yet completed), Fulfilled/Resolved (completed successfully), or Rejected (operation failed).
 
@@ -840,7 +776,7 @@ fetchData("user")
   .finally(() => console.log("Request completed"));
 ```
 
-### Async/Await
+#### Async/Await
 
 The `async`/`await` syntax (ES2017) is syntactic sugar over Promises that makes asynchronous code appear synchronous. A function declared with `async` always returns a Promise. The `await` keyword pauses execution until the awaited Promise settles:
 
@@ -876,6 +812,43 @@ const [result1, result2, result3] = await Promise.all([
 const res = await fetch("https://jsonplaceholder.typicode.com/posts/1");
 const data = await res.json();
 console.log(data.title);
+```
+
+### 2.2.3 Modules and Imports
+
+JavaScript modules (ES6) allow splitting code into separate files, promoting reusability and clean organization. A module has its own scope, can export variables, functions, or classes, and can import from other modules.
+
+```html
+<script type="module" src="script.js"></script>
+```
+
+**Named exports** allow exporting multiple members by name:
+
+```javascript
+// math.js
+export const add = (a, b) => a + b;
+export const sub = (a, b) => a - b;
+
+// main.js
+import { add, sub } from "./math.js";
+```
+
+**Default exports** allow one default export per module:
+
+```javascript
+// greet.js
+export default function greet(name) {
+  return `Hello ${name}`;
+}
+
+import greet from "./greet.js";
+```
+
+Imports can be renamed with `as`, and all exports can be imported as a namespace:
+
+```javascript
+import { add as sum } from "./math.js";
+import * as math from "./math.js";
 ```
 
 ---
