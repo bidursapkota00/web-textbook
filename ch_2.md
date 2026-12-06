@@ -97,12 +97,12 @@ function add(a, b) {
 
 ### Variables: var, let, and const
 
-| Feature       | `var`    | `let`       | `const`     |
-| :------------ | :------- | :---------- | :---------- |
-| Scope         | Function | Block       | Block       |
-| Redeclaration | Allowed  | Not allowed | Not allowed |
-| Reassignment  | Allowed  | Allowed     | Not allowed |
-| Introduced in | ES1      | ES6         | ES6         |
+| `var`                               | `let`                                  | `const`                                |
+| :---------------------------------- | :------------------------------------- | :------------------------------------- |
+| Function-scoped                     | Block-scoped                           | Block-scoped                           |
+| Can be redeclared in the same scope | Cannot be redeclared in the same scope | Cannot be redeclared in the same scope |
+| Can be reassigned                   | Can be reassigned                      | Cannot be reassigned                   |
+| Introduced in ES1                   | Introduced in ES6                      | Introduced in ES6                      |
 
 `var` declares function-scoped variables that can be redeclared and are not confined to block scope. `let` (ES6) declares block-scoped variables that cannot be redeclared within the same scope. `const` (ES6) declares block-scoped, read-only references that must be initialised at declaration. However, if the value is an object or array, its contents can still be mutated.
 
@@ -165,6 +165,39 @@ do {
 } while (num <= 3);
 ```
 
+For iterating over objects and arrays, JavaScript also provides `for...in`, `for...of`, `forEach()`, and `map()`:
+
+- **`for...in`** iterates over the enumerable property keys of an object.
+- **`for...of`** (ES6) iterates directly over the values of iterable objects such as arrays and strings.
+- **`forEach()`** is an array method that executes a callback function once for each element and returns `undefined`.
+- **`map()`** is an array method that transforms each element with a callback function and returns a new array without modifying the original.
+
+```javascript
+// for...in: iterates over object keys
+let student = { name: "Asha", age: 21, branch: "BCT" };
+for (let key in student) {
+  console.log(key + ": " + student[key]);
+}
+
+// for...of: iterates over iterable values
+let fruits = ["apple", "banana", "cherry"];
+for (let fruit of fruits) {
+  console.log(fruit);
+}
+
+// forEach(): executes a callback for each array element
+fruits.forEach(function (fruit, index) {
+  console.log(index + ": " + fruit);
+});
+
+// map(): creates a new array of transformed elements
+let numbers = [1, 2, 3, 4];
+let doubled = numbers.map(function (n) {
+  return n * 2;
+});
+console.log(doubled); // [2, 4, 6, 8]
+```
+
 ### Functions
 
 A function is a reusable block of code that performs a specific task. JavaScript provides several ways to define functions.
@@ -192,19 +225,19 @@ let add = (a, b) => a + b;
 let square = (x) => x * x;
 ```
 
-> Differentiate arrow function with regular functions. Why do we need local and session storage? Explain. [2+3] (2082 Chaitra, Regular - BEI)
+_Differentiate arrow function with regular functions. Why do we need local and session storage? Explain. [2+3] (2082 Chaitra, Regular - BEI)_
 
-> Differentiate between arrow functions and normal functions in JavaScript with example. Explain JavaScript events with suitable example. [3+3] (2082 Chaitra, Regular - BCT)
+_Differentiate between arrow functions and normal functions in JavaScript with example. Explain JavaScript events with suitable example. [3+3] (2082 Chaitra, Regular - BCT)_
 
 _Table: Comparison of regular functions and arrow functions._
 
-| Feature            | Regular Function                                  | Arrow Function                              |
-| :----------------- | :------------------------------------------------ | :------------------------------------------ |
-| Syntax             | `function name() {}`                              | `const name = () => {}`                     |
-| `this` binding     | Dynamic, determined by how the function is called | Lexical, inherited from the enclosing scope |
-| `arguments` object | Available                                         | Not available (use rest parameters)         |
-| Constructor usage  | Can be used with `new`                            | Cannot be used with `new`                   |
-| Hoisting           | Declarations are hoisted                          | Not hoisted (variable binding rules apply)  |
+| Regular Function                                       | Arrow Function                                                 |
+| :----------------------------------------------------- | :------------------------------------------------------------- |
+| Uses `function name() {}` syntax                       | Uses `const name = () => {}` syntax                            |
+| Dynamic `this` binding, determined by how it is called | Lexical `this` binding, inherited from the enclosing scope     |
+| Has its own `arguments` object                         | Does not have its own `arguments` object (use rest parameters) |
+| Can be used as a constructor with `new`                | Cannot be used as a constructor with `new`                     |
+| Function declarations are hoisted                      | Not hoisted (variable binding rules apply)                     |
 
 ```javascript
 // Regular function: `this` refers to the calling object
