@@ -1,11 +1,16 @@
+import os
 import markdown
 import weasyprint
-import os
+from pygments.formatters import HtmlFormatter
+
+# brew install glib pango cairo
+# export DYLD_LIBRARY_PATH="$(brew --prefix)/lib:$DYLD_LIBRARY_PATH"
+# pip install markdown weasyprint
 
 # ── CONFIG ──────────────────────────────────────────
-MD_FILE = "PROTOCOLS_HTML_CSS_rewritten.md"       # your markdown file
+MD_FILE = "ch_1.md"       # your markdown file
 CSS_FILE = "style.css"         # your stylesheet
-OUT_FILE = "PROTOCOLS_HTML_CSS.pdf"   # output PDF name
+OUT_FILE = "ch_1.pdf"   # output PDF name
 TITLE = "Web Application Programming"
 AUTHOR = "Bidur Sapkota"
 YEAR = "2026"
@@ -15,6 +20,8 @@ YEAR = "2026"
 with open(MD_FILE, "r", encoding="utf-8") as f:
     md_text = f.read()
 
+pygments_css = HtmlFormatter(style='default').get_style_defs('.codehilite')
+
 # Convert markdown to HTML
 md = markdown.Markdown(extensions=[
     "extra",        # tables, fenced code, footnotes
@@ -22,7 +29,8 @@ md = markdown.Markdown(extensions=[
     "toc",          # table of contents
     "meta",         # metadata
     "nl2br",        # newline to <br>
-])
+    "sane_lists",
+], tab_length=2)
 body_html = md.convert(md_text)
 
 # Fix image paths — remove leading slash
@@ -38,7 +46,10 @@ html = f"""<!DOCTYPE html>
 <head>
     <meta charset="UTF-8">
     <title>{TITLE}</title>
-    <style>{css_content}</style>
+    <style>
+    {css_content}
+    {pygments_css}
+    </style>
 </head>
 <body>
     {body_html}
