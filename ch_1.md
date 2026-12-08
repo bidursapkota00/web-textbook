@@ -32,6 +32,12 @@ _Explain evolution of web architecture. [2] (2082 Chaitra, Regular - BCT)_
 
 ![Monolithic Architecture](/images/unit-4/monolithic.webp)
 
+**Single Page Architecture**
+
+A Single Page Application (SPA) is a web application architecture that updates the current page dynamically rather than requesting entirely new pages from the server. When a user interacts with the interface, the SPA fetches only the required data, preventing full page reloads.
+
+![Single Page Architecture](/images/unit-1/spa.svg)
+
 **Microservices Architecture** decomposes an application into small, independent services communicating via APIs. Each service manages its own data store and can use a different technology stack. This enables high scalability and fault tolerance but introduces operational complexity. Netflix and Amazon use this architecture.
 
 ![Microservices Architecture](/images/unit-4/microservices.webp)
