@@ -292,11 +292,11 @@ The `href` attribute specifies the destination URL. The `target` attribute contr
 
 ### Semantic HTML5 Elements
 
-> What are semantic HTML5 elements? Explain. [4] (2082 Chaitra, Regular - BEI)
+_What are semantic HTML5 elements? Explain. [4] (2082 Chaitra, Regular - BEI)_
 
-> Why do we need semantic elements? [2] (2082 Chaitra, Regular - BCT)
+_Why do we need semantic elements? [2] (2082 Chaitra, Regular - BCT)_
 
-> Explain the concept of semantic web. [4] (Model Question)
+_Explain the concept of semantic web. [4] (Model Question)_
 
 Semantic elements describe the purpose and meaning of their content, unlike generic containers like `<div>` and `<span>` that carry no inherent meaning. They improve accessibility (screen readers understand page structure), SEO (search engines better index content), and maintainability (developers understand layout from markup).
 
@@ -351,19 +351,23 @@ Semantic elements describe the purpose and meaning of their content, unlike gene
 
 The Semantic Web is an extension of the World Wide Web envisioned by Tim Berners-Lee. The traditional web is a "Web of Documents" designed for humans, while the Semantic Web is a "Web of Data" designed to be read and understood by machines. Information is structured so that computers can understand what the data means, not just where it is. Machines can understand context and intent, so search engines match results by meaning rather than just keywords. Data across different systems can communicate, enabling interoperability, and machines can reason and draw conclusions.
 
-For example, on the traditional web, planning a trip requires manually searching conference dates, nearby hotels, and restaurants. On the Semantic Web, an automated agent could read metadata like `[Event: Conference]`, `[Location: Tokyo Big Sight]`, `[Dates: Oct 12-14]` and cross-reference it with calendar, hotel, and restaurant databases automatically.
+For example, on the traditional web, planning a trip requires manually searching conference dates, nearby hotels, and restaurants. On the Semantic Web, an automated agent could read metadata like `Event: Conference`, `Location: Tokyo Big Sight`, `Dates: Oct 12-14` and cross-reference it with calendar, hotel, and restaurant databases automatically.
 
-**RDF (Resource Description Framework)** is the foundational data model. It breaks down knowledge into triples: Subject (the thing), Predicate (the relationship), and Object (the value or related thing). For example, "The Matrix was directed by the Wachowskis" becomes Subject: `<The Matrix>`, Predicate: `<directed_by>`, Object: `<The Wachowskis>`. These are URIs that point to universally agreed definitions, preventing ambiguity.
+**RDF (Resource Description Framework)** is the foundational data model. It breaks down knowledge into triples: Subject (the thing), Predicate (the relationship), and Object (the value or related thing). For example, "Albert Einstein was born in Germany" where Subject is `Albert Einstein`, Predicate is `born_in`, and Object is `Germany`. These are URIs that point to universally agreed definitions, preventing ambiguity.
+
+![RDF Example](images/unit-1/rdf.svg)
 
 **OWL (Web Ontology Language)** is built on top of RDF and adds reasoning capabilities. It allows defining classes, properties, and rules. OWL supports equivalence (e.g., `Zip_Code` in System A means the same as `PostalCode` in System B), hierarchy (a `Dog` is a subclass of `Mammal`, so if Fido is a Dog, OWL deduces Fido is a Mammal), and characteristics (if `is_married_to` is symmetric, then John married to Jane implies Jane married to John).
+
+![OWL Example](images/unit-1/owl.svg)
 
 ## 1.4 Forms, Inputs, Tables, and Multimedia
 
 ### Forms and Input Elements
 
-> Create an HTML form that includes Student Roll Number (Number), Student Name (Text), Student Faculty (Select field with options Computer, Electronics and Electrical Engineering) and a submit button. [4] (2082 Chaitra, Regular - BCT)
+_Create an HTML form that includes Student Roll Number (Number), Student Name (Text), Student Faculty (Select field with options Computer, Electronics and Electrical Engineering) and a submit button. [4] (2082 Chaitra, Regular - BCT)_
 
-> Design an HTML form for student registration with the following: name, email, phone, program selection (dropdown), and a submit button. [4] (Model Question)
+_Design an HTML form for student registration with the following: name, email, phone, program selection (dropdown), and a submit button. [4] (Model Question)_
 
 HTML forms collect user input and submit it to a server. The `<form>` element is the container. The `action` attribute specifies the submission URL, and the `method` attribute specifies the HTTP method (`get` or `post`).
 
