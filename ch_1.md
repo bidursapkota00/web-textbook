@@ -510,23 +510,16 @@ Add following styles to the table:
 <img src="images/building.webp" height="300" alt="Brandenburg Gate in Berlin" />
 ```
 
-**Audio:** The `<audio>` element embeds sound. `controls` displays playback controls, `autoplay` starts playback automatically, and `loop` restarts on completion. The `<source>` element specifies the file and MIME type.
+**Audio:** The `<audio>` element embeds sound. `src` specifies the audio path, `controls` displays playback controls.
 
 ```html
-<audio controls autoplay loop>
-  <source src="audio.mp3" type="audio/mpeg" />
-  Your browser does not support the audio element.
-</audio>
+<audio src="audio.mp3" controls></audio>
 ```
 
-**Video:** The `<video>` element embeds video. Multiple `<source>` elements allow the browser to select the first supported format.
+**Video:** The `<video>` element embeds video. `src` specifies the video path, `controls` displays playback controls, `width`/`height` set dimensions.
 
 ```html
-<video width="320" height="240" controls>
-  <source src="movie.mp4" type="video/mp4" />
-  <source src="movie.ogg" type="video/ogg" />
-  Your browser does not support the video tag.
-</video>
+<video src="movie.mp4" controls width="320" height="240"></video>
 ```
 
 ---
@@ -565,7 +558,7 @@ CSS colour notations include named colours (`red`, `blue`), hexadecimal (`#ff573
 
 Every HTML element is a rectangular box with four layers:
 
-1. **Content** is the innermost area (sized by `width` and `height`).
+1. **Content** is the innermost area.
 2. **Padding** is space between content and border (background extends through it).
 3. **Border** is a line surrounding the padding (configurable width, style, colour).
 4. **Margin** is space outside the border separating elements (transparent).
