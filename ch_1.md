@@ -208,7 +208,7 @@ A web browser retrieves, renders, and enables navigation of web resources. It in
 
 ---
 
-## 1.3 HTML: Structure, Syntax, and Elements
+## 1.3 Html basics: Syntax, tags, attributes, forms and inputs, tables, lists, multimedia, semantic HTML5 elements
 
 ### Introduction to HTML
 
@@ -360,8 +360,6 @@ For example, on the traditional web, planning a trip requires manually searching
 **OWL (Web Ontology Language)** is built on top of RDF and adds reasoning capabilities. It allows defining classes, properties, and rules. OWL supports equivalence (e.g., `Zip_Code` in System A means the same as `PostalCode` in System B), hierarchy (a `Dog` is a subclass of `Mammal`, so if Fido is a Dog, OWL deduces Fido is a Mammal), and characteristics (if `is_married_to` is symmetric, then John married to Jane implies Jane married to John).
 
 ![OWL Example](images/unit-1/owl.webp)
-
-## 1.4 Forms, Inputs, Tables, and Multimedia
 
 ### Forms and Input Elements
 
@@ -524,7 +522,7 @@ Add following styles to the table:
 
 ---
 
-## 1.5 CSS Basics: Selectors, Properties, Values, Box Model
+## 1.4 CSS Basics: Selectors, Properties, Values, Box Model
 
 ### Adding CSS to HTML
 
@@ -600,7 +598,7 @@ Border properties (`border-width`, `border-style`, `border-color`) can be set pe
 
 ---
 
-## 1.6 CSS Framework: Bootstrap
+## 1.5 CSS Framework: Bootstrap
 
 Bootstrap is a free, open-source CSS framework for responsive, mobile-first front-end development. It provides a pre-built grid system, reusable components, utility classes, and responsive breakpoints.
 
