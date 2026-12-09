@@ -36,7 +36,7 @@ _Explain evolution of web architecture. [2] (2082 Chaitra, Regular - BCT)_
 
 A Single Page Application (SPA) is a web application architecture that updates the current page dynamically rather than requesting entirely new pages from the server. When a user interacts with the interface, the SPA fetches only the required data, preventing full page reloads.
 
-![Single Page Architecture](/images/unit-1/spa.svg)
+![Single Page Architecture](/images/unit-1/spa.webp)
 
 **Microservices Architecture** decomposes an application into small, independent services communicating via APIs. Each service manages its own data store and can use a different technology stack. This enables high scalability and fault tolerance but introduces operational complexity. Netflix and Amazon use this architecture.
 
@@ -44,11 +44,11 @@ A Single Page Application (SPA) is a web application architecture that updates t
 
 **Event-Driven Architecture (EDA)** has services communicating indirectly by emitting and consuming events through a message broker (e.g., Apache Kafka, RabbitMQ). This provides extreme decoupling and real-time responsiveness but makes tracing logic flow more difficult.
 
-![Event-Driven Architecture](/images/unit-1/event-driven.svg)
+![Event-Driven Architecture](/images/unit-1/event-driven.webp)
 
 **Serverless Architecture (Functions as a Service)** allows developers to write individual functions (e.g., AWS Lambda) triggered by events, while the cloud provider manages all server infrastructure and employs a pay-per-execution billing model. Drawbacks include cold start latency and vendor lock-in.
 
-![Serverless Architecture](/images/unit-1/serverless.svg)
+![Serverless Architecture](/images/unit-1/serverless.webp)
 
 ---
 
@@ -355,11 +355,11 @@ For example, on the traditional web, planning a trip requires manually searching
 
 **RDF (Resource Description Framework)** is the foundational data model. It breaks down knowledge into triples: Subject (the thing), Predicate (the relationship), and Object (the value or related thing). For example, "Albert Einstein was born in Germany" where Subject is `Albert Einstein`, Predicate is `born_in`, and Object is `Germany`. These are URIs that point to universally agreed definitions, preventing ambiguity.
 
-![RDF Example](images/unit-1/rdf.svg)
+![RDF Example](images/unit-1/rdf.webp)
 
 **OWL (Web Ontology Language)** is built on top of RDF and adds reasoning capabilities. It allows defining classes, properties, and rules. OWL supports equivalence (e.g., `Zip_Code` in System A means the same as `PostalCode` in System B), hierarchy (a `Dog` is a subclass of `Mammal`, so if Fido is a Dog, OWL deduces Fido is a Mammal), and characteristics (if `is_married_to` is symmetric, then John married to Jane implies Jane married to John).
 
-![OWL Example](images/unit-1/owl.svg)
+![OWL Example](images/unit-1/owl.webp)
 
 ## 1.4 Forms, Inputs, Tables, and Multimedia
 
