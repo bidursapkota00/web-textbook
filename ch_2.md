@@ -329,8 +329,6 @@ btn.addEventListener("click", function () {
 
 **The Event Object** is automatically created by the browser and passed to the handler function. It contains `event.type` (the type of event), `event.target` (the element that triggered the event), `event.clientX`/`event.clientY` (mouse coordinates), `event.key` (key value for keyboard events), `event.preventDefault()` (prevents default action), and `event.stopPropagation()` (stops event bubbling).
 
-![Event Position Coordinates](/images/unit-2/event_pos_xy.webp)
-
 ### Form Validation
 
 Client-side form validation ensures user input meets requirements before submission. Common validation checks include verifying required fields are not empty, ensuring at least one radio/checkbox is selected, comparing dates, checking email format with `@`, validating file extensions and size, and confirming passwords match.
