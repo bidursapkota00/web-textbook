@@ -230,15 +230,13 @@ let multiply = function (a, b) {
 
 ## 2.1.2 DOM Manipulation, Events, Form Validation
 
+_Short Notes on: DOM. [2.5] (2082 Chaitra, Regular - BEI)_
+
 ### The Document Object Model (DOM)
 
 The Document Object Model (DOM) is a programming interface for web documents. It represents the structure of an HTML document as a hierarchical tree of nodes, where each element becomes a node. Nodes are related to one another as parents, children, and siblings.
 
 ![Structure of the DOM](/images/unit-2/dom1.gif)
-
-> Short Notes on: DOM. [2.5] (2082 Chaitra, Regular - BEI)
-
-> Explain DOM manipulation and event handling using JavaScript with suitable code examples. Demonstrate add/remove DOM nodes dynamically. [10] (Model Question)
 
 The DOM tree is organized with the `<html>` element as the root node. All tags such as `<head>`, `<body>`, `<nav>`, and `<section>` are element nodes. Parent-child relationships exist between elements, for example `<ul>` is the parent of its `<li>` children. Leaf nodes have no children (e.g., `<img>`, text nodes), while branch nodes have children (e.g., `<nav>`, `<ul>`).
 
@@ -262,9 +260,11 @@ let firstMatch = document.querySelector(".myClass");
 let allMatches = document.querySelectorAll(".myClass");
 ```
 
-`getElementsByClassName` and `getElementsByTagName` return an HTMLCollection, which does not have a built-in `forEach` method. `querySelectorAll` returns a NodeList, which does support `forEach`.
+`getElementsByClassName` and `getElementsByTagName` return an HTMLCollection, which does not have a built-in `forEach` method, so use `for...of` to iterate over them. `querySelectorAll` returns a NodeList, which support both `forEach` and `for...of`.
 
 ### Manipulating Elements
+
+_Explain DOM manipulation and event handling using JavaScript with suitable code examples. Demonstrate add/remove DOM nodes dynamically. [10] (Model Question)_
 
 **Changing content:**
 
@@ -290,20 +290,22 @@ element.classList.toggle("toggleClass");
 ```javascript
 let newParagraph = document.createElement("p");
 newParagraph.textContent = "This is a new paragraph";
-document.body.appendChild(newParagraph);
+document.body.append(newParagraph);
+document.body.prepend(newParagraph);
 
 let existingElement = document.getElementById("existing");
-document.body.insertBefore(newParagraph, existingElement);
+existingElement.before(newParagraph);
+existingElement.after(newParagraph);
 
 let elementToRemove = document.getElementById("remove-me");
-elementToRemove.parentNode.removeChild(elementToRemove);
+elementToRemove.remove();
 ```
 
 ### Event Handling
 
-A JavaScript event is an action or occurrence detected by the browser, such as a user clicking a button, a page loading, or a key being pressed.
+_What are events in JavaScript? Assume you have an HTML button with `id = "btn"` and a paragraph with `id = "text"`. Write a JavaScript code snippet that: a) Adds a "click" event listener to the button. b) When clicked, changes the text of the paragraph to "Hello, Web Elective" and changes its text color to red. [2+1+2] (2082 Chaitra, Regular - BEI)_
 
-> What are events in JavaScript? Assume you have an HTML button with `id = "btn"` and a paragraph with `id = "text"`. Write a JavaScript code snippet that: a) Adds a "click" event listener to the button. b) When clicked, changes the text of the paragraph to "Hello, Web Elective" and changes its text color to red. [2+1+2] (2082 Chaitra, Regular - BEI)
+A JavaScript event is an action or occurrence detected by the browser, such as a user clicking a button, a page loading, or a key being pressed.
 
 Events are actions or occurrences detected by the browser that JavaScript can respond to. Common event types include mouse events (`click`, `mouseenter`, `mouseleave`), keyboard events (`keyup`, `keydown`), form events (`submit`, `change`, `input`), focus events (`focus`, `blur`), and window events (`load`, `resize`, `scroll`).
 
@@ -331,53 +333,186 @@ btn.addEventListener("click", function () {
 
 ### Form Validation
 
-Client-side form validation ensures user input meets requirements before submission. JavaScript provides two mechanisms to access form data:
+Client-side form validation ensures user input meets requirements before submission. Common validation checks include verifying required fields are not empty, ensuring at least one radio/checkbox is selected, comparing dates, checking email format with `@`, validating file extensions and size, and confirming passwords match.
 
-**Using the FormData API:**
+We can use JavaScript's `FormData` API to access form data in a consistent way, regardless of the input type.
 
-```javascript
-function handleSubmit(event) {
-  event.preventDefault();
-  const form = document.forms["myForm"];
-  const formData = new FormData(form);
-  const name = formData.get("name").trim();
-  const gender = formData.get("gender");
-  const hobbies = formData.getAll("hobbies");
-}
-```
+#### Complete Validation Example
 
-**Using DOM selectors:**
+```html
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Form Validation</title>
+  </head>
+  <body>
+    <form onsubmit="handleSubmit(event)" id="myForm">
+      <label for="name">Name: </label>
+      <input type="text" id="name" name="name" placeholder="Name" required />
+      <br /><br />
 
-```javascript
-const name = document.querySelector("#name").value;
-const gender = document.querySelector("input[name='gender']:checked")?.value;
-```
+      <label>Gender: </label>
+      <input type="radio" name="gender" id="male" value="M" required />
+      <label for="male">Male</label>
+      <input type="radio" name="gender" id="female" value="F" />
+      <label for="female">Female</label>
+      <input type="radio" name="gender" id="other" value="O" />
+      <label for="other">Other</label>
+      <br /><br />
 
-Common validation checks include verifying required fields are not empty, ensuring at least one radio/checkbox is selected, comparing dates, checking email format with `@`, validating file extensions and size, and confirming passwords match.
+      <label>Hobbies: </label>
+      <input type="checkbox" name="hobbies" value="football" id="football" />
+      <label for="football">Football</label>
+      <input
+        type="checkbox"
+        name="hobbies"
+        value="tableTennis"
+        id="tableTennis"
+      />
+      <label for="tableTennis">Table Tennis</label>
+      <input
+        type="checkbox"
+        name="hobbies"
+        value="basketball"
+        id="basketball"
+      />
+      <label for="basketball">Basketball</label>
+      <br /><br />
 
-```javascript
-function handleSubmit(event) {
-  event.preventDefault();
-  const formData = new FormData(document.forms["myForm"]);
-  const name = formData.get("name").trim();
-  const email = formData.get("email").trim();
-  const password = formData.get("password").trim();
-  const confirmPassword = formData.get("confirmPassword").trim();
+      <label for="appointment">Appointment Date & Time: </label>
+      <input
+        type="datetime-local"
+        id="appointment"
+        name="appointment"
+        required
+      />
+      <br /><br />
 
-  if (!name) return alert("Name is required");
-  if (!email.includes("@")) return alert("Please enter a valid email");
-  if (password.length < 6)
-    return alert("Password must be at least 6 characters");
-  if (password !== confirmPassword) return alert("Passwords did not match");
-  alert("Form submitted successfully!");
-}
+      <label for="country">Country: </label>
+      <select id="country" name="country" required>
+        <option value="">-- Select --</option>
+        <option value="Nepal">Nepal</option>
+        <option value="India">India</option>
+        <option value="USA">USA</option>
+      </select>
+      <br /><br />
+
+      <label for="email">Email: </label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="Email"
+        required
+      />
+      <br /><br />
+
+      <label for="resume">Upload Resume (PDF / Image / Word): </label>
+      <input
+        type="file"
+        id="resume"
+        name="resume"
+        accept=".pdf,.jpg,.jpeg,.png,.doc,.docx"
+      />
+      <br /><br />
+
+      <label for="password">Password: </label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Password"
+        required
+      />
+      <br /><br />
+
+      <label for="confirmPassword">Confirm Password: </label>
+      <input
+        type="password"
+        id="confirmPassword"
+        name="confirmPassword"
+        placeholder="Confirm Password"
+        required
+      />
+      <br /><br />
+
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      function handleSubmit(event) {
+        event.preventDefault();
+
+        const form = document.getElementById("myForm");
+        const formData = new FormData(form);
+
+        const name = formData.get("name").trim();
+        const gender = formData.get("gender");
+        const hobbies = formData.getAll("hobbies");
+        const appointment = formData.get("appointment");
+        const country = formData.get("country");
+        const resume = formData.get("resume");
+        const email = formData.get("email").trim();
+        const password = formData.get("password").trim();
+        const confirmPassword = formData.get("confirmPassword").trim();
+
+        if (!name) return alert("Name is required");
+        if (!gender) return alert("Please select gender");
+        if (!hobbies.length) return alert("Please select at least one hobby");
+        if (!appointment) return alert("Please select appointment");
+
+        const now = new Date();
+        const selectedDate = new Date(appointment);
+        if (selectedDate < now) {
+          return alert("Appointment date & time cannot be in the past");
+        }
+
+        if (!country) return alert("Please select country");
+        if (!email) return alert("Email is required");
+        if (!email.includes("@")) return alert("Please enter a valid email");
+
+        if (!resume.name) return alert("Please upload resume");
+        const allowedExtensions = ["pdf", "jpg", "jpeg", "png", "doc", "docx"];
+        const extension = resume.name.split(".").pop();
+        if (!allowedExtensions.includes(extension)) {
+          return alert("Unsupported file format");
+        }
+        const maxSize = 2 * 1024 * 1024; // 2 MB
+        if (resume.size > maxSize) {
+          return alert("File size should be less than 2MB");
+        }
+
+        if (!password) return alert("Password is required");
+        if (password.length < 6) {
+          return alert("Password must be at least 6 characters");
+        }
+        if (password !== confirmPassword) {
+          return alert("Password and Confirm Password did not match");
+        }
+
+        console.log("Form data:", {
+          name,
+          gender,
+          hobbies,
+          appointment,
+          country,
+          email,
+          resume,
+          password,
+          confirmPassword,
+        });
+        alert("Form submitted successfully!");
+      }
+    </script>
+  </body>
+</html>
 ```
 
 ---
 
 ## 2.1.3 Local Storage and Session Storage
 
-> Differentiate arrow function with regular functions. Why do we need local and session storage? Explain. [2+3] (2082 Chaitra, Regular - BEI)
+_Differentiate arrow function with regular functions. Why do we need local and session storage? Explain. [2+3] (2082 Chaitra, Regular - BEI)_
 
 The Web Storage API provides two mechanisms for storing key-value pairs in the browser: `sessionStorage` and `localStorage`. Both store values as strings only and provide a synchronous API.
 
@@ -408,10 +543,12 @@ const userData = JSON.parse(sessionStorage.getItem("user"));
 
 ```javascript
 localStorage.setItem("username", "John Doe");
+const username = localStorage.getItem("username");
+localStorage.removeItem("username");
+localStorage.clear();
+
 const user = { name: "John Doe", age: 30 };
 localStorage.setItem("user", JSON.stringify(user));
-
-const username = localStorage.getItem("username");
 const userRetrieved = JSON.parse(localStorage.getItem("user"));
 ```
 
