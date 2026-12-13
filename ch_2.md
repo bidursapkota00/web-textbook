@@ -554,12 +554,12 @@ const userRetrieved = JSON.parse(localStorage.getItem("user"));
 
 _Table: Comparison of sessionStorage and localStorage._
 
-| Feature       | sessionStorage           | localStorage              |
-| :------------ | :----------------------- | :------------------------ |
-| Lifetime      | Until the tab closes     | Permanent (until cleared) |
-| Tab-specific  | Yes                      | No (shared across tabs)   |
-| Use case      | Login session, temp data | Preferences, theme        |
-| Storage limit | ~5 MB                    | ~5 to 10 MB               |
+| sessionStorage                                                 | localStorage                                               |
+| :------------------------------------------------------------- | :--------------------------------------------------------- |
+| Stores data temporarily until the tab or browser window closes | Stores data permanently until explicitly cleared           |
+| Tab-specific; data is not shared across tabs                   | Shared across all tabs and windows of the same origin      |
+| Suitable for login sessions and temporary data                 | Suitable for user preferences, themes, and persistent data |
+| Storage capacity is approximately 5 MB                         | Storage capacity is approximately 5 to 10 MB               |
 
 ---
 
