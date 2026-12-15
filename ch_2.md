@@ -602,22 +602,6 @@ function resetDescription() {
 }
 ```
 
-**Background Colour Changer** uses `setInterval` and random hex colour generation:
-
-```javascript
-function getRandomColor() {
-  const letters = "0123456789ABCDEF";
-  let color = "#";
-  for (let i = 0; i < 6; i++) {
-    color += letters[Math.floor(Math.random() * 16)];
-  }
-  return color;
-}
-setInterval(() => {
-  document.body.style.backgroundColor = getRandomColor();
-}, 1000);
-```
-
 ---
 
 ## 2.1.5 JavaScript Library: jQuery
@@ -630,20 +614,6 @@ jQuery can be loaded via CDN or hosted locally:
 
 ```html
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-```
-
-### The Document Ready Handler
-
-jQuery code that manipulates the DOM must execute after the DOM is fully constructed:
-
-```javascript
-$(document).ready(function () {
-  // jQuery code here
-});
-// Shorthand:
-$(function () {
-  // Equivalent
-});
 ```
 
 ### Selectors
@@ -709,38 +679,6 @@ $("h1")
 $("input").keyup(function () {
   $("p").text($(this).val());
 });
-```
-
-### Effects and Animations
-
-```javascript
-$(".element").show(1000);
-$(".element").hide("fast");
-$(".element").toggle();
-
-$(".element").fadeIn(2000);
-$(".element").fadeOut("slow");
-$(".element").fadeTo(1000, 0.5);
-
-$(".element").slideDown();
-$(".element").slideUp("fast");
-$(".element").slideToggle(500);
-
-// Custom animation
-$(".element").animate({ left: "250px", opacity: "0.5" }, 1000);
-```
-
-### Method Chaining
-
-Most jQuery methods return the jQuery object, allowing multiple method calls in a single statement:
-
-```javascript
-$(".element")
-  .addClass("active")
-  .css("color", "red")
-  .fadeIn(1000)
-  .delay(2000)
-  .fadeOut(500);
 ```
 
 ### AJAX with jQuery
