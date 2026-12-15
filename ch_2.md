@@ -317,14 +317,28 @@ Events are actions or occurrences detected by the browser that JavaScript can re
 
 **The addEventListener method** is preferred because it separates behaviour from structure and allows multiple handlers:
 
-```javascript
-let btn = document.getElementById("btn");
-let text = document.getElementById("text");
+```html
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Handling</title>
+  </head>
+  <body>
+    <p id="text">Original Text</p>
+    <button id="btn">Click Me</button>
 
-btn.addEventListener("click", function () {
-  text.textContent = "Hello, Web Elective";
-  text.style.color = "red";
-});
+    <script>
+      let btn = document.getElementById("btn");
+      let text = document.getElementById("text");
+
+      btn.addEventListener("click", function () {
+        text.textContent = "Hello, Web Elective";
+        text.style.color = "red";
+      });
+    </script>
+  </body>
+</html>
 ```
 
 **The Event Object** is automatically created by the browser and passed to the handler function. It contains `event.type` (the type of event), `event.target` (the element that triggered the event), `event.clientX`/`event.clientY` (mouse coordinates), `event.key` (key value for keyboard events), `event.preventDefault()` (prevents default action), and `event.stopPropagation()` (stops event bubbling).
@@ -568,38 +582,120 @@ JavaScript enables dynamic user interface elements such as hover effects, dynami
 **Dynamic Dropdown Menu** uses `classList.toggle()` to show/hide a submenu on click:
 
 ```html
-<script>
-  const servicesMenu = document.getElementById("services");
-  const servicesSubMenu = document.getElementById("servicesSubMenu");
-  servicesMenu.addEventListener("click", (event) => {
-    event.preventDefault();
-    servicesSubMenu.classList.toggle("hide");
-  });
-</script>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dynamic Dropdown Menu</title>
+    <style>
+      .hide {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li>
+          <a href="#" id="services">Services</a>
+          <ul id="servicesSubMenu" class="hide">
+            <li><a href="#">Web Design</a></li>
+            <li><a href="#">App Development</a></li>
+            <li><a href="#">SEO</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <script>
+      const servicesMenu = document.getElementById("services");
+      const servicesSubMenu = document.getElementById("servicesSubMenu");
+
+      servicesMenu.addEventListener("click", (event) => {
+        event.preventDefault();
+        servicesSubMenu.classList.toggle("hide");
+      });
+    </script>
+  </body>
+</html>
 ```
 
 **Modal Popup** uses `style.display` to control visibility:
 
-```javascript
-function openModal() {
-  document.getElementById("modal").style.display = "block";
-}
-function closeModal() {
-  document.getElementById("modal").style.display = "none";
-}
+```html
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modal Popup</title>
+    <style>
+      #modal {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: #ffffff;
+        border: 1px solid #cccccc;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <button onclick="openModal()">Open Modal</button>
+
+    <div id="modal">
+      <h3>Modal Title</h3>
+      <p>This is a simple modal popup.</p>
+      <button onclick="closeModal()">Close</button>
+    </div>
+
+    <script>
+      function openModal() {
+        document.getElementById("modal").style.display = "block";
+      }
+      function closeModal() {
+        document.getElementById("modal").style.display = "none";
+      }
+    </script>
+  </body>
+</html>
 ```
 
 **Image Hover Description** changes text on `mouseover` and `mouseout` events:
 
-```javascript
-function changeDescription() {
-  document.getElementById("description").textContent =
-    "You are hovering over the image!";
-}
-function resetDescription() {
-  document.getElementById("description").textContent =
-    "This is a sample image description.";
-}
+```html
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Hover Description</title>
+  </head>
+  <body>
+    <img
+      src="sample.jpg"
+      alt="Sample Image"
+      width="200"
+      height="150"
+      onmouseover="changeDescription()"
+      onmouseout="resetDescription()"
+    />
+    <p id="description">This is a sample image description.</p>
+
+    <script>
+      function changeDescription() {
+        document.getElementById("description").textContent =
+          "You are hovering over the image!";
+      }
+      function resetDescription() {
+        document.getElementById("description").textContent =
+          "This is a sample image description.";
+      }
+    </script>
+  </body>
+</html>
 ```
 
 ---
@@ -635,11 +731,6 @@ $("li:first"); // Pseudo-class selector
 // Content
 $("#myDiv").text("New text");
 $("#myDiv").html("<p>New HTML</p>");
-$("#myInput").val("New value");
-
-// Attributes
-$("#myImg").attr("src", "new-image.jpg");
-$("#myImg").removeAttr("alt");
 
 // CSS Classes
 $(".myElement").addClass("active");
@@ -647,7 +738,6 @@ $(".myElement").removeClass("active");
 $(".myElement").toggleClass("active");
 
 // Inline Styles
-$("#myDiv").css("color", "red");
 $("#myDiv").css({ color: "red", "font-size": "16px" });
 
 // Creating and Inserting
@@ -658,7 +748,6 @@ $(".element").before("<p>Added before</p>");
 
 // Removing
 $(".element").remove();
-$(".container").empty();
 ```
 
 ### Event Handling
