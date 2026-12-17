@@ -1019,15 +1019,32 @@ import * as math from "./math.js";
 
 ### 2.3.1 Introduction to React JS
 
-> Differentiate traditional multi-page apps with single-page apps (SPAs). What are components in react? Demonstrate how props are passed to react components. [2+2+3] (2082 Chaitra, Regular - BEI)
-
-> Create a react component named counter with title that a) Displays a counter starting at 0. b) Has a button labeled "Increment" to increase the counter by 1. c) Updates the document title to reflect the current counter value whenever it changes. d) Reset counter to 0 after reaching 10. [8] (2082 Chaitra, Regular - BCT)
-
 React is a JavaScript library for building user interfaces, maintained by Meta (Facebook) and first released in 2013. It focuses exclusively on the view layer, providing a flexible toolkit for constructing interactive, component-driven interfaces.
 
 ![React Principles](/images/unit-2/react-principles.webp)
 
 React is built upon three core principles. **Declarative design** means the developer describes what the UI should look like for a given state, and React determines how to update the DOM efficiently. **Unidirectional data flow** means data flows downward from parent to child components through props, producing predictable application structure. **Component-based architecture** means the UI is constructed from reusable, self-contained components that compose together to form complex interfaces.
+
+### Setup
+
+```bash
+# Create a new project
+npm create vite@latest
+
+# Follow the prompts: provide a project name, select React, select JavaScript
+
+# Navigate to the project directory
+cd project_name
+
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
+
+# Stop the server
+CTRL + C
+```
 
 React uses JSX (JavaScript XML), a syntax extension that allows writing HTML-like markup within JavaScript. JSX is compiled into `React.createElement()` calls. JSX rules include: every component must return a single parent element (use Fragments `<>...</>` for multiple elements), multi-word attributes use camelCase (`onClick`, `className`), and all elements must be explicitly closed.
 
@@ -1040,9 +1057,13 @@ function Greeting() {
     </div>
   );
 }
+
+export default Greeting;
 ```
 
 ### 2.3.2 Traditional Multi-Page Apps vs SPAs
+
+_Differentiate traditional multi-page apps with single-page apps (SPAs). [2] (2082 Chaitra, Regular - BEI)_
 
 A **Multi-Page Application (MPA)** sends a new HTTP request to the server for each page, which returns a complete HTML document. Each navigation triggers a full page reload. An MPA is suitable for content-heavy websites, SEO-critical pages, and static content.
 
@@ -1058,23 +1079,15 @@ A **Single-Page Application (SPA)** loads a single HTML document and dynamically
 
 ### 2.3.3 React Components and Props
 
-Components are the fundamental building blocks of a React application. A component is a JavaScript function that returns JSX. Component names must begin with a capital letter.
+_What are components in react? Demonstrate how props are passed to react components. [2+3] (2082 Chaitra, Regular - BEI)_
 
-```jsx
-function Welcome() {
-  return (
-    <div>
-      <h2>Welcome to React!</h2>
-    </div>
-  );
-}
-export default Welcome;
-```
+Components are the fundamental building blocks of a React application. A component is a JavaScript function that returns JSX. Component names must begin with a capital letter.
 
 **Props** (properties) pass data from parent to child components. Props are read-only, and the child cannot modify them:
 
 ```jsx
-function ProductCard({ name, price }) {
+// ProductCard.jsx
+export default function ProductCard({ name, price }) {
   return (
     <div className="card">
       <h3>{name}</h3>
@@ -1083,7 +1096,8 @@ function ProductCard({ name, price }) {
   );
 }
 
-function App() {
+// App.jsx
+export default function App() {
   return (
     <div>
       <ProductCard name="Acer Predator" price={300000} />
@@ -1093,20 +1107,11 @@ function App() {
 }
 ```
 
-![Laptop Product Output](/images/unit-2/laptop-product.webp)
-
-**Rendering lists with map():** Each rendered element requires a unique `key` prop:
-
-```jsx
-{
-  laptops.map((laptop, index) => <ProductCard key={index} {...laptop} />);
-}
-```
-
 **The children prop** contains JSX elements placed between a component's opening and closing tags:
 
 ```jsx
-function ProductCard({ name, price, children }) {
+// ProductCard.jsx
+export default function ProductCard({ name, price, children }) {
   return (
     <div className="card">
       <h3>{name}</h3>
@@ -1115,42 +1120,96 @@ function ProductCard({ name, price, children }) {
     </div>
   );
 }
+
+// App.jsx
+export default function App() {
+  return (
+    <div>
+      <ProductCard name="Acer Predator" price={300000}>
+        <p>This is the best laptop for gaming.</p>
+      </ProductCard>
+    </div>
+  );
+}
+```
+
+**Rendering lists with map():** Each rendered element requires a unique `key` prop:
+
+```jsx
+// App.jsx
+import ProductCard from "./ProductCard";
+
+export default function App() {
+  const laptops = [
+    {
+      id: 1,
+      name: "Acer Predator",
+      price: 300000,
+      description: "This is the best laptop for gaming.",
+    },
+    {
+      id: 2,
+      name: "Macbook Air",
+      price: 150000,
+      description: "This is the best laptop for students.",
+    },
+  ];
+  return (
+    <div>
+      {laptops.map((laptop, index) => (
+        <ProductCard {...laptop} key={index}>
+          <p>{laptop.description}</p>
+        </ProductCard>
+      ))}
+    </div>
+  );
+}
+```
+
+**Styling:**
+
+```css
+/* App.css */
+.card {
+  border: 1px solid black;
+  padding: 10px;
+  display: inline-block;
+  margin-right: 10px;
+}
+```
+
+```jsx
+// App.jsx
+import "./App.css";
 ```
 
 ### 2.3.4 State Management and Data Flow
 
+#### useState Hook
+
 Local variables in a component do not persist across re-renders and do not trigger updates. The `useState` hook provides a state variable that persists and a setter function that triggers re-renders:
 
 ```jsx
-import { useState, useEffect } from "react";
+// Counter.jsx
+import { useState } from "react";
 
-function Counter({ title }) {
+export default function Counter() {
   const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    document.title = `Count: ${count}`;
-    if (count >= 10) {
-      setCount(0);
-    }
-  }, [count]);
 
   return (
     <div>
-      <h2>{title}</h2>
       <h3>Count: {count}</h3>
       <button onClick={() => setCount(count + 1)}>Increment</button>
+      <button onClick={() => setCount(count - 1)}>Decrement</button>
+      <button onClick={() => setCount(0)}>Reset</button>
     </div>
   );
 }
-
-// Usage: <Counter title="My Counter" />
 ```
 
-React enforces one-way data flow. Data flows from parent to child via props. When the state changes, only the affected parts of the component tree re-render. State updates are asynchronous and batched for performance in React 18.
+### useEffect Hook
 
-**Rules of Hooks:** Hooks must be called at the top level of the component function, not inside loops, conditions, or nested functions. Hook names must start with `use`. When the new state depends on the previous state, use the functional updater form: `setState(prev => prev + 1)`.
-
-The **useEffect** hook performs side effects like data fetching, event listeners, and timers. It accepts a callback and an optional dependency array:
+The useEffect hook performs side effects like data fetching, event listeners, and timers. It accepts a callback and an optional dependency array:
 
 | Dependency Array     | When the Effect Runs                                 |
 | :------------------- | :--------------------------------------------------- |
@@ -1168,6 +1227,34 @@ useEffect(() => {
 ```
 
 ![React Component Life Cycle](/images/unit-2/comp-life-cycle.webp)
+
+_Create a react component named counter with title that a) Displays a counter starting at 0. b) Has a button labeled "Increment" to increase the counter by 1. c) Updates the document title to reflect the current counter value whenever it changes. d) Reset counter to 0 after reaching 10. [8] (2082 Chaitra, Regular - BCT)_
+
+```jsx
+import { useState, useEffect } from "react";
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+
+  useEffect(() => {
+    document.title = `Count: ${count}`;
+    if (count >= 10) {
+      setCount(0);
+    }
+  }, [count]);
+
+  return (
+    <div>
+      <h3>Count: {count}</h3>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </div>
+  );
+}
+```
+
+React enforces one-way data flow. Data flows from parent to child via props. When the state changes, only the affected parts of the component tree re-render. State updates are asynchronous and batched for performance in React 18.
+
+**Rules of Hooks:** Hooks must be called at the top level of the component function, not inside loops, conditions, or nested functions. Hook names must start with `use`. When the new state depends on the previous state, use the functional updater form: `setState(prev => prev + 1)`.
 
 ### 2.3.5 Client-Side Routing (React Router)
 
@@ -1199,11 +1286,11 @@ function UserProfile() {
   return <h2>User Profile: {userId}</h2>;
 }
 
-function App() {
+export default function App() {
   return (
     <BrowserRouter>
       <nav>
-        <Link to="/">Home</Link> | <Link to="/about">About</Link> |
+        <Link to="/">Home</Link> | <Link to="/about">About</Link> |{" "}
         <Link to="/user/123">User 123</Link>
       </nav>
       <Routes>
@@ -1223,7 +1310,7 @@ The `useEffect` hook combined with the `fetch` API is the standard pattern for d
 ```jsx
 import { useState, useEffect } from "react";
 
-function FetchUsers() {
+export default function FetchUsers() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -1237,9 +1324,9 @@ function FetchUsers() {
         if (!response.ok) throw new Error("Failed to fetch users");
         const data = await response.json();
         setUsers(data);
-        setLoading(false);
       } catch (err) {
         setError(err.message || "Something went wrong");
+      } finally {
         setLoading(false);
       }
     };
@@ -1255,7 +1342,7 @@ function FetchUsers() {
       <ul>
         {users.map((user) => (
           <li key={user.id}>
-            <strong>{user.name}</strong> - {user.email}
+            {user.name} - {user.email}
           </li>
         ))}
       </ul>
