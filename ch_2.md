@@ -940,53 +940,48 @@ console.log("End");
 **Callback Hell** occurs when callbacks are deeply nested to handle sequences of asynchronous operations, making code difficult to read and debug:
 
 ```javascript
-fetchData("user", () => {
-  fetchData("post", () => {
-    fetchData("comment", () => {
+setTimeout(() => {
+  console.log("Fetching user information");
+  setTimeout(() => {
+    console.log("Fetching posts created by the user");
+    setTimeout(() => {
+      console.log("Fetching comments on each post");
       // Further nesting...
-    });
-  });
-});
-```
-
-The error-first callback pattern uses the first argument as an error object (or `null` if no error):
-
-```javascript
-fetchData("user", (err, data) => {
-  if (err) return console.error(err);
-  console.log(data);
-});
+    }, 1000);
+  }, 1000);
+}, 1000);
 ```
 
 #### Promises
 
 A Promise is an object representing the eventual completion or failure of an asynchronous operation. A Promise exists in one of three states: Pending (operation not yet completed), Fulfilled/Resolved (completed successfully), or Rejected (operation failed).
 
+**The Fetch API** (`fetch()`) is the modern Promise-based mechanism for HTTP requests:
+
 ```javascript
-function fetchData(dataIdentifier) {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      const error = Math.random() < 0.3;
-      if (error) reject(`Error fetching ${dataIdentifier}`);
-      else resolve(`data of ${dataIdentifier}`);
-    }, 4000);
-  });
-}
+fetch("https://jsonplaceholder.typicode.com/users/1")
+  .then((res) => res.json())
+  .then((user) => console.log(user.name))
+  .catch((err) => console.error(err))
+  .finally(() => console.log("Request completed"));
 ```
 
-**Promise chaining** with `.then()`, `.catch()`, and `.finally()` provides a flat, readable sequence that solves callback hell:
+**Promise chaining** with `.then()`, `.catch()`, and `.finally()` provides a flat, readable sequence that solves callback hell when sequential operations depend on each other:
 
 ```javascript
-fetchData("user")
-  .then((res) => {
-    console.log(res);
-    return fetchData("post");
+fetch("https://jsonplaceholder.typicode.com/users/1")
+  .then((res) => res.json())
+  .then((user) => {
+    console.log("User:", user.name);
+    return fetch(`https://jsonplaceholder.typicode.com/posts?userId=${user.id}`);
   })
-  .then((res) => {
-    console.log(res);
-    return fetchData("comment");
+  .then((res) => res.json())
+  .then((posts) => {
+    console.log("Post:", posts[0].title);
+    return fetch(`https://jsonplaceholder.typicode.com/comments?postId=${posts[0].id}`);
   })
-  .then((res) => console.log(res))
+  .then((res) => res.json())
+  .then((comments) => console.log("Comments:", comments.length))
   .catch((err) => console.error(err))
   .finally(() => console.log("Request completed"));
 ```
@@ -998,12 +993,21 @@ The `async`/`await` syntax (ES2017) is syntactic sugar over Promises that makes 
 ```javascript
 async function fetchAllData() {
   try {
-    const user = await fetchData("user");
-    console.log(user);
-    const posts = await fetchData("post");
-    console.log(posts);
-    const comments = await fetchData("comment");
-    console.log(comments);
+    const userRes = await fetch("https://jsonplaceholder.typicode.com/users/1");
+    const user = await userRes.json();
+    console.log("User:", user.name);
+
+    const postsRes = await fetch(
+      `https://jsonplaceholder.typicode.com/posts?userId=${user.id}`
+    );
+    const posts = await postsRes.json();
+    console.log("Post:", posts[0].title);
+
+    const commentsRes = await fetch(
+      `https://jsonplaceholder.typicode.com/comments?postId=${posts[0].id}`
+    );
+    const comments = await commentsRes.json();
+    console.log("Comments:", comments.length);
   } catch (err) {
     console.error("Something went wrong!", err);
   }
@@ -1014,19 +1018,15 @@ fetchAllData();
 **Parallel execution** with `Promise.all()` runs independent operations concurrently:
 
 ```javascript
-const [result1, result2, result3] = await Promise.all([
-  fetchData("user"),
-  fetchData("post"),
-  fetchData("comment"),
-]);
-```
-
-**The Fetch API** is the modern Promise-based mechanism for HTTP requests:
-
-```javascript
-const res = await fetch("https://jsonplaceholder.typicode.com/posts/1");
-const data = await res.json();
-console.log(data.title);
+async function fetchParallel() {
+  const [user, post, comment] = await Promise.all([
+    fetch("https://jsonplaceholder.typicode.com/users/1").then((res) => res.json()),
+    fetch("https://jsonplaceholder.typicode.com/posts/1").then((res) => res.json()),
+    fetch("https://jsonplaceholder.typicode.com/comments/1").then((res) => res.json()),
+  ]);
+  console.log(user.name, post.title, comment.email);
+}
+fetchParallel();
 ```
 
 ### 2.2.3 Modules and Imports
