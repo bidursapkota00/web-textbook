@@ -520,6 +520,28 @@ We can use JavaScript's `FormData` API to access form data in a consistent way, 
 </html>
 ```
 
+#### Validation using Regular Expression
+
+Regular expressions (regex) are powerful patterns used to match and manipulate text. They're essential for validation, searching, and text processing.
+
+```js
+if (!password) return alert("Password is required");
+const passwordRule =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9\s]).{8,}$/;
+if (!passwordRule.test(password))
+  return alert(
+    "Password must be at least 8 chars long and must contain one uppercase, lowercase, number and symbol.",
+  );
+
+if (!email) return alert("Email is required.");
+const emailRule = /^[a-zA-Z0-9_\.\-]+@[a-zA-Z0-9_\.\-]+\.[a-zA-Z]{2,}$/;
+if (!emailRule.test(email)) return alert("Please enter valid email address.");
+
+if (!number) return alert("Phone Number is required");
+const numberRule = /^(?:9\d{9}|01\d{7})$/;
+if (!numberRule.test(number)) return alert("Please enter valid phone number.");
+```
+
 ---
 
 ## 2.1.3 Local Storage and Session Storage
@@ -752,41 +774,72 @@ $(".element").remove();
 
 ### Event Handling
 
-```javascript
-$("#button").click(function () {
-  alert("Button clicked!");
-});
+```html
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JQuery Event Handling</title>
+  </head>
+  <body>
+    <h1>JQuery Demo</h1>
+    <button id="button">Click Me</button>
+    <br /><br />
+    <input type="text" />
+    <p>What you type in input appears here.</p>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      $("#button").click(function () {
+        alert("Button clicked!");
+      });
 
-$("h1")
-  .mouseenter(function () {
-    $(this).css("background", "red");
-  })
-  .mouseleave(function () {
-    $(this).css("background", "blue");
-  });
+      $("h1")
+        .mouseenter(function () {
+          $(this).css("background", "red");
+        })
+        .mouseleave(function () {
+          $(this).css("background", "blue");
+        });
 
-$("input").keyup(function () {
-  $("p").text($(this).val());
-});
+      $("input").keyup(function () {
+        $("p").text($(this).val());
+      });
+    </script>
+  </body>
+</html>
 ```
 
 ### AJAX with jQuery
 
 AJAX enables web pages to communicate with a server asynchronously without full page reloads:
 
-```javascript
-$.ajax({
-  url: "https://jsonplaceholder.typicode.com/posts",
-  method: "GET",
-  success: function (data) {
-    data.forEach(function (post) {
-      $("#content").append(`<p><strong>${post.id}:</strong> ${post.title}</p>`);
-    });
-  },
-  error: function (error) {
-    console.error("Error fetching posts:", error);
-  },
-});
+```html
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AJAX with JQuery</title>
+  </head>
+  <body>
+    <div id="content"></div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+      $.ajax({
+        url: "https://jsonplaceholder.typicode.com/posts",
+        method: "GET",
+        success: function (data) {
+          data.forEach(function (post) {
+            $("#content").append(`<p>${post.id}: ${post.title}</p>`);
+          });
+        },
+        error: function (error) {
+          console.error("Error fetching posts:", error);
+        },
+      });
+    </script>
+  </body>
+</html>
 ```
 
 ---
