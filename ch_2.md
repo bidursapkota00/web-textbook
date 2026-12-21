@@ -973,12 +973,16 @@ fetch("https://jsonplaceholder.typicode.com/users/1")
   .then((res) => res.json())
   .then((user) => {
     console.log("User:", user.name);
-    return fetch(`https://jsonplaceholder.typicode.com/posts?userId=${user.id}`);
+    return fetch(
+      `https://jsonplaceholder.typicode.com/posts?userId=${user.id}`,
+    );
   })
   .then((res) => res.json())
   .then((posts) => {
     console.log("Post:", posts[0].title);
-    return fetch(`https://jsonplaceholder.typicode.com/comments?postId=${posts[0].id}`);
+    return fetch(
+      `https://jsonplaceholder.typicode.com/comments?postId=${posts[0].id}`,
+    );
   })
   .then((res) => res.json())
   .then((comments) => console.log("Comments:", comments.length))
@@ -998,13 +1002,13 @@ async function fetchAllData() {
     console.log("User:", user.name);
 
     const postsRes = await fetch(
-      `https://jsonplaceholder.typicode.com/posts?userId=${user.id}`
+      `https://jsonplaceholder.typicode.com/posts?userId=${user.id}`,
     );
     const posts = await postsRes.json();
     console.log("Post:", posts[0].title);
 
     const commentsRes = await fetch(
-      `https://jsonplaceholder.typicode.com/comments?postId=${posts[0].id}`
+      `https://jsonplaceholder.typicode.com/comments?postId=${posts[0].id}`,
     );
     const comments = await commentsRes.json();
     console.log("Comments:", comments.length);
@@ -1020,9 +1024,15 @@ fetchAllData();
 ```javascript
 async function fetchParallel() {
   const [user, post, comment] = await Promise.all([
-    fetch("https://jsonplaceholder.typicode.com/users/1").then((res) => res.json()),
-    fetch("https://jsonplaceholder.typicode.com/posts/1").then((res) => res.json()),
-    fetch("https://jsonplaceholder.typicode.com/comments/1").then((res) => res.json()),
+    fetch("https://jsonplaceholder.typicode.com/users/1").then((res) =>
+      res.json(),
+    ),
+    fetch("https://jsonplaceholder.typicode.com/posts/1").then((res) =>
+      res.json(),
+    ),
+    fetch("https://jsonplaceholder.typicode.com/comments/1").then((res) =>
+      res.json(),
+    ),
   ]);
   console.log(user.name, post.title, comment.email);
 }
@@ -1408,25 +1418,19 @@ The `async` function is defined inside the `useEffect` callback because the call
 
 ### 2.3.7 React vs Angular vs Vue
 
-> A college wants to develop a Single Page Application (SPA) for course selection using React JS. C. Compare React with Angular and Vue. [Part of 10] (Model Question)
+_A college wants to develop a Single Page Application (SPA) for course selection using React JS. C. Compare React with Angular and Vue. [Part of 10] (Model Question)_
 
 _Table: Comparison of React, Angular, and Vue._
 
-| Criterion             | React                                 | Angular                                  | Vue                                           |
-| :-------------------- | :------------------------------------ | :--------------------------------------- | :-------------------------------------------- |
-| **Type**              | Library                               | Framework                                | Progressive Framework                         |
-| **Maintainer**        | Meta (Facebook)                       | Google                                   | Evan You and community                        |
-| **Language**          | JavaScript/JSX                        | TypeScript with HTML templates           | HTML templates with optional JSX              |
-| **DOM Strategy**      | Virtual DOM                           | Real DOM with incremental compilation    | Virtual DOM                                   |
-| **Data Binding**      | One-way                               | Two-way                                  | One-way and two-way                           |
-| **Built-in Features** | Minimal (view layer only)             | Comprehensive (routing, forms, HTTP, DI) | Core library with official companion packages |
-| **Learning Curve**    | Moderate                              | Steep                                    | Gentle                                        |
-| **Best For**          | SPAs, mobile (React Native), startups | Enterprise applications, large teams     | Small-to-medium apps, rapid prototyping       |
-
-**React** is a library focused on the view layer. It is unopinionated, uses JSX and Virtual DOM, and requires additional libraries for routing and state management. It is suitable for SPAs, mobile development with React Native, and projects needing high flexibility.
-
-**Angular** is a full-fledged framework with TypeScript, two-way data binding, and comprehensive built-in solutions. It has the steepest learning curve but provides consistent structure for enterprise applications.
-
-**Vue** is a progressive framework that is easiest to learn. It uses HTML templates, supports both one-way and two-way data binding, and has excellent documentation. It is best for small-to-medium applications and rapid prototyping.
+| React                                                   | Angular                                                    | Vue                                                 |
+| :------------------------------------------------------ | :--------------------------------------------------------- | :-------------------------------------------------- |
+| JavaScript UI library                                   | Full-fledged web framework                                 | Progressive JavaScript framework                    |
+| Maintained by Meta (Facebook)                           | Maintained by Google                                       | Maintained by Evan You and community                |
+| Uses JavaScript and JSX                                 | Uses TypeScript with HTML templates                        | Uses HTML templates with optional JSX               |
+| Uses Virtual DOM                                        | Uses Real DOM with incremental compilation                 | Uses Virtual DOM                                    |
+| Supports one-way data binding                           | Supports two-way data binding                              | Supports both one-way and two-way data binding      |
+| Minimal built-in features (view layer only)             | Comprehensive built-in features (routing, forms, HTTP, DI) | Core library with official companion packages       |
+| Has a moderate learning curve                           | Has a steep learning curve                                 | Has a gentle learning curve                         |
+| Best for SPAs, mobile apps (React Native), and startups | Best for enterprise applications and large teams           | Best for small-to-medium apps and rapid prototyping |
 
 ![React App Architecture](/images/unit-2/React-App-Architecture.webp)
