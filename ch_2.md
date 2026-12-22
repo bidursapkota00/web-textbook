@@ -958,7 +958,70 @@ setTimeout(() => {
 
 #### Promises
 
-A Promise is an object representing the eventual completion or failure of an asynchronous operation. A Promise exists in one of three states: Pending (operation not yet completed), Fulfilled/Resolved (completed successfully), or Rejected (operation failed).
+A Promise is an object representing the eventual completion or failure of an asynchronous operation. It exists in one of three states:
+
+- **Pending:** Initial state; the operation has not yet completed.
+- **Fulfilled (Resolved):** The operation completed successfully and returned a value via `resolve()`.
+- **Rejected:** The operation failed and returned an error via `reject()`.
+
+A Promise is created using `new Promise((resolve, reject) => ...)` and consumed with `.then()` (on success), `.catch()` (on failure), and `.finally()` (always runs):
+
+```js
+const myPromise = new Promise((resolve, reject) => {
+  let success = true;
+
+  if (success) {
+    resolve("Operation successful!");
+  } else {
+    reject("Operation failed!");
+  }
+});
+
+myPromise
+  .then((result) => {
+    console.log(result);
+  })
+  .catch((error) => {
+    console.log(error);
+  });
+```
+
+```javascript
+// For Understanding Only
+function fetchData(dataIdentifier) {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const error = Math.random() < 0.3;
+      if (error) {
+        reject(`Error fetching ${dataIdentifier}`);
+      } else {
+        resolve(`data of ${dataIdentifier}`);
+      }
+    }, 4000);
+  });
+}
+
+fetchData("user")
+  .then((res) => {
+    console.log(res);
+    return fetchData("post");
+  })
+  .then((res) => {
+    console.log(res);
+    return fetchData("comment");
+  })
+  .then((res) => {
+    console.log(res);
+    console.log("All data fetched successfully");
+  })
+  .catch((err) => {
+    console.error("Something went wrong");
+    console.error(err);
+  })
+  .finally(() => {
+    console.log("Request completed (success or failure)");
+  });
+```
 
 **The Fetch API** (`fetch()`) is the modern Promise-based mechanism for HTTP requests:
 
