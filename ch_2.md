@@ -230,7 +230,7 @@ let multiply = function (a, b) {
 
 ## 2.1.2 DOM Manipulation, Events, Form Validation
 
-_Short Notes on: DOM. [2.5] (2082 Chaitra, Regular - BEI)_
+**_Short Notes on: DOM. [2.5] (2082 Chaitra, Regular - BEI)_**
 
 ### The Document Object Model (DOM)
 
@@ -264,7 +264,7 @@ let allMatches = document.querySelectorAll(".myClass");
 
 ### Manipulating Elements
 
-_Explain DOM manipulation and event handling using JavaScript with suitable code examples. Demonstrate add/remove DOM nodes dynamically. [10] (Model Question)_
+**_Explain DOM manipulation and event handling using JavaScript with suitable code examples. Demonstrate add/remove DOM nodes dynamically. [10] (Model Question)_**
 
 **Changing content:**
 
@@ -303,7 +303,7 @@ elementToRemove.remove();
 
 ### Event Handling
 
-_What are events in JavaScript? Assume you have an HTML button with `id = "btn"` and a paragraph with `id = "text"`. Write a JavaScript code snippet that: a) Adds a "click" event listener to the button. b) When clicked, changes the text of the paragraph to "Hello, Web Elective" and changes its text color to red. [2+1+2] (2082 Chaitra, Regular - BEI)_
+**_What are events in JavaScript? Assume you have an HTML button with `id = "btn"` and a paragraph with `id = "text"`. Write a JavaScript code snippet that: a) Adds a "click" event listener to the button. b) When clicked, changes the text of the paragraph to "Hello, Web Elective" and changes its text color to red. [2+1+2] (2082 Chaitra, Regular - BEI)_**
 
 A JavaScript event is an action or occurrence detected by the browser, such as a user clicking a button, a page loading, or a key being pressed.
 
@@ -546,7 +546,7 @@ if (!numberRule.test(number)) return alert("Please enter valid phone number.");
 
 ## 2.1.3 Local Storage and Session Storage
 
-_Differentiate arrow function with regular functions. Why do we need local and session storage? Explain. [2+3] (2082 Chaitra, Regular - BEI)_
+**_Differentiate arrow function with regular functions. Why do we need local and session storage? Explain. [2+3] (2082 Chaitra, Regular - BEI)_**
 
 The Web Storage API provides two mechanisms for storing key-value pairs in the browser: `sessionStorage` and `localStorage`. Both store values as strings only and provide a synchronous API.
 
@@ -848,7 +848,7 @@ AJAX enables web pages to communicate with a server asynchronously without full 
 
 ES6 (ECMAScript 2015) introduced significant improvements to JavaScript including `let`/`const`, arrow functions, template literals, destructuring, the spread/rest operator, classes, modules, promises, and `async`/`await`.
 
-_List and explain any three features of Modern JavaScript with code snippets (ES6+). [6] (Model Question)_
+**_List and explain any three features of Modern JavaScript with code snippets (ES6+). [6] (Model Question)_**
 
 **`let` and `const`** provide block-scoped variable declarations, replacing the function-scoped `var`.
 
@@ -870,9 +870,9 @@ let add = (a, b) => a + b;
 const greet = (name) => `Hello, ${name}!`;
 ```
 
-_Differentiate arrow function with regular functions. Why do we need local and session storage? Explain. [2+3] (2082 Chaitra, Regular - BEI)_
+**_Differentiate arrow function with regular functions. Why do we need local and session storage? Explain. [2+3] (2082 Chaitra, Regular - BEI)_**
 
-_Differentiate between arrow functions and normal functions in JavaScript with example. Explain JavaScript events with suitable example. [3+3] (2082 Chaitra, Regular - BCT)_
+**_Differentiate between arrow functions and normal functions in JavaScript with example. Explain JavaScript events with suitable example. [3+3] (2082 Chaitra, Regular - BCT)_**
 
 _Table: Comparison of regular functions and arrow functions._
 
@@ -922,7 +922,7 @@ console.log(sum(1, 2, 3)); // 6
 
 ### 2.2.2 Callbacks, Promises, Async/Await
 
-> Short Notes on: Callbacks. [2.5] (2082 Chaitra, Regular - BCT)
+**_Short Notes on: Callbacks. [2.5] (2082 Chaitra, Regular - BCT)_**
 
 #### Callbacks
 
@@ -935,6 +935,10 @@ setTimeout(function callback() {
 }, 2000);
 console.log("End");
 // Output: Start, End, Executed after 2 seconds
+
+button.addEventListener("click", () => {
+  console.log("Button clicked");
+});
 ```
 
 **Callback Hell** occurs when callbacks are deeply nested to handle sequences of asynchronous operations, making code difficult to read and debug:
@@ -1126,7 +1130,7 @@ export default Greeting;
 
 ### 2.3.2 Traditional Multi-Page Apps vs SPAs
 
-_Differentiate traditional multi-page apps with single-page apps (SPAs). [2] (2082 Chaitra, Regular - BEI)_
+**_Differentiate traditional multi-page apps with single-page apps (SPAs). [2] (2082 Chaitra, Regular - BEI)_**
 
 A **Multi-Page Application (MPA)** sends a new HTTP request to the server for each page, which returns a complete HTML document. Each navigation triggers a full page reload. An MPA is suitable for content-heavy websites, SEO-critical pages, and static content.
 
@@ -1142,7 +1146,7 @@ A **Single-Page Application (SPA)** loads a single HTML document and dynamically
 
 ### 2.3.3 React Components and Props
 
-_What are components in react? Demonstrate how props are passed to react components. [2+3] (2082 Chaitra, Regular - BEI)_
+**_What are components in react? Demonstrate how props are passed to react components. [2+3] (2082 Chaitra, Regular - BEI)_**
 
 Components are the fundamental building blocks of a React application. A component is a JavaScript function that returns JSX. Component names must begin with a capital letter.
 
@@ -1291,7 +1295,7 @@ useEffect(() => {
 
 ![React Component Life Cycle](/images/unit-2/comp-life-cycle.webp)
 
-_Create a react component named counter with title that a) Displays a counter starting at 0. b) Has a button labeled "Increment" to increase the counter by 1. c) Updates the document title to reflect the current counter value whenever it changes. d) Reset counter to 0 after reaching 10. [8] (2082 Chaitra, Regular - BCT)_
+**_Create a react component named counter with title that a) Displays a counter starting at 0. b) Has a button labeled "Increment" to increase the counter by 1. c) Updates the document title to reflect the current counter value whenever it changes. d) Reset counter to 0 after reaching 10. [8] (2082 Chaitra, Regular - BCT)_**
 
 ```jsx
 import { useState, useEffect } from "react";
@@ -1418,7 +1422,7 @@ The `async` function is defined inside the `useEffect` callback because the call
 
 ### 2.3.7 React vs Angular vs Vue
 
-_A college wants to develop a Single Page Application (SPA) for course selection using React JS. C. Compare React with Angular and Vue. [Part of 10] (Model Question)_
+**_A college wants to develop a Single Page Application (SPA) for course selection using React JS. C. Compare React with Angular and Vue. [Part of 10] (Model Question)_**
 
 _Table: Comparison of React, Angular, and Vue._
 

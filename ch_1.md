@@ -14,19 +14,15 @@ A web application is a software program that runs on a web server and is accesse
 
 Characteristics of web applications include platform independence (accessible from any device with a browser), centralised data storage (data resides on the server), automatic updates (deployed centrally without user action), and network dependency (a functioning connection is generally required).
 
-### Evolution of the Web
+### Evolution of the Web Architecture
 
-_Explain the evolution of web architecture. [3] (2082 Chaitra, Regular - BEI)_
+**_Explain the evolution of web architecture. [3] (2082 Chaitra, Regular - BEI)_**
 
-_Explain evolution of web architecture. [2] (2082 Chaitra, Regular - BCT)_
+**_Explain evolution of web architecture. [2] (2082 Chaitra, Regular - BCT)_**
 
-**Web 1.0 (1990s to Early 2000s)** consisted of read-only static HTML pages. Interactivity was minimal and information flow was unidirectional from server to client. Typical examples include early corporate websites and online brochures.
+The Web evolved from static, read-only HTML pages to interactive, AJAX-powered platforms with user-generated content, and toward semantic, AI-driven, and decentralised applications.
 
-**Web 2.0 (Mid-2000s to 2010s)** introduced user-generated content, rich interfaces powered by AJAX, and two-way communication. Social platforms, collaborative tools, and media-sharing services defined this era. Examples include Facebook, YouTube, and Gmail.
-
-**Web 3.0 (2010s to Present)** aims to make web content machine-readable through semantic web technologies. AI, machine learning, and personalisation algorithms are central to this generation. Emerging technologies include decentralised applications (dApps) on blockchain and intelligent assistants.
-
-### Evolution of Web Architecture
+To support growing interactivity, traffic, and complexity, web architectures evolved from simple static and tightly coupled monolithic systems to dynamic multi-tier, single-page, and distributed cloud-native designs.
 
 **Monolithic Architecture** builds the entire application (UI, business logic, data access) as a single unit. It is straightforward for small projects but becomes difficult to scale, entire application must be scaled even when only one component experiences high load. A single defect can crash the entire system. WordPress is a well-known example.
 
@@ -292,11 +288,11 @@ The `href` attribute specifies the destination URL. The `target` attribute contr
 
 ### Semantic HTML5 Elements
 
-_What are semantic HTML5 elements? Explain. [4] (2082 Chaitra, Regular - BEI)_
+**_What are semantic HTML5 elements? Explain. [4] (2082 Chaitra, Regular - BEI)_**
 
-_Why do we need semantic elements? [2] (2082 Chaitra, Regular - BCT)_
+**_Why do we need semantic elements? [2] (2082 Chaitra, Regular - BCT)_**
 
-_Explain the concept of semantic web. [4] (Model Question)_
+**_Explain the concept of semantic web. [4] (Model Question)_**
 
 Semantic elements describe the purpose and meaning of their content, unlike generic containers like `<div>` and `<span>` that carry no inherent meaning. They improve accessibility (screen readers understand page structure), SEO (search engines better index content), and maintainability (developers understand layout from markup).
 
@@ -363,9 +359,9 @@ For example, on the traditional web, planning a trip requires manually searching
 
 ### Forms and Input Elements
 
-_Create an HTML form that includes Student Roll Number (Number), Student Name (Text), Student Faculty (Select field with options Computer, Electronics and Electrical Engineering) and a submit button. [4] (2082 Chaitra, Regular - BCT)_
+**_Create an HTML form that includes Student Roll Number (Number), Student Name (Text), Student Faculty (Select field with options Computer, Electronics and Electrical Engineering) and a submit button. [4] (2082 Chaitra, Regular - BCT)_**
 
-_Design an HTML form for student registration with the following: name, email, phone, program selection (dropdown), and a submit button. [4] (Model Question)_
+**_Design an HTML form for student registration with the following: name, email, phone, program selection (dropdown), and a submit button. [4] (Model Question)_**
 
 HTML forms collect user input and submit it to a server. The `<form>` element is the container. The `action` attribute specifies the submission URL, and the `method` attribute specifies the HTTP method (`get` or `post`).
 
@@ -388,7 +384,7 @@ HTML forms collect user input and submit it to a server. The `<form>` element is
 
 Additional form elements: `<label>` associates text with a control (its `for` matches the input's `id`), `<select>` creates a dropdown with `<option>` elements, and `<textarea>` creates a multi-line input with `rows` and `cols` attributes.
 
-_Create an HTML form that includes Student Roll Number (Number), Student Name (Text), Student Faculty (Select field with options Computer, Electronics and Electrical Engineering) and a submit button. [4] (2082 Chaitra, Regular - BCT)_
+**_Create an HTML form that includes Student Roll Number (Number), Student Name (Text), Student Faculty (Select field with options Computer, Electronics and Electrical Engineering) and a submit button. [4] (2082 Chaitra, Regular - BCT)_**
 
 ```html
 <form action="#" method="post">
@@ -410,7 +406,7 @@ _Create an HTML form that includes Student Roll Number (Number), Student Name (T
 </form>
 ```
 
-_Design an HTML form for student registration with the following: name, email, phone, program selection (dropdown), and a submit button. [4] (Model Question)_
+**_Design an HTML form for student registration with the following: name, email, phone, program selection (dropdown), and a submit button. [4] (Model Question)_**
 
 ```html
 <form action="#" method="post">

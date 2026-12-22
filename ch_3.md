@@ -2,11 +2,11 @@
 
 ## 3.1 Introduction to MVC Architecture
 
-> What is MVC architecture? [2] (2082 Chaitra, Regular - BEI)
+**_What is MVC architecture? [2] (2082 Chaitra, Regular - BEI)_**
 
-> Explain the MVC architecture in web development with a neat diagram. [2] (2082 Chaitra, Regular - BCT)
+**_Explain the MVC architecture in web development with a neat diagram. [2] (2082 Chaitra, Regular - BCT)_**
 
-> Explain Model-View-Controller (MVC) architecture with a labeled diagram. [4] (Model Question)
+**_Explain Model-View-Controller (MVC) architecture with a labeled diagram. [4] (Model Question)_**
 
 MVC (Model-View-Controller) is a software architectural pattern that separates an application into three interconnected components. Its central principle is the separation of concerns, where each component has a single, well-defined responsibility. This separation makes the codebase easier to develop, test, and maintain. Frontend and backend developers can work in parallel, and individual components can be modified or replaced without affecting the rest of the application.
 
@@ -31,25 +31,25 @@ MVC (Model-View-Controller) is a software architectural pattern that separates a
 9. The View receives the data and generates the response (typically HTML).
 10. The response is sent back to the user's browser.
 
-| Benefit | Description |
-| :--- | :--- |
-| **Separation of Concerns** | Each component has a single responsibility, producing cleaner code |
-| **Maintainability** | Changes in one component do not affect the others |
-| **Testability** | Each component can be tested independently |
-| **Parallel Development** | Frontend and backend developers can work simultaneously |
-| **Reusability** | Models and Views can be reused across different parts of the application |
-| **Scalability** | Individual components can be scaled independently |
+| Benefit                    | Description                                                              |
+| :------------------------- | :----------------------------------------------------------------------- |
+| **Separation of Concerns** | Each component has a single responsibility, producing cleaner code       |
+| **Maintainability**        | Changes in one component do not affect the others                        |
+| **Testability**            | Each component can be tested independently                               |
+| **Parallel Development**   | Frontend and backend developers can work simultaneously                  |
+| **Reusability**            | Models and Views can be reused across different parts of the application |
+| **Scalability**            | Individual components can be scaled independently                        |
 
 Different web frameworks implement the MVC pattern with varying terminology.
 
-| Framework | Language | MVC Implementation |
-| :--- | :--- | :--- |
-| Django | Python | MTV (Model-Template-View) |
-| Ruby on Rails | Ruby | Traditional MVC |
-| ASP.NET MVC | C# | Traditional MVC |
-| Spring MVC | Java | Traditional MVC |
-| Laravel | PHP | Traditional MVC |
-| Express.js | JavaScript | Flexible (can implement MVC) |
+| Framework     | Language   | MVC Implementation           |
+| :------------ | :--------- | :--------------------------- |
+| Django        | Python     | MTV (Model-Template-View)    |
+| Ruby on Rails | Ruby       | Traditional MVC              |
+| ASP.NET MVC   | C#         | Traditional MVC              |
+| Spring MVC    | Java       | Traditional MVC              |
+| Laravel       | PHP        | Traditional MVC              |
+| Express.js    | JavaScript | Flexible (can implement MVC) |
 
 ---
 
@@ -57,13 +57,13 @@ Different web frameworks implement the MVC pattern with varying terminology.
 
 The backend (also called the server-side) is the part of a web application that operates on the server and is invisible to the end user. It is responsible for processing user requests, managing databases, executing business logic, authenticating and authorising users, and sending responses to the frontend.
 
-| Frontend | Backend |
-| :--- | :--- |
-| Runs in the user's browser | Runs on the web server |
-| Uses languages such as HTML, CSS, and JavaScript | Uses languages such as Python, Java, PHP, Ruby, and Node.js |
-| Is visible to the user and enables interaction | Is hidden from the user |
-| Focuses on building the user interface | Handles data processing and application logic |
-| Includes elements like buttons, forms, and layouts | Includes databases, APIs, and authentication systems |
+| Frontend                                           | Backend                                                     |
+| :------------------------------------------------- | :---------------------------------------------------------- |
+| Runs in the user's browser                         | Runs on the web server                                      |
+| Uses languages such as HTML, CSS, and JavaScript   | Uses languages such as Python, Java, PHP, Ruby, and Node.js |
+| Is visible to the user and enables interaction     | Is hidden from the user                                     |
+| Focuses on building the user interface             | Handles data processing and application logic               |
+| Includes elements like buttons, forms, and layouts | Includes databases, APIs, and authentication systems        |
 
 **Server Logic:** A server is a computer (or process) that listens continuously for incoming requests on a designated port (e.g., port 80 for HTTP, port 443 for HTTPS). When a request arrives, the server creates a thread or process to handle it, processes the request, generates a response, and sends the response back to the client.
 
@@ -86,7 +86,7 @@ The backend (also called the server-side) is the part of a web application that 
 
 ## 3.3 Backend Web Framework: Django (Overview)
 
-> Explain Django with its features. [2] (2082 Chaitra, Regular - BEI)
+**_Explain Django with its features. [2] (2082 Chaitra, Regular - BEI)_**
 
 Django is a high-level Python web framework designed for the rapid development of secure and maintainable web applications. It follows four core principles:
 
@@ -95,24 +95,24 @@ Django is a high-level Python web framework designed for the rapid development o
 - **Rapid development:** Django's conventions and built-in tools dramatically accelerate the development cycle.
 - **Security first:** Django provides built-in protection against common web vulnerabilities including SQL injection, XSS, CSRF, and clickjacking.
 
-| Feature | Benefit |
-| :--- | :--- |
-| **Built-in Admin Panel** | Automatic admin interface for managing data |
-| **ORM (Object-Relational Mapping)** | Work with databases using Python, not SQL |
-| **Security** | Protection against SQL injection, XSS, CSRF |
-| **Scalability** | Powers large sites like Instagram, Pinterest |
-| **Large Community** | Extensive documentation and packages |
-| **Authentication System** | Built-in user management |
+| Feature                             | Benefit                                      |
+| :---------------------------------- | :------------------------------------------- |
+| **Built-in Admin Panel**            | Automatic admin interface for managing data  |
+| **ORM (Object-Relational Mapping)** | Work with databases using Python, not SQL    |
+| **Security**                        | Protection against SQL injection, XSS, CSRF  |
+| **Scalability**                     | Powers large sites like Instagram, Pinterest |
+| **Large Community**                 | Extensive documentation and packages         |
+| **Authentication System**           | Built-in user management                     |
 
 ### Django's MTV Pattern
 
 Django implements the MVC pattern using its own terminology: MTV (Model-Template-View).
 
-| MVC | Django MTV | Responsibility |
-| :--- | :--- | :--- |
-| Model | **Model** | Data structure and database access |
-| View | **Template** | HTML presentation and rendering |
-| Controller | **View** | Business logic and request handling |
+| MVC        | Django MTV   | Responsibility                      |
+| :--------- | :----------- | :---------------------------------- |
+| Model      | **Model**    | Data structure and database access  |
+| View       | **Template** | HTML presentation and rendering     |
+| Controller | **View**     | Business logic and request handling |
 
 In Django, a "View" is a Python function or class that receives an HTTP request and returns an HTTP response (analogous to a Controller in traditional MVC). A "Template" is the HTML file that renders data for the user (analogous to a View in traditional MVC).
 
@@ -187,7 +187,7 @@ INSTALLED_APPS = [
 
 ## 3.4 Handling Requests and Responses
 
-> Explain how Django handle request and response. [2] (2082 Chaitra, Regular - BCT)
+**_Explain how Django handle request and response. [2] (2082 Chaitra, Regular - BCT)_**
 
 Every view function receives a `request` object as its first argument. This object encapsulates all information about the incoming HTTP request:
 
@@ -243,17 +243,17 @@ def api_articles(request):
 
 ## 3.5 Form Data Handling and Sessions
 
-> Explain how forms data are handled in Django with suitable example. [5] (2082 Chaitra, Regular - BEI)
+**_Explain how forms data are handled in Django with suitable example. [5] (2082 Chaitra, Regular - BEI)_**
 
-> Explain form data handling in Django with suitable example. [4] (2082 Chaitra, Regular - BCT)
+**_Explain form data handling in Django with suitable example. [4] (2082 Chaitra, Regular - BCT)_**
 
 ### HTML Forms and HTTP Methods
 
 HTML forms are the primary mechanism through which users submit data to a web server.
 
-| Method | Usage | Data Location |
-| :--- | :--- | :--- |
-| **GET** | Retrieving data, search forms | URL query string (`?name=value`) |
+| Method   | Usage                               | Data Location                      |
+| :------- | :---------------------------------- | :--------------------------------- |
+| **GET**  | Retrieving data, search forms       | URL query string (`?name=value`)   |
 | **POST** | Submitting data, creating resources | Request body (hidden from the URL) |
 
 A basic HTML form in Django includes the CSRF token:
@@ -282,12 +282,12 @@ def register(request):
     return render(request, 'register.html')
 ```
 
-| Method | Description |
-| :--- | :--- |
-| `request.POST.get('field')` | Returns the value, or `None` if missing |
-| `request.POST.get('field', 'default')` | Returns the value, or the specified default |
-| `request.POST['field']` | Returns the value; raises `KeyError` if missing |
-| `request.POST.getlist('field')` | Returns a list of values (for checkboxes, multi-selects) |
+| Method                                 | Description                                              |
+| :------------------------------------- | :------------------------------------------------------- |
+| `request.POST.get('field')`            | Returns the value, or `None` if missing                  |
+| `request.POST.get('field', 'default')` | Returns the value, or the specified default              |
+| `request.POST['field']`                | Returns the value; raises `KeyError` if missing          |
+| `request.POST.getlist('field')`        | Returns a list of values (for checkboxes, multi-selects) |
 
 ### CSRF Protection
 
@@ -332,26 +332,28 @@ def contact(request):
 Rendering the form in a template:
 
 ```html
+<pre>
 <form method="POST" action="{% url 'contact' %}">
   {% csrf_token %}
   {{ form.as_p }}
   <button type="submit">Send</button>
 </form>
+</pre>
 ```
 
 Django provides rendering options: `form.as_p` (paragraphs), `form.as_table` (table rows), `form.as_ul` (list items), and manual rendering for full control.
 
 **Common form field types:**
 
-| Field Type | Description | HTML Element |
-| :--- | :--- | :--- |
-| `CharField` | Text input | `<input type="text">` |
-| `EmailField` | Email input with validation | `<input type="email">` |
-| `IntegerField` | Integer input | `<input type="number">` |
-| `BooleanField` | Checkbox | `<input type="checkbox">` |
-| `ChoiceField` | Dropdown select | `<select>` |
-| `FileField` | File upload | `<input type="file">` |
-| `DateField` | Date input | `<input type="date">` |
+| Field Type     | Description                 | HTML Element              |
+| :------------- | :-------------------------- | :------------------------ |
+| `CharField`    | Text input                  | `<input type="text">`     |
+| `EmailField`   | Email input with validation | `<input type="email">`    |
+| `IntegerField` | Integer input               | `<input type="number">`   |
+| `BooleanField` | Checkbox                    | `<input type="checkbox">` |
+| `ChoiceField`  | Dropdown select             | `<select>`                |
+| `FileField`    | File upload                 | `<input type="file">`     |
+| `DateField`    | Date input                  | `<input type="date">`     |
 
 ### Form Validation
 
@@ -382,7 +384,7 @@ def clean(self):
 
 ### Sessions
 
-> Write short notes on: Middleware. [2.5] (2082 Chaitra, Regular - BEI)
+**_Write short notes on: Middleware. [2.5] (2082 Chaitra, Regular - BEI)_**
 
 While cookies store data on the client, sessions store data on the server. A session associates a unique identifier (the session ID) with server-side data. The session ID itself is stored in a cookie on the client's browser and is sent with every request.
 
@@ -407,23 +409,23 @@ username = request.session.get('username', 'Guest')
 request.session.flush()
 ```
 
-| Method | Description |
-| :--- | :--- |
-| `request.session['key'] = value` | Store a value in the session |
-| `request.session.get('key')` | Retrieve a value (returns `None` if absent) |
-| `del request.session['key']` | Delete a specific key |
-| `request.session.flush()` | Clear all session data |
-| `request.session.set_expiry(seconds)` | Set the session expiration time |
+| Method                                | Description                                 |
+| :------------------------------------ | :------------------------------------------ |
+| `request.session['key'] = value`      | Store a value in the session                |
+| `request.session.get('key')`          | Retrieve a value (returns `None` if absent) |
+| `del request.session['key']`          | Delete a specific key                       |
+| `request.session.flush()`             | Clear all session data                      |
+| `request.session.set_expiry(seconds)` | Set the session expiration time             |
 
 **Cookies vs Sessions:**
 
-| Feature | Cookies | Sessions |
-| :--- | :--- | :--- |
-| **Storage** | Client (browser) | Server |
-| **Size Limit** | ~4 KB per cookie | No practical limit |
-| **Security** | Visible and editable by user | Hidden from user |
-| **Data Access** | Accessible by JavaScript | Server-side access only |
-| **Use Case** | Preferences, theme, language | User identity, cart, state |
+| Feature         | Cookies                      | Sessions                   |
+| :-------------- | :--------------------------- | :------------------------- |
+| **Storage**     | Client (browser)             | Server                     |
+| **Size Limit**  | ~4 KB per cookie             | No practical limit         |
+| **Security**    | Visible and editable by user | Hidden from user           |
+| **Data Access** | Accessible by JavaScript     | Server-side access only    |
+| **Use Case**    | Preferences, theme, language | User identity, cart, state |
 
 In practice, sessions and cookies are used together. The session ID is stored in a cookie, while the actual session data resides on the server.
 
@@ -433,7 +435,7 @@ In practice, sessions and cookies are used together. The session ID is stored in
 
 ### Routing in Django
 
-> Write short notes on: Middleware. [2.5] (2082 Chaitra, Regular - BEI)
+**_Write short notes on: Middleware. [2.5] (2082 Chaitra, Regular - BEI)_**
 
 Routing maps incoming URLs to specific Python functions (views) that handle the request and produce a response. Django uses a URL dispatcher defined in `urls.py` files.
 
@@ -474,13 +476,13 @@ urlpatterns = [
 path('<str:month>/', views.monthly_challenge, name='monthly-challenge'),
 ```
 
-| Converter | Matches | Example |
-| :--- | :--- | :--- |
-| `str` | Any non-empty string (default) | `<str:month>` |
-| `int` | Positive integers | `<int:month>` |
-| `slug` | Slug strings | `<slug:title>` |
-| `uuid` | UUID strings | `<uuid:pk>` |
-| `path` | Any string, including slashes | `<path:filepath>` |
+| Converter | Matches                        | Example           |
+| :-------- | :----------------------------- | :---------------- |
+| `str`     | Any non-empty string (default) | `<str:month>`     |
+| `int`     | Positive integers              | `<int:month>`     |
+| `slug`    | Slug strings                   | `<slug:title>`    |
+| `uuid`    | UUID strings                   | `<uuid:pk>`       |
+| `path`    | Any string, including slashes  | `<path:filepath>` |
 
 **The reverse() function** resolves a URL dynamically from its name:
 
@@ -497,14 +499,14 @@ Middleware is a layer of software that sits between the incoming HTTP request an
 
 Each middleware component can inspect or modify an incoming request, inspect or modify an outgoing response, short-circuit the request by returning a response early, or add headers, log information, and handle errors.
 
-| Use Case | Description |
-| :--- | :--- |
-| **Authentication** | Verify that the user is logged in |
-| **Logging** | Record all requests for debugging and auditing |
-| **Security** | Add security headers (HSTS, X-Frame-Options) |
-| **CORS** | Handle cross-origin resource sharing |
-| **Session Management** | Read and write session data |
-| **Error Handling** | Catch exceptions and produce custom error responses |
+| Use Case               | Description                                         |
+| :--------------------- | :-------------------------------------------------- |
+| **Authentication**     | Verify that the user is logged in                   |
+| **Logging**            | Record all requests for debugging and auditing      |
+| **Security**           | Add security headers (HSTS, X-Frame-Options)        |
+| **CORS**               | Handle cross-origin resource sharing                |
+| **Session Management** | Read and write session data                         |
+| **Error Handling**     | Catch exceptions and produce custom error responses |
 
 **Django's default middleware stack:**
 
@@ -588,10 +590,14 @@ def monthly_challenge(request, month):
 **Common template filters:**
 
 ```html
-{{ name|upper }}              <!-- JOHN -->
-{{ name|title }}              <!-- John Doe -->
-{{ text|truncatewords:20 }}   <!-- First 20 words... -->
-{{ value|default:"N/A" }}    <!-- Shows "N/A" if empty -->
+{{ name|upper }}
+<!-- JOHN -->
+{{ name|title }}
+<!-- John Doe -->
+{{ text|truncatewords:20 }}
+<!-- First 20 words... -->
+{{ value|default:"N/A" }}
+<!-- Shows "N/A" if empty -->
 ```
 
 **The for tag** iterates over a sequence:
@@ -613,11 +619,13 @@ def monthly_challenge(request, month):
 **The if tag** provides conditional rendering:
 
 ```html
+<pre>
 {% if text is not None %}
   <h2>{{ text }}</h2>
 {% else %}
   <p>No challenge available.</p>
 {% endif %}
+</pre>
 ```
 
 **Template inheritance** allows creating a consistent page layout. A base template defines the overall structure with named blocks that child templates override.
@@ -637,6 +645,7 @@ def monthly_challenge(request, month):
 
 ```html
 <!-- challenges/templates/challenges/index.html -->
+<pre>
 {% extends "base.html" %}
 
 {% block page_title %}All Challenges{% endblock page_title %}
@@ -648,6 +657,7 @@ def monthly_challenge(request, month):
     {% endfor %}
   </ul>
 {% endblock content %}
+</pre>
 ```
 
 **The include tag** inserts the content of another template at the point of inclusion, useful for reusable UI components:
@@ -669,11 +679,11 @@ def monthly_challenge(request, month):
 
 A web framework is a software library that provides pre-built components for common tasks (routing, database access, authentication), a structure for organising code, tools for handling HTTP requests and responses, database integration, security features, and development utilities.
 
-| Type | Description | Examples |
-| :--- | :--- | :--- |
-| **Full-Stack** | Comprehensive, includes ORM, templates, admin | Django, Rails, Laravel |
-| **Micro** | Minimal core; developers add extensions as needed | Flask, Express.js |
-| **API-First** | Optimised for building APIs | FastAPI, .NET Web API |
+| Type           | Description                                       | Examples               |
+| :------------- | :------------------------------------------------ | :--------------------- |
+| **Full-Stack** | Comprehensive, includes ORM, templates, admin     | Django, Rails, Laravel |
+| **Micro**      | Minimal core; developers add extensions as needed | Flask, Express.js      |
+| **API-First**  | Optimised for building APIs                       | FastAPI, .NET Web API  |
 
 **Django (Python)** is a full-stack framework following the "batteries included" philosophy, best suited for content management systems, e-commerce, and data-driven applications.
 
@@ -689,22 +699,22 @@ A web framework is a software library that provides pre-built components for com
 
 **Express.js (JavaScript/Node.js)** is a minimalist micro framework for Node.js, best suited for real-time applications and APIs.
 
-| Feature | Django | Flask | FastAPI | ASP.NET Core | Rails | Spring Boot | Express.js |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Language** | Python | Python | Python | C# | Ruby | Java | JavaScript |
-| **Type** | Full | Micro | API | Full | Full | Full | Micro |
-| **ORM** | Built-in | Extension | Extension | EF Core | AR | JPA | Extension |
-| **Admin** | Built-in | No | No | No | No | No | No |
-| **Learning** | Medium | Easy | Easy | Hard | Medium | Hard | Easy |
-| **Performance** | Good | Good | Excellent | Excellent | Fair | Excellent | Good |
-| **Async** | Limited | Limited | Native | Native | No | Yes | Native |
-| **Used By** | Instagram | Netflix | Microsoft | Stack Overflow | GitHub | Alibaba | Netflix |
+| Feature         | Django    | Flask     | FastAPI   | ASP.NET Core   | Rails  | Spring Boot | Express.js |
+| :-------------- | :-------- | :-------- | :-------- | :------------- | :----- | :---------- | :--------- |
+| **Language**    | Python    | Python    | Python    | C#             | Ruby   | Java        | JavaScript |
+| **Type**        | Full      | Micro     | API       | Full           | Full   | Full        | Micro      |
+| **ORM**         | Built-in  | Extension | Extension | EF Core        | AR     | JPA         | Extension  |
+| **Admin**       | Built-in  | No        | No        | No             | No     | No          | No         |
+| **Learning**    | Medium    | Easy      | Easy      | Hard           | Medium | Hard        | Easy       |
+| **Performance** | Good      | Good      | Excellent | Excellent      | Fair   | Excellent   | Good       |
+| **Async**       | Limited   | Limited   | Native    | Native         | No     | Yes         | Native     |
+| **Used By**     | Instagram | Netflix   | Microsoft | Stack Overflow | GitHub | Alibaba     | Netflix    |
 
 ---
 
 ## 3.8 Database Integration: Relational vs NoSQL, CRUD, ORM
 
-> Discuss CRUD operations and ORM concepts. [2+2] (2082 Chaitra, Regular - BCT)
+**_Discuss CRUD operations and ORM concepts. [2+2] (2082 Chaitra, Regular - BCT)_**
 
 ### Databases
 
@@ -714,46 +724,46 @@ A database is an organised collection of structured data stored electronically. 
 
 Relational databases store data in tables consisting of rows and columns. Tables are related through keys (primary keys and foreign keys). They use SQL for data manipulation and are ACID compliant (Atomicity, Consistency, Isolation, Durability).
 
-| Database | Description |
-| :--- | :--- |
+| Database       | Description                         |
+| :------------- | :---------------------------------- |
 | **PostgreSQL** | Advanced, open-source, feature-rich |
-| **MySQL** | Popular, fast, widely used |
-| **SQLite** | Lightweight, file-based, embedded |
-| **Oracle** | Enterprise, commercial |
-| **SQL Server** | Microsoft, enterprise |
+| **MySQL**      | Popular, fast, widely used          |
+| **SQLite**     | Lightweight, file-based, embedded   |
+| **Oracle**     | Enterprise, commercial              |
+| **SQL Server** | Microsoft, enterprise               |
 
 ### NoSQL Databases
 
 NoSQL databases store data in flexible formats other than traditional tables.
 
-| Type | Description | Examples |
-| :--- | :--- | :--- |
-| **Document** | Stores JSON-like documents | MongoDB, CouchDB |
-| **Key-Value** | Simple key-value pairs | Redis, DynamoDB |
-| **Column-Family** | Columns grouped into families | Cassandra, HBase |
-| **Graph** | Nodes and edges (relationships) | Neo4j, ArangoDB |
+| Type              | Description                     | Examples         |
+| :---------------- | :------------------------------ | :--------------- |
+| **Document**      | Stores JSON-like documents      | MongoDB, CouchDB |
+| **Key-Value**     | Simple key-value pairs          | Redis, DynamoDB  |
+| **Column-Family** | Columns grouped into families   | Cassandra, HBase |
+| **Graph**         | Nodes and edges (relationships) | Neo4j, ArangoDB  |
 
 ### Relational vs NoSQL
 
-| Feature | Relational (SQL) | NoSQL |
-| :--- | :--- | :--- |
-| **Schema** | Fixed, predefined | Flexible, dynamic |
-| **Scaling** | Vertical (larger server) | Horizontal (more servers) |
-| **Relationships** | Strong (foreign keys, joins) | Weak or embedded |
-| **Query Language** | SQL | Varies (e.g., MongoDB uses JSON) |
-| **Transactions** | ACID compliant | Often eventually consistent |
-| **Best For** | Structured data, relationships | Flexibility, large-scale workloads |
+| Feature            | Relational (SQL)               | NoSQL                              |
+| :----------------- | :----------------------------- | :--------------------------------- |
+| **Schema**         | Fixed, predefined              | Flexible, dynamic                  |
+| **Scaling**        | Vertical (larger server)       | Horizontal (more servers)          |
+| **Relationships**  | Strong (foreign keys, joins)   | Weak or embedded                   |
+| **Query Language** | SQL                            | Varies (e.g., MongoDB uses JSON)   |
+| **Transactions**   | ACID compliant                 | Often eventually consistent        |
+| **Best For**       | Structured data, relationships | Flexibility, large-scale workloads |
 
 ### CRUD Operations
 
 CRUD represents the four basic operations for persistent storage:
 
-| Operation | Description | SQL Command | HTTP Method |
-| :--- | :--- | :--- | :--- |
-| **C**reate | Add new data | INSERT | POST |
-| **R**ead | Retrieve data | SELECT | GET |
-| **U**pdate | Modify existing data | UPDATE | PUT/PATCH |
-| **D**elete | Remove data | DELETE | DELETE |
+| Operation  | Description          | SQL Command | HTTP Method |
+| :--------- | :------------------- | :---------- | :---------- |
+| **C**reate | Add new data         | INSERT      | POST        |
+| **R**ead   | Retrieve data        | SELECT      | GET         |
+| **U**pdate | Modify existing data | UPDATE      | PUT/PATCH   |
+| **D**elete | Remove data          | DELETE      | DELETE      |
 
 ### Object-Relational Mapping (ORM)
 
@@ -785,30 +795,30 @@ CREATE TABLE book_outlet_book (
 
 **Common model field types:**
 
-| Field Type | Description | Example |
-| :--- | :--- | :--- |
-| `CharField` | Short text (requires max_length) | `name = CharField(max_length=100)` |
-| `TextField` | Long text | `bio = TextField()` |
-| `IntegerField` | Integer numbers | `age = IntegerField()` |
-| `FloatField` | Decimal numbers | `price = FloatField()` |
-| `BooleanField` | True/False values | `active = BooleanField(default=True)` |
-| `DateField` | Date only | `birth_date = DateField()` |
-| `DateTimeField` | Date and time | `created_at = DateTimeField()` |
-| `EmailField` | Email with validation | `email = EmailField()` |
-| `ForeignKey` | Many-to-one relationship | `author = ForeignKey(Author)` |
-| `ManyToManyField` | Many-to-many relationship | `tags = ManyToManyField(Tag)` |
+| Field Type        | Description                      | Example                               |
+| :---------------- | :------------------------------- | :------------------------------------ |
+| `CharField`       | Short text (requires max_length) | `name = CharField(max_length=100)`    |
+| `TextField`       | Long text                        | `bio = TextField()`                   |
+| `IntegerField`    | Integer numbers                  | `age = IntegerField()`                |
+| `FloatField`      | Decimal numbers                  | `price = FloatField()`                |
+| `BooleanField`    | True/False values                | `active = BooleanField(default=True)` |
+| `DateField`       | Date only                        | `birth_date = DateField()`            |
+| `DateTimeField`   | Date and time                    | `created_at = DateTimeField()`        |
+| `EmailField`      | Email with validation            | `email = EmailField()`                |
+| `ForeignKey`      | Many-to-one relationship         | `author = ForeignKey(Author)`         |
+| `ManyToManyField` | Many-to-many relationship        | `tags = ManyToManyField(Tag)`         |
 
 **Common field options:**
 
-| Option | Description |
-| :--- | :--- |
-| `max_length` | Maximum character length (required for CharField) |
-| `default` | Default value when none is provided |
-| `null=True` | Allow NULL values in the database |
-| `blank=True` | Allow empty values in forms |
-| `unique=True` | Enforce unique values across all rows |
-| `auto_now_add` | Automatically set to the current timestamp on creation |
-| `auto_now` | Automatically update to the current timestamp on every save |
+| Option         | Description                                                 |
+| :------------- | :---------------------------------------------------------- |
+| `max_length`   | Maximum character length (required for CharField)           |
+| `default`      | Default value when none is provided                         |
+| `null=True`    | Allow NULL values in the database                           |
+| `blank=True`   | Allow empty values in forms                                 |
+| `unique=True`  | Enforce unique values across all rows                       |
+| `auto_now_add` | Automatically set to the current timestamp on creation      |
+| `auto_now`     | Automatically update to the current timestamp on every save |
 
 ### Migrations
 
@@ -844,16 +854,16 @@ book.delete()
 
 **Querying data:**
 
-| Method | Description |
-| :--- | :--- |
-| `all()` | Returns all records |
-| `get()` | Returns a single record (raises error if not found or if multiple exist) |
-| `filter()` | Returns records matching the specified conditions |
-| `exclude()` | Returns records NOT matching the conditions |
-| `order_by()` | Sorts records by the specified field(s) |
-| `first()` | Returns the first record |
-| `count()` | Returns the number of records |
-| `exists()` | Returns `True` if records exist |
+| Method       | Description                                                              |
+| :----------- | :----------------------------------------------------------------------- |
+| `all()`      | Returns all records                                                      |
+| `get()`      | Returns a single record (raises error if not found or if multiple exist) |
+| `filter()`   | Returns records matching the specified conditions                        |
+| `exclude()`  | Returns records NOT matching the conditions                              |
+| `order_by()` | Sorts records by the specified field(s)                                  |
+| `first()`    | Returns the first record                                                 |
+| `count()`    | Returns the number of records                                            |
+| `exists()`   | Returns `True` if records exist                                          |
 
 **Field lookups** enable comparison operators using double underscores:
 
@@ -862,13 +872,13 @@ Book.objects.filter(rating__lt=3)
 Book.objects.filter(title__contains="Story")
 ```
 
-| Lookup | Description | Example |
-| :--- | :--- | :--- |
-| `exact` | Exact match | `filter(name__exact='John')` |
+| Lookup      | Description               | Example                             |
+| :---------- | :------------------------ | :---------------------------------- |
+| `exact`     | Exact match               | `filter(name__exact='John')`        |
 | `icontains` | Case-insensitive contains | `filter(title__icontains='python')` |
-| `gt` | Greater than | `filter(age__gt=18)` |
-| `lt` | Less than | `filter(price__lt=100)` |
-| `in` | In a list of values | `filter(id__in=[1, 2, 3])` |
+| `gt`        | Greater than              | `filter(age__gt=18)`                |
+| `lt`        | Less than                 | `filter(price__lt=100)`             |
+| `in`        | In a list of values       | `filter(id__in=[1, 2, 3])`          |
 
 **Q objects** enable OR queries:
 
@@ -891,12 +901,12 @@ Book.objects.aggregate(total=Count('id'))  # {'total': 4}
 
 ## 3.9 Authentication and Authorization
 
-> What is authentication and authorization? Explain. [3] (2082 Chaitra, Regular - BEI)
+**_What is authentication and authorization? Explain. [3] (2082 Chaitra, Regular - BEI)_**
 
-| Concept | Question | Purpose |
-| :--- | :--- | :--- |
-| **Authentication** | "Who are you?" | Verify the user's identity |
-| **Authorisation** | "What can you do?" | Determine the user's permissions |
+| Concept            | Question           | Purpose                          |
+| :----------------- | :----------------- | :------------------------------- |
+| **Authentication** | "Who are you?"     | Verify the user's identity       |
+| **Authorisation**  | "What can you do?" | Determine the user's permissions |
 
 Authentication must occur before authorisation. A user's identity must be established before the system can determine what actions they are permitted to perform.
 
@@ -913,14 +923,14 @@ Authentication must occur before authorisation. A user's identity must be establ
 
 HTTP is a stateless protocol. Cookies provide one mechanism for maintaining state across requests. A cookie is a small piece of data (up to approximately 4 KB) that the server sends to the client's browser. The browser stores the cookie and automatically includes it in every subsequent request to the same domain.
 
-| Attribute | Description |
-| :--- | :--- |
-| `name=value` | The key-value data stored in the cookie |
-| `Expires` | The date and time at which the cookie expires |
-| `Max-Age` | The cookie's lifetime in seconds |
-| `Secure` | Restricts transmission to HTTPS connections only |
-| `HttpOnly` | Prevents JavaScript from accessing the cookie (mitigates XSS) |
-| `SameSite` | Controls cross-site request behaviour (`Strict`, `Lax`, or `None`) |
+| Attribute    | Description                                                        |
+| :----------- | :----------------------------------------------------------------- |
+| `name=value` | The key-value data stored in the cookie                            |
+| `Expires`    | The date and time at which the cookie expires                      |
+| `Max-Age`    | The cookie's lifetime in seconds                                   |
+| `Secure`     | Restricts transmission to HTTPS connections only                   |
+| `HttpOnly`   | Prevents JavaScript from accessing the cookie (mitigates XSS)      |
+| `SameSite`   | Controls cross-site request behaviour (`Strict`, `Lax`, or `None`) |
 
 **Working with cookies in Django:**
 
@@ -984,7 +994,7 @@ JWT is a token-based authentication mechanism. Instead of storing session data o
 
 ## 3.10 Middleware for Logging, Error Handling, Security
 
-> Write short notes on: Middleware. [2.5] (2082 Chaitra, Regular - BEI)
+**_Write short notes on: Middleware. [2.5] (2082 Chaitra, Regular - BEI)_**
 
 Middleware is covered in detail in Section 3.6. The key additional concepts for this topic are security-focused middleware.
 
@@ -1034,11 +1044,11 @@ def error_handling_middleware(get_response):
 
 ## 3.11 Common Web Security Vulnerabilities
 
-> Explain about common vulnerabilities in web applications. [3] (2082 Chaitra, Regular - BEI)
+**_Explain about common vulnerabilities in web applications. [3] (2082 Chaitra, Regular - BEI)_**
 
-> Explain Cross-Site Scripting (XSS), SQL injection and Cross-Site Request Forgery (CSRF), and illustrate each with an example. [2+2+2] (2082 Chaitra, Regular - BCT)
+**_Explain Cross-Site Scripting (XSS), SQL injection and Cross-Site Request Forgery (CSRF), and illustrate each with an example. [2+2+2] (2082 Chaitra, Regular - BCT)_**
 
-> Explain SQL Injection, XSS, and CSRF with examples. [4] (Model Question)
+**_Explain SQL Injection, XSS, and CSRF with examples. [4] (Model Question)_**
 
 ### Cross-Site Scripting (XSS)
 
@@ -1066,14 +1076,21 @@ CSRF is an attack that forces authenticated users to submit unwanted requests. I
 An attacker creates a malicious page with a hidden form that auto-submits to the target application:
 
 ```html
-<form id="evilForm" action="http://127.0.0.1:8000/notes/add/"
-      method="POST" style="display:none">
+<form
+  id="evilForm"
+  action="http://127.0.0.1:8000/notes/add/"
+  method="POST"
+  style="display:none"
+>
   <input type="text" name="title" value="I was hacked!" />
-  <input type="text" name="description"
-         value="Attacker added this note using CSRF!" />
+  <input
+    type="text"
+    name="description"
+    value="Attacker added this note using CSRF!"
+  />
 </form>
 <script>
-  window.onload = function() {
+  window.onload = function () {
     document.getElementById("evilForm").submit();
   };
 </script>
@@ -1170,7 +1187,7 @@ def test_notes_can_be_created():
 
 ## 3.14 Complete Django Request-Response Cycle
 
-> Write a Django flow for: URL routing, View handling form data, Template rendering, Session storage. Design the complete request to response cycle using a block diagram. [8] (Model Question)
+**_Write a Django flow for: URL routing, View handling form data, Template rendering, Session storage. Design the complete request to response cycle using a block diagram. [8] (Model Question)_**
 
 The complete Django request-response cycle works as follows:
 
@@ -1209,6 +1226,7 @@ def registration_form(request):
 **Template rendering** combines the HTML structure with data:
 
 ```html
+<pre>
 {% extends "base.html" %}
 {% block content %}
   <form method="POST">
@@ -1217,6 +1235,7 @@ def registration_form(request):
     <button type="submit">Submit</button>
   </form>
 {% endblock %}
+</pre>
 ```
 
 **Session storage** maintains state across requests:
@@ -1226,4 +1245,3 @@ request.session['user_id'] = user.id        # Store
 user_id = request.session.get('user_id')    # Retrieve
 request.session.flush()                      # Clear
 ```
-
