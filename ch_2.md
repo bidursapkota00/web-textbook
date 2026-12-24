@@ -659,7 +659,6 @@ JavaScript enables dynamic user interface elements such as hover effects, dynami
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
-        background: #ffffff;
         border: 1px solid #cccccc;
         padding: 20px;
       }
@@ -742,9 +741,6 @@ jQuery selectors use CSS selector syntax within the `$()` function:
 $("#myId"); // Select by ID
 $(".myClass"); // Select by class
 $("p"); // Select by tag
-$("[data-toggle]"); // Attribute selector
-$("div > p"); // Direct child selector
-$("li:first"); // Pseudo-class selector
 ```
 
 ### DOM Manipulation
